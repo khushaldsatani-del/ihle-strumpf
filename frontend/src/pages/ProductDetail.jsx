@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { LoadError, ProductDetailSkeleton } from '../components/common/Loading.jsx'
 import Magnifier from '../components/products/Magnifier.jsx'
+import PhotoSlider from '../components/products/PhotoSlider.jsx'
 import OrderForm from '../components/products/OrderForm.jsx'
 import ProductCard from '../components/products/ProductCard.jsx'
 import ProductImage from '../components/products/ProductImage.jsx'
@@ -92,7 +93,7 @@ export default function ProductDetail() {
   ].slice(0, 4)
 
   return (
-    <div className="mx-auto max-w-[96rem] px-4 pb-20 pt-6 sm:px-8 lg:px-16 lg:pt-8">
+    <div className="detail-page mx-auto max-w-[96rem] px-4 pb-20 pt-6 sm:px-8 lg:px-16 lg:pt-8">
       {/* Breadcrumb */}
       <nav aria-label={t('product.breadcrumb')}>
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-sm text-body">
@@ -116,12 +117,26 @@ export default function ProductDetail() {
         </ol>
       </nav>
 
-      <div className="mt-6 grid gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-16">
+      <div className="detail-main mt-6 grid gap-8 lg:mt-8 lg:grid-cols-2 lg:gap-16">
         {/* Photos of the chosen colour: the large view with the magnifier, and the thumbnails */}
         <div className="lg:sticky lg:top-[calc(var(--nav-height)+1rem)] lg:self-start">
           {gallery.length ? (
-            // key: a fresh magnifier for every picture
-            <Magnifier key={gallery[shown].name} src={photoUrl(gallery[shown], 'large')} alt={`${name}, ${colorName}`} />
+            <>
+              {/* Phones: swipe through the photos. key: start again when the product or its colour changes */}
+              {gallery.length > 1 && (
+                <PhotoSlider
+                  key={`${product.id}-${color}`}
+                  photos={gallery}
+                  shown={shown}
+                  alt={`${name}, ${colorName}`}
+                  onChange={(index) => choose('image', index)}
+                />
+              )}
+              {/* key: a fresh magnifier for every picture */}
+              <div className={gallery.length > 1 ? 'hidden md:block' : undefined}>
+                <Magnifier key={gallery[shown].name} src={photoUrl(gallery[shown], 'large')} alt={`${name}, ${colorName}`} />
+              </div>
+            </>
           ) : (
             // No photo uploaded yet: the category's schematic sample picture, marked as such (nothing to zoom into)
             <div className="product-stage relative">
@@ -130,7 +145,7 @@ export default function ProductDetail() {
           )}
 
           {gallery.length > 1 && (
-            <div role="group" aria-label={t('product.images')} className="mt-3 flex flex-wrap gap-3 sm:mt-4">
+            <div role="group" aria-label={t('product.images')} className="detail-thumbs mt-3 hidden flex-wrap gap-3 sm:mt-4 md:flex">
               {gallery.map((photo, index) => (
                 <button
                   key={photo.name}
@@ -148,7 +163,7 @@ export default function ProductDetail() {
         </div>
 
         {/* Information */}
-        <div className="min-w-0 lg:py-4">
+        <div className="detail-info min-w-0 lg:py-4">
           <p className="text-sm font-medium tracking-wide text-body" aria-live="polite">
             {t('products.articleNo', { number: showNumber(variant.sku) })}
           </p>
@@ -203,7 +218,7 @@ export default function ProductDetail() {
 
           {/* After all product details: the order box with price, quantity, Kommission and "add to cart".
               For logged-in customers only (guests get nothing here). */}
-          <div className="mt-8 empty:hidden">
+          <div className="detail-order mt-8 empty:hidden">
             <OrderForm
               key={product.id}
               product={product}

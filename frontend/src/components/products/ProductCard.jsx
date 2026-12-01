@@ -34,9 +34,9 @@ export default function ProductCard({ product, layout = 'grid', colors = [] }) {
   if (layout === 'list') {
     return (
       <li className="product-card product-row">
-        <Link to={to} className="product-link flex min-w-0 flex-1 items-center gap-5 sm:gap-8">
-          <div className="aspect-square w-12 shrink-0 overflow-hidden sm:w-16 lg:w-[4.5rem]">{image}</div>
-          <div className="min-w-0">
+        <Link to={to} className="product-link product-row__link flex min-w-0 flex-1 items-center gap-5 sm:gap-8">
+          <div className="product-row__media aspect-square w-12 shrink-0 overflow-hidden sm:w-16 lg:w-[4.5rem]">{image}</div>
+          <div className="product-row__text min-w-0">
             <p className="text-xs font-medium tracking-wide text-body/70">{articleNo}</p>
             <h2 className="mt-0.5 text-base font-bold text-heading sm:text-xl">{name}</h2>
             {description && <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-body sm:text-base">{description}</p>}
@@ -50,13 +50,13 @@ export default function ProductCard({ product, layout = 'grid', colors = [] }) {
   return (
     <li className="product-card flex flex-col">
       <Link to={to} className="product-link block">
-        <div className="relative aspect-[5/6] overflow-hidden">{image}</div>
+        <div className="product-media relative aspect-[5/6] overflow-hidden">{image}</div>
         <p className="mt-4 text-xs font-medium tracking-wide text-body/70">{articleNo}</p>
         <h2 className="mt-1 text-base font-bold text-heading sm:text-lg">{name}</h2>
         {description && <p className="mt-1.5 max-w-[18rem] text-sm leading-relaxed text-body">{description}</p>}
       </Link>
       {/* mt-auto: the order fields line up at the bottom of each row of cards */}
-      <div className="mt-auto pt-4">
+      <div className="product-order mt-auto pt-4">
         <OrderForm product={product} color={color} />
       </div>
     </li>

@@ -1,0 +1,656 @@
+/* Compact product list (pages/Products.jsx), desktop only: two rows of cards fit on the screen and the filter column
+   is slimmer. Every size is a multiple of --u (hooks/useListUnit.js), which follows the window's width and height.
+   Phones, tablets, search and the list view keep their own sizes. Below: the product page, sized the same way. */
+@media (min-width: 1024px) {
+  .shop-grid {
+    /* height of everything in a card except the picture: without / with the order fields */
+    --card-text: calc(4.6 * var(--u));
+    gap: calc(1.5 * var(--u)) calc(1.75 * var(--u));
+  }
+
+  .shop-grid[data-orders='true'] {
+    --card-text: calc(10.1 * var(--u));
+  }
+
+  /* picture: what is left of the screen below the header after two rows of text and the gap */
+  .shop-grid .product-media {
+    aspect-ratio: auto;
+    height: max(7rem, calc((100svh - var(--nav-height) - 2 * var(--card-text) - 3 * var(--u)) / 2));
+  }
+
+  .shop-grid .product-media img {
+    padding: 2%;
+  }
+
+  .shop-grid .product-link > p:first-of-type {
+    margin-top: calc(0.4 * var(--u));
+    font-size: max(11px, calc(0.75 * var(--u)));
+    line-height: 1.4;
+  }
+
+  .shop-grid .product-link > h2 {
+    margin-top: calc(0.1 * var(--u));
+    font-size: var(--u);
+    line-height: 1.3;
+  }
+
+  /* one line; the whole text is on the product page */
+  .shop-grid .product-link > h2 + p {
+    max-width: none;
+    margin-top: calc(0.1 * var(--u));
+    overflow: hidden;
+    font-size: calc(0.85 * var(--u));
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shop-grid .product-order {
+    padding-top: calc(0.4 * var(--u));
+  }
+
+  /* price next to the Kommission, quantity and button below */
+  .shop-grid .order-form {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: calc(0.4 * var(--u)) calc(0.75 * var(--u));
+  }
+
+  .shop-grid .order-price {
+    min-height: 0;
+    font-size: calc(1.1 * var(--u));
+  }
+
+  .shop-grid .order-line {
+    grid-column: 1 / -1;
+    gap: calc(0.4 * var(--u));
+  }
+
+  .shop-grid .order-input,
+  .shop-grid .order-btn {
+    height: calc(2.2 * var(--u));
+    min-height: 0;
+    font-size: calc(0.85 * var(--u));
+  }
+
+  .shop-grid .order-input {
+    padding: 0 calc(0.6 * var(--u));
+    border-radius: calc(0.6 * var(--u));
+  }
+
+  .shop-grid .order-input--qty {
+    width: calc(3.2 * var(--u));
+    padding: 0 calc(0.2 * var(--u));
+  }
+
+  /* ---------- filter column ---------- */
+  .filter-sidebar .filter-panel > :first-child {
+    min-height: calc(2.4 * var(--u));
+  }
+
+  .filter-sidebar .filter-panel h2 {
+    font-size: calc(1.05 * var(--u));
+  }
+
+  .filter-sidebar .filter-close {
+    width: calc(2.2 * var(--u));
+    height: calc(2.2 * var(--u));
+  }
+
+  .filter-sidebar .filter-link {
+    min-height: calc(2 * var(--u));
+    font-size: calc(0.78 * var(--u));
+  }
+
+  .filter-sidebar .filter-section__toggle {
+    min-height: calc(2.3 * var(--u));
+    font-size: calc(0.74 * var(--u));
+  }
+
+  .filter-sidebar .filter-section > div > div {
+    padding-bottom: calc(0.7 * var(--u));
+  }
+
+  .filter-sidebar .filter-option {
+    min-height: calc(1.85 * var(--u));
+    gap: calc(0.55 * var(--u));
+    font-size: calc(0.85 * var(--u));
+  }
+
+  .filter-sidebar .filter-check {
+    width: var(--u);
+    height: var(--u);
+  }
+
+  .filter-sidebar .filter-count {
+    font-size: max(11px, calc(0.74 * var(--u)));
+  }
+
+  .filter-sidebar .filter-chip {
+    min-height: calc(1.85 * var(--u));
+    padding: 0 calc(0.65 * var(--u));
+    font-size: calc(0.8 * var(--u));
+  }
+
+  .filter-sidebar fieldset > div:has(> .filter-chip) {
+    gap: calc(0.4 * var(--u));
+  }
+
+  .filter-sidebar .filter-active {
+    min-height: calc(1.7 * var(--u));
+    font-size: calc(0.76 * var(--u));
+  }
+
+  .filter-sidebar .filter-panel svg {
+    width: var(--u);
+    height: var(--u);
+  }
+
+  .filter-sidebar fieldset > div:has(> .filter-swatch) {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: calc(0.35 * var(--u)) 0;
+  }
+
+  .filter-sidebar .filter-swatch {
+    min-width: 0;
+    gap: 0.1rem;
+  }
+
+  .filter-sidebar .filter-swatch__dot {
+    width: calc(1.6 * var(--u));
+    height: calc(1.6 * var(--u));
+  }
+
+  .filter-sidebar .filter-swatch__tip {
+    font-size: max(11px, calc(0.72 * var(--u)));
+  }
+
+  /* name tips of the outer columns open inwards, otherwise the column's edge cuts them off */
+  .filter-sidebar .filter-swatch:nth-child(6n + 1) .filter-swatch__tip,
+  .filter-sidebar .filter-swatch:nth-child(6n + 2) .filter-swatch__tip {
+    left: 0;
+    translate: 50% 0;
+  }
+
+  .filter-sidebar .filter-swatch:nth-child(6n + 5) .filter-swatch__tip,
+  .filter-sidebar .filter-swatch:nth-child(6n) .filter-swatch__tip {
+    right: 0;
+    left: auto;
+    translate: 50% 0;
+  }
+}
+
+/* title and toolbar above the list: less height, so more of the products shows without scrolling */
+@media (min-width: 1024px) {
+  .shop-page > h1 {
+    font-size: calc(2 * var(--u));
+    line-height: 1.2;
+  }
+}
+
+/* ---------- Product page (pages/ProductDetail.jsx), desktop only ----------
+   Same layout, only smaller sizes and spacing, so photo, details and order fields fit on one screen.
+   --s: the free height below the header, divided so that everything fits. Guests have no order fields, so they get more
+   room. The details spread over the height that is left next to the photo, so nothing is squeezed together. */
+@media (min-width: 1024px) {
+  .detail-page {
+    --detail-free: calc(100svh - 10.75rem);
+    --s: clamp(11px, var(--detail-free) / 49, 1.25rem);
+    --detail-text: max(12.5px, 0.86 * var(--s));
+    --detail-thumb: calc(4.5 * var(--s));
+    padding-top: var(--s);
+  }
+
+  .detail-page > nav ol {
+    font-size: var(--detail-text);
+  }
+
+  /* the photo stays square: as wide as half the page, but never taller than the screen */
+  .detail-main {
+    grid-template-columns: minmax(0, min(50% - 1.5 * var(--s), var(--detail-free) - var(--detail-thumb) - 6 * var(--s))) minmax(0, 1fr);
+    gap: calc(3 * var(--s));
+    margin-top: var(--s);
+  }
+
+  .detail-thumbs {
+    gap: calc(0.6 * var(--s));
+    margin-top: calc(0.8 * var(--s));
+  }
+
+  .detail-thumbs .product-thumb {
+    width: var(--detail-thumb);
+    border-radius: calc(0.8 * var(--s));
+  }
+
+  .detail-info {
+    display: flex;
+    flex-direction: column;
+    padding-block: 0;
+  }
+
+  .detail-info > p:first-child,
+  .detail-info legend {
+    font-size: var(--detail-text);
+    line-height: 1.4;
+  }
+
+  .detail-info > h1 {
+    margin-top: calc(0.2 * var(--s));
+    font-size: max(22px, 2 * var(--s));
+    line-height: 1.15;
+  }
+
+  .detail-info > h1 + p {
+    max-width: none;
+    margin-top: calc(0.4 * var(--s));
+    font-size: max(12px, var(--s));
+    line-height: 1.4;
+  }
+
+  .detail-info > fieldset {
+    margin-top: calc(0.9 * var(--s));
+  }
+
+  .detail-info > fieldset > div {
+    gap: calc(0.5 * var(--s));
+    margin-top: calc(0.4 * var(--s));
+  }
+
+  .detail-info > fieldset > div:has(> .detail-swatch) {
+    gap: max(10px, 0.75 * var(--s));
+    padding: 4px;
+  }
+
+  .detail-info .detail-swatch > span {
+    width: calc(2 * var(--s));
+    height: calc(2 * var(--s));
+  }
+
+  .detail-info .detail-chip {
+    min-height: calc(2 * var(--s));
+    padding: 0 calc(0.85 * var(--s));
+    font-size: var(--detail-text);
+  }
+
+  .detail-info > h2 {
+    margin-top: var(--s);
+    font-size: max(14px, 1.1 * var(--s));
+    line-height: 1.3;
+  }
+
+  .detail-info .detail-list {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    margin-top: calc(0.4 * var(--s));
+  }
+
+  .detail-info .detail-list > div {
+    flex: 1 0 auto;
+    align-items: center;
+    grid-template-columns: minmax(6rem, 9rem) 1fr;
+    padding: calc(0.2 * var(--s)) 0;
+    font-size: var(--detail-text);
+    line-height: 1.3;
+  }
+
+  .detail-order {
+    margin-top: calc(0.9 * var(--s));
+  }
+
+  .detail-order .order-box {
+    gap: calc(0.55 * var(--s));
+  }
+
+  .detail-order .order-box__price {
+    font-size: calc(1.5 * var(--s));
+  }
+
+  .detail-order .order-box__note,
+  .detail-order .order-box__variant,
+  .detail-order .order-field > span,
+  .detail-order .order-field > label {
+    margin-top: 0;
+    font-size: max(11px, 0.78 * var(--s));
+    line-height: 1.3;
+  }
+
+  .detail-order .order-field > input,
+  .detail-order .qty {
+    height: calc(2.2 * var(--s));
+    font-size: var(--detail-text);
+  }
+
+  .detail-order .order-box__total {
+    font-size: var(--detail-text);
+    line-height: 1.3;
+  }
+
+  .detail-order .order-btn {
+    min-height: calc(2.4 * var(--s));
+    font-size: var(--detail-text);
+  }
+}
+
+/* guests: no order fields below the details, so text and spacing can be larger */
+@media (min-width: 1024px) {
+  .detail-page:not(:has(.order-box)) {
+    --s: clamp(12px, var(--detail-free) / 45, 1.25rem);
+    --detail-text: max(14px, 0.9 * var(--s));
+    --detail-thumb: calc(4.2 * var(--s));
+  }
+
+  .detail-page:not(:has(.order-box)) .detail-info {
+    & > h1 {
+      margin-top: calc(0.4 * var(--s));
+      font-size: max(26px, 2.2 * var(--s));
+    }
+
+    & > h1 + p {
+      margin-top: calc(0.6 * var(--s));
+      font-size: max(15px, 1.05 * var(--s));
+    }
+
+    & > fieldset {
+      margin-top: calc(1.3 * var(--s));
+    }
+
+    & > fieldset > div {
+      margin-top: calc(0.55 * var(--s));
+    }
+
+    & .detail-chip {
+      min-height: calc(2.3 * var(--s));
+      padding: 0 calc(1 * var(--s));
+    }
+
+    & .detail-swatch > span {
+      width: calc(2.2 * var(--s));
+      height: calc(2.2 * var(--s));
+    }
+
+    & > h2 {
+      margin-top: calc(1.6 * var(--s));
+      font-size: max(17px, 1.2 * var(--s));
+    }
+
+    & .detail-list {
+      margin-top: calc(0.7 * var(--s));
+    }
+
+    & .detail-list > div {
+      padding: calc(0.4 * var(--s)) 0;
+    }
+  }
+}
+
+/* ---------- Phones: product photos to swipe through, with one circle per photo (PhotoSlider.jsx) ---------- */
+.photo-slider__track {
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 1.75rem;
+  background: #f4f4f6;
+}
+
+.photo-slider__track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-slider__track:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.photo-slider__slide {
+  flex: 0 0 100%;
+  aspect-ratio: 1;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.photo-slider__dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* larger area to tap, the circle itself is small */
+.photo-slider__dots button {
+  display: flex;
+  width: 1.5rem;
+  min-width: 0;
+  height: 2rem;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.photo-slider__dots button::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: rgb(22 53 91 / 0.22);
+  content: '';
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.photo-slider__dots button[aria-current]::before {
+  background: #16355b;
+  transform: scale(1.3);
+}
+
+.photo-slider__dots button:focus-visible {
+  border-radius: 9999px;
+  outline: 2px solid var(--color-brand);
+}
+
+@media (min-width: 768px) {
+  .photo-slider {
+    display: none;
+  }
+}
+
+/* ---------- Phones: toolbar, grid view and list view of the products ---------- */
+@media (max-width: 639px) {
+  /* first line: filter and grid/list; second line: number of products and sorting */
+  .shop-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+
+  .shop-page {
+    padding-top: 1.5rem;
+  }
+
+  .shop-toolbar > .shop-chip {
+    justify-self: start;
+    min-height: 2.75rem;
+  }
+
+  .shop-toolbar__right {
+    display: contents;
+  }
+
+  .shop-toolbar .view-toggle {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .shop-toolbar__right > :first-child {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  .shop-toolbar__right > .relative {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  /* the label stays for screen readers; the button itself says what it sorts by */
+  .shop-toolbar__right > .relative > span:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* every product is a card with a fine line, so it is clear which fields belong to which product */
+  .product-card {
+    border: 1px solid rgb(22 53 91 / 0.12);
+    border-radius: 1rem;
+    background: #fff;
+    padding: 0.75rem;
+  }
+
+  /* 16px: below that, iPhones zoom into the page when a field is tapped */
+  .product-card .order-input {
+    height: 2.75rem;
+    padding: 0 0.7rem;
+    font-size: 16px;
+  }
+
+  .product-card .order-btn {
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.15;
+  }
+
+  /* names are never cut: their last word is often the only difference between two articles */
+  .product-card h2 + p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .product-card h2 {
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .product-card h2 + p {
+    margin-top: 0.25rem;
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  /* ----- grid view ----- */
+  ul:has(> .product-card:not(.product-row)) {
+    gap: 0.75rem;
+  }
+
+  .product-card:not(.product-row) .product-media {
+    aspect-ratio: 1;
+  }
+
+  .product-card:not(.product-row) .product-media + p {
+    margin-top: 0.5rem;
+    font-size: 0.7rem;
+  }
+
+  .product-card .product-order {
+    padding-top: 0.6rem;
+  }
+
+  .product-card .product-order:empty {
+    display: none;
+  }
+
+  /* price and quantity in one line, Kommission, then the button over the whole width */
+  .product-card:not(.product-row) .order-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .product-card:not(.product-row) .order-price {
+    min-height: 0;
+    font-size: 1.1rem;
+  }
+
+  .product-card:not(.product-row) .order-form > .order-input {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .product-card:not(.product-row) .order-line {
+    display: contents;
+  }
+
+  .product-card:not(.product-row) .order-input--qty {
+    grid-row: 1;
+    grid-column: 2;
+    width: 3rem;
+    height: 2.5rem;
+    padding: 0 0.25rem;
+  }
+
+  .product-card:not(.product-row) .order-btn {
+    grid-row: 3;
+    grid-column: 1 / -1;
+  }
+
+  /* ----- list view: picture, price and quantity on the left, text, Kommission and button on the right ----- */
+  .product-list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .product-list > .product-row,
+  .product-list > .product-row:first-child {
+    display: block;
+    padding: 0.75rem;
+  }
+
+  .product-row__link {
+    gap: 0.75rem;
+  }
+
+  .product-row .product-row__media {
+    width: 5.5rem;
+  }
+
+  .product-row__text {
+    flex: 1;
+  }
+
+  .product-row .order-form {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.6rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(22 53 91 / 0.08);
+  }
+
+  .product-row .order-price {
+    min-height: 0;
+    font-size: 1.1rem;
+  }
+
+  .product-row .order-line {
+    display: contents;
+  }
+
+  .product-row .order-input--qty {
+    width: 100%;
+  }
+}

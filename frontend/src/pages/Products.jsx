@@ -14,6 +14,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { useCatalog } from '../context/CatalogContext.jsx'
 import useFilters from '../hooks/useFilters.js'
 import useMediaQuery from '../hooks/useMediaQuery.js'
+import useListUnit from '../hooks/useListUnit.js'
 import useRootFontSize from '../hooks/useRootFontSize.js'
 import usePrices, { lowestPrice } from '../hooks/usePrices.js'
 import { filterProducts } from '../utils/filterProducts.js'
@@ -97,6 +98,7 @@ export default function Products() {
   const isDesktop = useMediaQuery('(min-width: 1024px)')
   const isTablet = useMediaQuery('(min-width: 768px)')
   const rem = useRootFontSize()
+  const unit = useListUnit() // --u in styles/product-list.css
   const sideBySide = isTablet // sidebar next to the grid; below that the panel sits above the grid
   const [sidebarOpen, setSidebarOpen] = useState(readStoredOpen)
   const sidebarRef = useRef(null)
@@ -174,14 +176,14 @@ export default function Products() {
   const group = filters.group.length === 1 ? category?.groups.find(({ code }) => code === filters.group[0]) : null
 
   // Grid of product cards; the loading placeholders use the same grid, so nothing jumps when products arrive
-  const gridClass = `grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:gap-x-8 lg:gap-y-14 ${
+  const gridClass = `shop-grid grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 lg:gap-x-8 lg:gap-y-14 ${
     sideBySide && sidebarOpen ? 'lg:grid-cols-3' : 'md:grid-cols-3 lg:grid-cols-4'
   }`
 
-  // Sidebar width in rem (18.75rem = 300px on a normal screen), turned into px for the open/close animation, so the
-  // filter column grows with the text on big screens instead of squeezing it letter by letter
-  const sidebarWidth = (isDesktop ? 18.75 : 15.5) * rem
-  const sidebarGap = (isDesktop ? 2 : 1.25) * rem
+  // Sidebar width in the unit of its text, turned into px for the open/close animation, so the column always fits
+  // what is in it (desktop: the compact list's unit, tablet: rem)
+  const sidebarWidth = isDesktop ? 17 * unit : 15.5 * rem
+  const sidebarGap = isDesktop ? 1.75 * unit : 1.25 * rem
   const panel = (
     <FilterPanel
       id={panelId}
@@ -194,16 +196,16 @@ export default function Products() {
   )
 
   return (
-    <div className="mx-auto max-w-[96rem] px-4 pb-20 pt-10 sm:px-8 lg:px-16 lg:pt-14">
+    <div style={{ '--u': `${unit}px` }} className="shop-page mx-auto max-w-[96rem] px-4 pb-20 pt-10 sm:px-8 lg:px-16 lg:pt-5">
       <h1 className="type-page-title text-center wrap-anywhere">
         {group ? nameOf(t, group) : category ? nameOf(t, category) : t('categories.all')}
       </h1>
 
       {/* Filter button on the left, number of products and sorting on the right */}
-      <div ref={toolbarRef} className="mt-8 flex scroll-mt-28 flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:mt-12">
+      <div ref={toolbarRef} className="shop-toolbar mt-8 flex scroll-mt-28 flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:mt-2">
         <FilterButton open={panelOpen} count={activeCount} controls={panelId} onClick={() => setPanelOpen(!panelOpen)} />
 
-        <div className="flex flex-wrap items-center justify-end gap-x-5 gap-y-3 text-sm text-heading sm:gap-x-8">
+        <div className="shop-toolbar__right flex flex-wrap items-center justify-end gap-x-5 gap-y-3 text-sm text-heading sm:gap-x-8">
           {catalog.status === 'loading' ? (
             <Skeleton className="h-4 w-20" />
           ) : (
@@ -225,7 +227,7 @@ export default function Products() {
         </div>
       </div>
 
-      <div className="mt-6 md:mt-8 md:flex md:items-start lg:mt-10">
+      <div className="mt-6 md:mt-8 md:flex md:items-start lg:mt-5">
         <AnimatePresence initial={false}>
           {/* Tablet and desktop: sidebar that grows from the left and pushes the grid */}
           {sideBySide && sidebarOpen && (
@@ -280,7 +282,7 @@ export default function Products() {
               ))}
             </ul>
           ) : products.length > 0 ? (
-            <ul className={gridClass}>
+            <ul className={gridClass} data-orders={isLoggedIn}>
               {pageItems.map((product) => (
                 <ProductCard key={product.id} product={product} colors={filters.color} />
               ))}

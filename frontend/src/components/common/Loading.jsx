@@ -50,7 +50,7 @@ export function ProductGridSkeleton({ count = 8, className = '' }) {
     <ul className={className} aria-busy="true" aria-label={t('products.loading')}>
       {Array.from({ length: count }, (_, index) => (
         <li key={index} className="flex flex-col">
-          <Skeleton className="aspect-[5/6] w-full rounded-2xl" />
+          <Skeleton className="product-media aspect-[5/6] w-full rounded-2xl" />
           <Skeleton className="mt-4 h-3 w-20" />
           <Skeleton className="mt-2 h-5 w-3/4" />
           <Skeleton className="mt-2 h-3.5 w-full" />
