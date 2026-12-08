@@ -81,11 +81,22 @@ describe('searchProducts', () => {
 })
 
 describe('product texts per language', () => {
-  it('uses NAV translations and falls back to German', () => {
+  it('uses NAV translations, then English, then German', () => {
     assert.equal(productName(products[0], 'en'), 'Diabetic Sock classic')
-    assert.equal(productName(products[0], 'it'), 'Diabetiker Socke klassisch')
+    // until Ihle's January translations: a language without a text shows English
+    assert.equal(productName(products[0], 'it'), 'Diabetic Sock classic')
+    assert.equal(productDescription(products[0], 'fr'), 'loop cuff')
+    // German always German
+    assert.equal(productName(products[0], 'de'), 'Diabetiker Socke klassisch')
+    assert.equal(productDescription(products[0], 'de'), 'Umhängerand')
     assert.equal(productDescription(products[0], 'en'), 'loop cuff')
     assert.equal(productName(products[1], 'en'), 'Diabetiker Silbersocke')
+    assert.equal(productName(products[1], 'it'), 'Diabetiker Silbersocke')
     assert.equal(productName({ name: 'X' }, 'en'), 'X')
+    // per field: an own name, no own description → English description; no English one → German
+    const partly = { name: 'Socke', description: 'kurz', translations: { fr: { name: 'Chaussette' }, en: { name: 'Sock', description: 'short' } } }
+    assert.equal(productName(partly, 'fr'), 'Chaussette')
+    assert.equal(productDescription(partly, 'fr'), 'short')
+    assert.equal(productDescription({ ...partly, translations: { en: { name: 'Sock' } } }, 'cs'), 'kurz')
   })
 })

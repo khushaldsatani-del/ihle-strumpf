@@ -7,7 +7,11 @@ import { useAuth } from './context/contexts.js'
 import CustomerDetail from './pages/CustomerDetail.jsx'
 import Customers from './pages/Customers.jsx'
 import Import from './pages/Import.jsx'
+import JobEdit from './pages/JobEdit.jsx'
+import Jobs from './pages/Jobs.jsx'
 import Login from './pages/Login.jsx'
+import News from './pages/News.jsx'
+import NewsEdit from './pages/NewsEdit.jsx'
 import NotFound from './pages/NotFound.jsx'
 import OrderDetail from './pages/OrderDetail.jsx'
 import Orders from './pages/Orders.jsx'
@@ -45,6 +49,10 @@ export default function App() {
           <Route path="products" element={<Products />} />
           <Route path="products/:id" element={<ProductDetail />} />
           <Route path="import" element={<Import />} />
+          <Route path="news" element={<News />} />
+          <Route path="news/:id" element={<NewsEdit />} />
+          <Route path="jobs" element={<Jobs />} />
+          <Route path="jobs/:id" element={<JobEdit />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

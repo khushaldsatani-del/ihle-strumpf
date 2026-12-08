@@ -11,9 +11,14 @@ const AboutUs = lazy(() => import('./pages/AboutUs.jsx'))
 const AccountOrders = lazy(() => import('./pages/account/Orders.jsx'))
 const Addresses = lazy(() => import('./pages/account/Addresses.jsx'))
 const Cart = lazy(() => import('./pages/Cart.jsx'))
+const Catalog = lazy(() => import('./pages/Catalog.jsx'))
 const Checkout = lazy(() => import('./pages/Checkout.jsx'))
+const JobDetail = lazy(() => import('./pages/JobDetail.jsx'))
+const Jobs = lazy(() => import('./pages/Jobs.jsx'))
 const Login = lazy(() => import('./pages/Login.jsx'))
 const Material = lazy(() => import('./pages/Material.jsx'))
+const News = lazy(() => import('./pages/News.jsx'))
+const NewsArticle = lazy(() => import('./pages/NewsArticle.jsx'))
 const NotFound = lazy(() => import('./pages/NotFound.jsx'))
 const ProductDetail = lazy(() => import('./pages/ProductDetail.jsx'))
 const Products = lazy(() => import('./pages/Products.jsx'))
@@ -24,9 +29,6 @@ const Settings = lazy(() => import('./pages/account/Settings.jsx'))
 
 // Pages linked from the footer that are not built yet: path -> i18n key of the title
 const FOOTER_PAGES = {
-  '/news': 'footer.news',
-  '/catalog': 'footer.catalog',
-  '/jobs': 'footer.jobs',
   '/newsletter': 'footer.newsletter',
   '/imprint': 'footer.imprint',
   '/privacy': 'footer.privacy',
@@ -50,6 +52,11 @@ export default function AppRoutes() {
         <Route path="/services" element={<Services />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/catalog" element={<Catalog />} />
+        <Route path="/news" element={<News />} />
+        <Route path="/news/:id" element={<NewsArticle />} />
+        <Route path="/jobs" element={<Jobs />} />
+        <Route path="/jobs/:id" element={<JobDetail />} />
         <Route path="/search" element={<Search />} />
         <Route path="/login" element={<Login />} />
         <Route path="/cart" element={<Cart />} />

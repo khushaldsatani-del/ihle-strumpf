@@ -1,4 +1,4 @@
-import { Boxes, FileUp, LogOut, Menu, ReceiptText, RotateCw, Users, X } from 'lucide-react'
+import { Boxes, BriefcaseBusiness, FileUp, LogOut, Menu, Newspaper, ReceiptText, RotateCw, Users, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
@@ -10,6 +10,8 @@ const NAV = [
   { to: '/orders', key: 'orders', icon: ReceiptText },
   { to: '/customers', key: 'customers', icon: Users },
   { to: '/products', key: 'products', icon: Boxes },
+  { to: '/news', key: 'news', icon: Newspaper },
+  { to: '/jobs', key: 'jobs', icon: BriefcaseBusiness },
   { to: '/import', key: 'import', icon: FileUp },
 ]
 

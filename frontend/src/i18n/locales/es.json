@@ -849,5 +849,59 @@
     "staffTitle": "Nuestros representantes",
     "route": "Cómo llegar",
     "international": "Ventas internacionales"
+  },
+  "catalog": {
+    "label": "Descargas",
+    "title": "Catálogo y folletos",
+    "intro": "Nuestro catálogo actual y folletos en PDF: para ver, imprimir y compartir.",
+    "coverTitle": "Catálogo",
+    "catalogTitle": "El catálogo ihle®",
+    "catalogText": "Todos los calcetines, medias y textiles, materiales, tallas y colores de un vistazo.",
+    "language": "Idioma del catálogo",
+    "open": "Abrir catálogo",
+    "flyersTitle": "Folletos",
+    "flyersText": "Folletos sobre productos concretos, para tu asesoramiento y tus clientes.",
+    "germanOnly": "Solo en alemán",
+    "flyers": {
+      "diabetes": "Calcetines para diabéticos",
+      "chopart": "Calcetines Chopart",
+      "corset": "Camisetas bajo corsé"
+    }
+  },
+  "news": {
+    "label": "Noticias",
+    "title": "Noticias y eventos",
+    "intro": "Ferias, nuevos productos y novedades de nuestra empresa, todo de un vistazo.",
+    "readMore": "Leer más",
+    "back": "Todas las noticias",
+    "more": "Más información",
+    "empty": "Todavía no hay noticias",
+    "emptyText": "Vuelva a visitarnos pronto.",
+    "error": "No se han podido cargar las noticias.",
+    "retry": "Reintentar",
+    "notFound": "Esta noticia ya no existe.",
+    "otherNews": "Más noticias"
+  },
+  "jobs": {
+    "label": "Empleo",
+    "title": "Formación y empleo en Ihle",
+    "intro": "Empiece su formación o su próximo empleo en Ihle, en Wolkenstein.",
+    "categories": {
+      "apprenticeship": "Formación profesional",
+      "job": "Ofertas de empleo"
+    },
+    "applyTitle": "Candidatura",
+    "applyText": "Envíe su candidatura a:",
+    "flyer": "Descargar el folleto de formación",
+    "empty": "No hay vacantes en este momento",
+    "emptyText": "Las candidaturas espontáneas siempre son bienvenidas.",
+    "error": "No se pudieron cargar las ofertas.",
+    "retry": "Reintentar",
+    "back": "Todas las vacantes",
+    "otherJobs": "Más vacantes",
+    "notFound": "Esta vacante ya no existe.",
+    "more": "Más información",
+    "applyNow": "Enviar candidatura",
+    "mailSubject": "Candidatura: {{title}}"
   }
 }

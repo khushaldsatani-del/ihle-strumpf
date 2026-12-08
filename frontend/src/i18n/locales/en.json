@@ -849,5 +849,59 @@
     "staffTitle": "Our field staff",
     "route": "Plan route",
     "international": "International Sales"
+  },
+  "catalog": {
+    "label": "Downloads",
+    "title": "Catalogue & brochures",
+    "intro": "Our current catalogue and brochures as PDF – to view, print and pass on.",
+    "coverTitle": "Catalogue",
+    "catalogTitle": "The ihle® catalogue",
+    "catalogText": "All socks and textiles, materials, sizes and colours at a glance.",
+    "language": "Catalogue language",
+    "open": "Open catalogue",
+    "flyersTitle": "Brochures",
+    "flyersText": "Flyers on individual products, for your consultations and to hand to your customers.",
+    "germanOnly": "German only",
+    "flyers": {
+      "diabetes": "Diabetic socks",
+      "chopart": "Chopart socks",
+      "corset": "Brace undershirts"
+    }
+  },
+  "news": {
+    "label": "News",
+    "title": "News and events",
+    "intro": "Trade fairs, new products and news from our company – all in one place.",
+    "readMore": "Read more",
+    "back": "All news",
+    "more": "Learn more",
+    "empty": "No news yet",
+    "emptyText": "Please check back soon.",
+    "error": "The news could not be loaded.",
+    "retry": "Try again",
+    "notFound": "This news item no longer exists.",
+    "otherNews": "More news"
+  },
+  "jobs": {
+    "label": "Careers",
+    "title": "Training & Jobs at Ihle",
+    "intro": "Start your apprenticeship or your next job with Ihle in Wolkenstein.",
+    "categories": {
+      "apprenticeship": "Apprenticeships",
+      "job": "Jobs"
+    },
+    "applyTitle": "Apply",
+    "applyText": "Please send your application to:",
+    "flyer": "Download the training flyer",
+    "empty": "No open positions at the moment",
+    "emptyText": "Unsolicited applications are always welcome.",
+    "error": "The jobs could not be loaded.",
+    "retry": "Try again",
+    "back": "All positions",
+    "otherJobs": "More positions",
+    "notFound": "This position no longer exists.",
+    "more": "Learn more",
+    "applyNow": "Apply now",
+    "mailSubject": "Application: {{title}}"
   }
 }

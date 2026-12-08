@@ -875,5 +875,59 @@
     "staffTitle": "Naši obchodní zástupci",
     "route": "Naplánovat trasu",
     "international": "Mezinárodní prodej"
+  },
+  "catalog": {
+    "label": "Ke stažení",
+    "title": "Katalog a prospekty",
+    "intro": "Náš aktuální katalog a prospekty ve formátu PDF – k prohlížení, tisku a předání.",
+    "coverTitle": "Katalog",
+    "catalogTitle": "Katalog ihle®",
+    "catalogText": "Všechny ponožky, punčochy a textilie, materiály, velikosti a barvy přehledně na jednom místě.",
+    "language": "Jazyk katalogu",
+    "open": "Otevřít katalog",
+    "flyersTitle": "Prospekty",
+    "flyersText": "Letáky k jednotlivým produktům pro poradenství i pro vaše zákazníky.",
+    "germanOnly": "Pouze v němčině",
+    "flyers": {
+      "diabetes": "Ponožky pro diabetiky",
+      "chopart": "Ponožky Chopart",
+      "corset": "Trička pod korzet"
+    }
+  },
+  "news": {
+    "label": "Aktuality",
+    "title": "Novinky a akce",
+    "intro": "Veletrhy, nové produkty a novinky z naší firmy – vše na jednom místě.",
+    "readMore": "Číst dál",
+    "back": "Všechny aktuality",
+    "more": "Zjistit více",
+    "empty": "Zatím žádné aktuality",
+    "emptyText": "Brzy se sem vraťte.",
+    "error": "Aktuality se nepodařilo načíst.",
+    "retry": "Zkusit znovu",
+    "notFound": "Tato zpráva již neexistuje.",
+    "otherNews": "Další aktuality"
+  },
+  "jobs": {
+    "label": "Kariéra",
+    "title": "Vzdělávání a práce v Ihle",
+    "intro": "Začněte své vyučení nebo další práci u Ihle ve Wolkensteinu.",
+    "categories": {
+      "apprenticeship": "Učební obory",
+      "job": "Volná místa"
+    },
+    "applyTitle": "Přihláška",
+    "applyText": "Svou přihlášku prosím zašlete na:",
+    "flyer": "Stáhnout leták o vzdělávání",
+    "empty": "Momentálně nejsou volná místa",
+    "emptyText": "Spontánní žádosti jsou vždy vítány.",
+    "error": "Nabídky se nepodařilo načíst.",
+    "retry": "Zkusit znovu",
+    "back": "Všechna místa",
+    "otherJobs": "Další místa",
+    "notFound": "Toto místo již neexistuje.",
+    "more": "Zjistit více",
+    "applyNow": "Podat přihlášku",
+    "mailSubject": "Přihláška: {{title}}"
   }
 }

@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: process.env.API_TARGET || 'http://localhost:5000', // API_TARGET: a second backend, e.g. for tests
+        target: process.env.API_TARGET || 'http://localhost:5003', // API_TARGET: a second backend, e.g. for tests
         changeOrigin: true,
       },
     },

@@ -849,5 +849,59 @@
     "staffTitle": "Våra säljare på fältet",
     "route": "Planera rutt",
     "international": "Internationell försäljning"
+  },
+  "catalog": {
+    "label": "Nedladdningar",
+    "title": "Katalog och broschyrer",
+    "intro": "Vår aktuella katalog och våra broschyrer som pdf – att läsa, skriva ut och dela.",
+    "coverTitle": "Katalog",
+    "catalogTitle": "ihle®-katalogen",
+    "catalogText": "Alla strumpor och textilier, material, storlekar och färger samlat på ett ställe.",
+    "language": "Katalogens språk",
+    "open": "Öppna katalogen",
+    "flyersTitle": "Broschyrer",
+    "flyersText": "Flyers om enskilda produkter, för din rådgivning och dina kunder.",
+    "germanOnly": "Endast på tyska",
+    "flyers": {
+      "diabetes": "Diabetesstrumpor",
+      "chopart": "Chopart-strumpor",
+      "corset": "Undertröjor för korsett"
+    }
+  },
+  "news": {
+    "label": "Nyheter",
+    "title": "Nyheter och evenemang",
+    "intro": "Mässor, nya produkter och nyheter från vårt företag – allt på ett ställe.",
+    "readMore": "Läs mer",
+    "back": "Alla nyheter",
+    "more": "Ta reda på mer",
+    "empty": "Inga nyheter ännu",
+    "emptyText": "Titta in igen snart.",
+    "error": "Nyheterna kunde inte laddas.",
+    "retry": "Försök igen",
+    "notFound": "Den här nyheten finns inte längre.",
+    "otherNews": "Fler nyheter"
+  },
+  "jobs": {
+    "label": "Karriär",
+    "title": "Utbildning & jobb hos Ihle",
+    "intro": "Börja din lärlingsutbildning eller ditt nästa jobb hos Ihle i Wolkenstein.",
+    "categories": {
+      "apprenticeship": "Lärlingsutbildningar",
+      "job": "Lediga jobb"
+    },
+    "applyTitle": "Ansökan",
+    "applyText": "Skicka din ansökan till:",
+    "flyer": "Ladda ner utbildningsfoldern",
+    "empty": "Inga lediga tjänster just nu",
+    "emptyText": "Spontanansökningar är alltid välkomna.",
+    "error": "Jobben kunde inte laddas.",
+    "retry": "Försök igen",
+    "back": "Alla tjänster",
+    "otherJobs": "Fler tjänster",
+    "notFound": "Den här tjänsten finns inte längre.",
+    "more": "Läs mer",
+    "applyNow": "Ansök nu",
+    "mailSubject": "Ansökan: {{title}}"
   }
 }

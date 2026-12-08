@@ -9,7 +9,7 @@ import { startDraining } from './utils/lifecycle.js'
 // • between instances: Render's load balancer spreads requests over all running instances (render.yaml: scaling)
 // • inside one instance: WEB_CONCURRENCY processes (default 1) share the port; Node's cluster hands out the
 //   connections in turn, so a multi-core instance uses all its cores
-const PORT = Number(process.env.PORT) || 5000
+const PORT = Number(process.env.PORT) || 5003 // not 5000: macOS AirPlay Receiver holds 5000
 const WORKERS = Math.max(1, Math.min(Number(process.env.WEB_CONCURRENCY) || 1, availableParallelism()))
 // On shutdown: first keep answering for a moment while the health check already says 503, so the load balancer
 // moves traffic away before the port closes; then wait for running requests, at most until the timeout

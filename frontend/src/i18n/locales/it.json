@@ -849,5 +849,59 @@
     "staffTitle": "I nostri agenti",
     "route": "Calcola percorso",
     "international": "Vendite internazionali"
+  },
+  "catalog": {
+    "label": "Download",
+    "title": "Catalogo e opuscoli",
+    "intro": "Il nostro catalogo attuale e gli opuscoli in PDF – da consultare, stampare e condividere.",
+    "coverTitle": "Catalogo",
+    "catalogTitle": "Il catalogo ihle®",
+    "catalogText": "Tutte le calze e i prodotti tessili, materiali, taglie e colori a colpo d’occhio.",
+    "language": "Lingua del catalogo",
+    "open": "Apri il catalogo",
+    "flyersTitle": "Opuscoli",
+    "flyersText": "Volantini sui singoli prodotti, per la tua consulenza e i tuoi clienti.",
+    "germanOnly": "Solo in tedesco",
+    "flyers": {
+      "diabetes": "Calze per diabetici",
+      "chopart": "Calze Chopart",
+      "corset": "Maglie sotto corsetto"
+    }
+  },
+  "news": {
+    "label": "Novità",
+    "title": "Novità ed eventi",
+    "intro": "Fiere, nuovi prodotti e notizie dalla nostra azienda – tutto a colpo d’occhio.",
+    "readMore": "Leggi di più",
+    "back": "Tutte le novità",
+    "more": "Scopri di più",
+    "empty": "Ancora nessuna novità",
+    "emptyText": "Torni a trovarci presto.",
+    "error": "Non è stato possibile caricare le novità.",
+    "retry": "Riprova",
+    "notFound": "Questa notizia non esiste più.",
+    "otherNews": "Altre novità"
+  },
+  "jobs": {
+    "label": "Carriera",
+    "title": "Formazione e lavoro da Ihle",
+    "intro": "Inizi la Sua formazione o il Suo prossimo lavoro da Ihle a Wolkenstein.",
+    "categories": {
+      "apprenticeship": "Apprendistato",
+      "job": "Offerte di lavoro"
+    },
+    "applyTitle": "Candidatura",
+    "applyText": "Invii la Sua candidatura a:",
+    "flyer": "Scarica il volantino sulla formazione",
+    "empty": "Al momento nessuna posizione aperta",
+    "emptyText": "Le candidature spontanee sono sempre benvenute.",
+    "error": "Non è stato possibile caricare le offerte.",
+    "retry": "Riprova",
+    "back": "Tutte le posizioni",
+    "otherJobs": "Altre posizioni",
+    "notFound": "Questa posizione non esiste più.",
+    "more": "Scopri di più",
+    "applyNow": "Candidati ora",
+    "mailSubject": "Candidatura: {{title}}"
   }
 }

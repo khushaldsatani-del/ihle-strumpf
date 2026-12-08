@@ -849,5 +849,59 @@
     "staffTitle": "Unser Außendienst",
     "route": "Route planen",
     "international": "Internationaler Vertrieb"
+  },
+  "catalog": {
+    "label": "Downloads",
+    "title": "Katalog & Prospekte",
+    "intro": "Unser aktueller Katalog und Prospektmaterial als PDF – zum Ansehen, Ausdrucken und Weitergeben.",
+    "coverTitle": "Katalog",
+    "catalogTitle": "Der ihle® Katalog",
+    "catalogText": "Alle Strümpfe und Textilien, Materialien, Größen und Farben auf einen Blick.",
+    "language": "Sprache des Katalogs",
+    "open": "Katalog öffnen",
+    "flyersTitle": "Prospektmaterial",
+    "flyersText": "Flyer zu einzelnen Produkten, für Ihre Beratung und Ihre Kunden.",
+    "germanOnly": "Nur auf Deutsch",
+    "flyers": {
+      "diabetes": "Diabetiker-Strümpfe",
+      "chopart": "Chopart-Strümpfe",
+      "corset": "Korsett-Shirts"
+    }
+  },
+  "news": {
+    "label": "Aktuelles",
+    "title": "Neuigkeiten und Termine",
+    "intro": "Messen, neue Produkte und Neues aus unserem Haus – hier finden Sie alles auf einen Blick.",
+    "readMore": "Weiterlesen",
+    "back": "Alle Neuigkeiten",
+    "more": "Mehr erfahren",
+    "empty": "Noch keine Neuigkeiten",
+    "emptyText": "Schauen Sie bald wieder vorbei.",
+    "error": "Die Neuigkeiten konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "notFound": "Diese Meldung gibt es nicht mehr.",
+    "otherNews": "Weitere Neuigkeiten"
+  },
+  "jobs": {
+    "label": "Karriere",
+    "title": "Ausbildung & Jobs bei Ihle",
+    "intro": "Starten Sie Ihre Ausbildung oder Ihren nächsten Job bei Ihle in Wolkenstein.",
+    "categories": {
+      "apprenticeship": "Ausbildung",
+      "job": "Stellenangebote"
+    },
+    "applyTitle": "Bewerbung",
+    "applyText": "Bitte senden Sie Ihre Bewerbung an:",
+    "flyer": "Flyer Ausbildung herunterladen",
+    "empty": "Zurzeit keine offenen Stellen",
+    "emptyText": "Initiativbewerbungen sind jederzeit willkommen.",
+    "error": "Die Stellen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "back": "Alle Stellen",
+    "otherJobs": "Weitere Stellen",
+    "notFound": "Diese Stelle gibt es nicht mehr.",
+    "more": "Mehr erfahren",
+    "applyNow": "Jetzt bewerben",
+    "mailSubject": "Bewerbung: {{title}}"
   }
 }

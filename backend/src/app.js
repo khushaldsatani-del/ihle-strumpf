@@ -1,7 +1,10 @@
 import compression from 'compression'
 import cookieParser from 'cookie-parser'
 import express from 'express'
+import { requireAdmin } from './middleware/auth.js'
 import adminRoutes from './modules/admin/adminRoutes.js'
+import { adminJobs, shopJobs } from './modules/content/jobsRoutes.js'
+import { adminNews, shopNews } from './modules/content/newsRoutes.js'
 import photoRoutes from './modules/photos/photoRoutes.js'
 import shopRoutes from './modules/shop/shopRoutes.js'
 import { isDraining } from './utils/lifecycle.js'
@@ -37,7 +40,13 @@ app.use((req, res, next) => {
 })
 app.get('/api/health', (req, res) => (isDraining() ? res.status(503).json({ ok: false }) : res.json({ ok: true })))
 app.use('/api/photos', photoRoutes)
+// News ("Aktuelles"): public list for the shop, editing only with an admin session
+app.use('/api/shop/news', shopNews)
+// Training & jobs ("Ausbildung & Jobs"): public list for the shop, editing only with an admin session
+app.use('/api/shop/jobs', shopJobs)
 app.use('/api/shop', shopRoutes)
+app.use('/api/admin/news', requireAdmin, adminNews)
+app.use('/api/admin/jobs', requireAdmin, adminJobs)
 app.use('/api/admin', adminRoutes)
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'notFound' }))

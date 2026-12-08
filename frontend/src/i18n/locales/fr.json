@@ -849,5 +849,59 @@
     "staffTitle": "Nos représentants",
     "route": "Itinéraire",
     "international": "Ventes internationales"
+  },
+  "catalog": {
+    "label": "Téléchargements",
+    "title": "Catalogue et brochures",
+    "intro": "Notre catalogue actuel et nos brochures en PDF – à consulter, imprimer et transmettre.",
+    "coverTitle": "Catalogue",
+    "catalogTitle": "Le catalogue ihle®",
+    "catalogText": "Toutes nos chaussettes, bas et textiles, matières, tailles et couleurs en un coup d’œil.",
+    "language": "Langue du catalogue",
+    "open": "Ouvrir le catalogue",
+    "flyersTitle": "Brochures",
+    "flyersText": "Des dépliants sur certains produits, pour vos conseils et vos clients.",
+    "germanOnly": "En allemand uniquement",
+    "flyers": {
+      "diabetes": "Chaussettes pour diabétiques",
+      "chopart": "Chaussettes Chopart",
+      "corset": "Maillots sous corset"
+    }
+  },
+  "news": {
+    "label": "Actualités",
+    "title": "Actualités et événements",
+    "intro": "Salons, nouveaux produits et nouvelles de notre entreprise – tout en un coup d’œil.",
+    "readMore": "Lire la suite",
+    "back": "Toutes les actualités",
+    "more": "En savoir plus",
+    "empty": "Pas encore d’actualités",
+    "emptyText": "Revenez bientôt.",
+    "error": "Les actualités n’ont pas pu être chargées.",
+    "retry": "Réessayer",
+    "notFound": "Cette actualité n’existe plus.",
+    "otherNews": "Autres actualités"
+  },
+  "jobs": {
+    "label": "Carrière",
+    "title": "Formation et emplois chez Ihle",
+    "intro": "Commencez votre apprentissage ou votre prochain emploi chez Ihle à Wolkenstein.",
+    "categories": {
+      "apprenticeship": "Apprentissage",
+      "job": "Offres d'emploi"
+    },
+    "applyTitle": "Candidature",
+    "applyText": "Merci d’envoyer votre candidature à :",
+    "flyer": "Télécharger le dépliant formation",
+    "empty": "Aucun poste ouvert pour le moment",
+    "emptyText": "Les candidatures spontanées sont toujours les bienvenues.",
+    "error": "Les offres n’ont pas pu être chargées.",
+    "retry": "Réessayer",
+    "back": "Tous les postes",
+    "otherJobs": "Autres postes",
+    "notFound": "Ce poste n’existe plus.",
+    "more": "En savoir plus",
+    "applyNow": "Postuler",
+    "mailSubject": "Candidature : {{title}}"
   }
 }

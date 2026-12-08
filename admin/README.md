@@ -5,7 +5,7 @@ Separate React app for Ihle staff to check the data exchanged with NAV (phase 1,
 
 ```bash
 npm install
-npm run dev   # http://localhost:5174 (needs the backend on http://localhost:5000)
+npm run dev   # http://localhost:5174 (needs the backend on http://localhost:5003)
 ```
 
 ## Backend

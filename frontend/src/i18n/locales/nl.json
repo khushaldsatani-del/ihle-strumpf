@@ -849,5 +849,59 @@
     "staffTitle": "Onze buitendienst",
     "route": "Route plannen",
     "international": "Internationale verkoop"
+  },
+  "catalog": {
+    "label": "Downloads",
+    "title": "Catalogus en brochures",
+    "intro": "Onze actuele catalogus en brochures als pdf – om te bekijken, af te drukken en door te geven.",
+    "coverTitle": "Catalogus",
+    "catalogTitle": "De ihle®-catalogus",
+    "catalogText": "Alle sokken, kousen en textiel, materialen, maten en kleuren in één oogopslag.",
+    "language": "Taal van de catalogus",
+    "open": "Catalogus openen",
+    "flyersTitle": "Brochures",
+    "flyersText": "Flyers over afzonderlijke producten, voor je advies en je klanten.",
+    "germanOnly": "Alleen in het Duits",
+    "flyers": {
+      "diabetes": "Diabetessokken",
+      "chopart": "Chopart-sokken",
+      "corset": "Onderhemden voor onder het korset"
+    }
+  },
+  "news": {
+    "label": "Nieuws",
+    "title": "Nieuws en evenementen",
+    "intro": "Beurzen, nieuwe producten en nieuws uit ons bedrijf – alles in één oogopslag.",
+    "readMore": "Lees meer",
+    "back": "Al het nieuws",
+    "more": "Meer informatie",
+    "empty": "Nog geen nieuws",
+    "emptyText": "Kom binnenkort terug.",
+    "error": "Het nieuws kon niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "notFound": "Dit nieuwsbericht bestaat niet meer.",
+    "otherNews": "Meer nieuws"
+  },
+  "jobs": {
+    "label": "Carrière",
+    "title": "Opleiding & werk bij Ihle",
+    "intro": "Begin uw opleiding of uw volgende baan bij Ihle in Wolkenstein.",
+    "categories": {
+      "apprenticeship": "Opleidingen",
+      "job": "Vacatures"
+    },
+    "applyTitle": "Solliciteren",
+    "applyText": "Stuur uw sollicitatie naar:",
+    "flyer": "Opleidingsfolder downloaden",
+    "empty": "Op dit moment geen vacatures",
+    "emptyText": "Open sollicitaties zijn altijd welkom.",
+    "error": "De vacatures konden niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "back": "Alle vacatures",
+    "otherJobs": "Meer vacatures",
+    "notFound": "Deze vacature bestaat niet meer.",
+    "more": "Meer informatie",
+    "applyNow": "Nu solliciteren",
+    "mailSubject": "Sollicitatie: {{title}}"
   }
 }

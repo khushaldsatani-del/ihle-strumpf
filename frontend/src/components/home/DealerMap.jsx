@@ -61,6 +61,16 @@ export default function DealerMap({ target, label, start, outlet, locateLabel, l
   // Create the map when the section becomes visible
   useEffect(() => {
     const container = containerRef.current
+    // Leaflet only notices a change of the window size. The box can also grow on its own (on the contact page it
+    // stretches to the height of the cards beside it), so the map is told about every size change of its box;
+    // otherwise the map picture keeps its first size and the rest of the box stays empty.
+    let frame = 0
+    const resizeObserver = new ResizeObserver(() => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => mapRef.current?.invalidateSize())
+    })
+    resizeObserver.observe(container)
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting || mapRef.current) return
@@ -91,6 +101,8 @@ export default function DealerMap({ target, label, start, outlet, locateLabel, l
 
     return () => {
       observer.disconnect()
+      resizeObserver.disconnect()
+      cancelAnimationFrame(frame)
       mapRef.current?.remove()
       mapRef.current = null
     }
