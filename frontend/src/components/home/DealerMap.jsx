@@ -14,7 +14,8 @@ const ATTRIBUTION =
 const escape = (text) =>
   String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char])
 
-// A map pin (drawn in CSS, see .map-pin in global.css); variant: 'outlet' (Ihle red, pulsing), 'place' (Ihle blue)
+// A map pin (drawn in CSS, see .map-pin in global.css); variant: 'outlet' (Ihle red, pulsing), 'place' (Ihle blue),
+// 'dealer' (Ihle red, still)
 const pin = (variant) =>
   L.divIcon({
     className: '',
@@ -25,6 +26,24 @@ const pin = (variant) =>
     tooltipAnchor: [0, -40],
   })
 
+// Info window of a dealer from the dealer search: name, address, phone, e-mail, website and the route
+function dealerPopup(dealer, routeLabel) {
+  const route = `https://www.google.com/maps/dir/?api=1&destination=${dealer.lat},${dealer.lon}`
+  const lines = [dealer.name2, dealer.street, dealer.street2, `${dealer.postcode} ${dealer.city}`.trim()].filter(Boolean)
+  const links = [
+    dealer.phone && `<a href="tel:${escape(dealer.phone.replace(/[^\d+]/g, ''))}">${escape(dealer.phone)}</a>`,
+    dealer.email && `<a href="mailto:${escape(dealer.email)}">${escape(dealer.email)}</a>`,
+    dealer.website &&
+      `<a href="${escape(dealer.website)}" target="_blank" rel="noopener noreferrer">${escape(dealer.website.replace(/^https?:\/\//, ''))}</a>`,
+  ].filter(Boolean)
+  return (
+    `<p class="map-popup__title">${escape(dealer.name)}</p>` +
+    lines.map((line) => `<p class="map-popup__line">${escape(line)}</p>`).join('') +
+    links.map((link) => `<p class="map-popup__line map-popup__link">${link}</p>`).join('') +
+    `<a class="map-popup__route" href="${route}" target="_blank" rel="noopener noreferrer">${escape(routeLabel)} →</a>`
+  )
+}
+
 // Your own position: a blue dot with a soft halo
 const youAreHere = L.divIcon({ className: '', html: '<span class="map-you"></span>', iconSize: [22, 22], iconAnchor: [11, 11] })
 
@@ -33,29 +52,72 @@ const youAreHere = L.divIcon({ className: '', html: '<span class="map-you"></spa
  * - outlet = { lat, lon, name, lines: [..], routeLabel }: a red pin with an info window (address, opening hours and a
  *   link that opens the route in Google Maps)
  * - target = { lat, lon, label }: the place someone searched for; the map flies there and sets a blue pin
- * - locateLabel / locateError: the "my location" button (asks the browser for the position)
+ * - dealers = [{ name, street, postcode, city, phone, email, website, lat, lon }]: the dealers found around the target,
+ *   as red pins with an info window (dealerRouteLabel: the route link); the map shows the target and all of them
+ * - selected = { index }: a dealer chosen in the list; the map flies there and opens its info window
+ *   (a new object for every click, so choosing the same dealer again works)
+ * - locateLabel / locateError: the "my location" button (asks the browser for the position);
+ *   onLocate({ lat, lon }) is called with the position found
  * The map is only created once it scrolls into view, so no map data is requested before that.
  */
-export default function DealerMap({ target, label, start, outlet, locateLabel, locateError }) {
+export default function DealerMap({
+  target,
+  dealers,
+  selected,
+  dealerRouteLabel,
+  label,
+  start,
+  outlet,
+  locateLabel,
+  locateError,
+  onLocate,
+}) {
   const containerRef = useRef(null)
   const mapRef = useRef(null)
   const placeRef = useRef(null)
   const youRef = useRef(null)
   const targetRef = useRef(target)
+  const dealersRef = useRef({ dealers, routeLabel: dealerRouteLabel })
+  const dealerLayerRef = useRef(null)
+  const dealerMarkersRef = useRef([])
   // the start view and the outlet only matter when the map is created
   const setupRef = useRef({ start, outlet })
   const [locating, setLocating] = useState('idle') // 'idle' | 'busy' | 'error'
 
-  // Shows the searched place on the map (if the map already exists)
-  const showTarget = () => {
+  // Shows the searched place and the dealers found around it (if the map already exists): with dealers the map
+  // shows the place and all of them, without dealers it flies to the place
+  const showResults = () => {
     const map = mapRef.current
     const place = targetRef.current
-    if (!map || !place) return
+    if (!map) return
+    const { dealers: found, routeLabel } = dealersRef.current
+
+    dealerLayerRef.current?.remove()
+    dealerLayerRef.current = null
+    dealerMarkersRef.current = []
+    if (found?.length) {
+      dealerMarkersRef.current = found.map((dealer) =>
+        L.marker([dealer.lat, dealer.lon], { icon: pin('dealer'), title: dealer.name }).bindPopup(dealerPopup(dealer, routeLabel), {
+          className: 'map-popup',
+          closeButton: true,
+          maxWidth: 260,
+        }),
+      )
+      dealerLayerRef.current = L.layerGroup(dealerMarkersRef.current).addTo(map)
+    }
+
     placeRef.current?.remove()
+    placeRef.current = null
+    if (!place) return
     placeRef.current = L.marker([place.lat, place.lon], { icon: pin('place'), keyboard: false })
       .addTo(map)
       .bindTooltip(escape(place.label), { direction: 'top', className: 'map-tooltip' })
-    map.flyTo([place.lat, place.lon], 12, { duration: 1.2 })
+    if (found?.length) {
+      const points = [[place.lat, place.lon], ...found.map((dealer) => [dealer.lat, dealer.lon])]
+      map.flyToBounds(points, { padding: [48, 48], maxZoom: 14, duration: 1.2 })
+    } else {
+      map.flyTo([place.lat, place.lon], 12, { duration: 1.2 })
+    }
   }
 
   // Create the map when the section becomes visible
@@ -93,7 +155,7 @@ export default function DealerMap({ target, label, start, outlet, locateLabel, l
             )
         }
         mapRef.current = map
-        showTarget()
+        showResults()
       },
       { rootMargin: '200px' },
     )
@@ -110,8 +172,18 @@ export default function DealerMap({ target, label, start, outlet, locateLabel, l
 
   useEffect(() => {
     targetRef.current = target
-    showTarget()
-  }, [target])
+    dealersRef.current = { dealers, routeLabel: dealerRouteLabel }
+    showResults()
+  }, [target, dealers, dealerRouteLabel])
+
+  // A dealer chosen in the list: fly there, then open its info window
+  useEffect(() => {
+    const map = mapRef.current
+    const marker = selected && dealerMarkersRef.current[selected.index]
+    if (!map || !marker) return
+    map.once('moveend', () => marker.openPopup())
+    map.flyTo(marker.getLatLng(), 15, { duration: 1 })
+  }, [selected])
 
   // "My location": asks the browser for the position and flies there
   const locate = () => {
@@ -127,6 +199,7 @@ export default function DealerMap({ target, label, start, outlet, locateLabel, l
         youRef.current = L.marker([coords.latitude, coords.longitude], { icon: youAreHere, keyboard: false }).addTo(map)
         map.flyTo([coords.latitude, coords.longitude], 11, { duration: 1.2 })
         setLocating('idle')
+        onLocate?.({ lat: coords.latitude, lon: coords.longitude })
       },
       () => setLocating('error'),
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },

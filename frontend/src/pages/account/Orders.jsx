@@ -15,6 +15,7 @@ import { colorLabel, sizeLabel } from '../../data/filters.js'
 import { api } from '../../utils/api.js'
 import { showNumber } from '../../utils/articleNumber.js'
 import formatPrice from '../../utils/formatPrice.js'
+import ShippingNote, { Star } from '../../components/common/ShippingNote.jsx'
 import { orderTotals } from '../../utils/orderTotals.js'
 import { useProductText } from '../../utils/productText.js'
 
@@ -86,9 +87,15 @@ function OrderLine({ item, money, showTotal }) {
       {/* Amounts grow in weight from left to right: unit price (light) → line total (medium) → order total (summary) */}
       <span className="col-start-2 text-[0.8125rem] text-body tabular-nums sm:col-start-auto sm:pt-0.5 sm:text-right">
         {item.amount} × {money(item.unitPrice)}
+        <Star />
       </span>
       <span className="col-start-3 row-start-1 text-right text-sm font-medium text-heading tabular-nums sm:col-start-auto sm:row-start-auto sm:pt-0.5">
-        {showTotal && money(item.amount * item.unitPrice)}
+        {showTotal && (
+          <>
+            {money(item.amount * item.unitPrice)}
+            <Star />
+          </>
+        )}
       </span>
     </li>
   )
@@ -125,6 +132,7 @@ function OrderCard({ order, open, onToggle, onReorder, money, date }) {
         {/* The total belongs to the closed row; once open, the summary below shows it */}
         <span className={`ml-auto text-base font-bold text-heading tabular-nums transition-opacity sm:ml-0 ${open ? 'invisible opacity-0' : ''}`} aria-hidden={open}>
           {money(totals.gross)}
+          <Star />
         </span>
         <ChevronDown size={20} strokeWidth={1.75} aria-hidden="true" className={`shrink-0 text-body transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -396,6 +404,7 @@ export default function Orders() {
           <p className="text-xs text-body">{t('accountOrders.shownOf', { shown: visible.length, total: filtered.length })}</p>
         </div>
       )}
+      <ShippingNote />
     </div>
   )
 }

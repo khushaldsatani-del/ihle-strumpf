@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Star } from '../common/ShippingNote.jsx'
 
 /**
  * The totals under an order, like the old shop's order overview (Ihle's wish): goods value, online discount,
@@ -30,7 +31,10 @@ export default function OrderTotals({ totals, money, className = '' }) {
       ))}
       <div className={`${row} mt-1 border-t border-slate-200 pt-2 text-base font-bold text-heading`}>
         <dt>{t('totals.gross')}</dt>
-        <dd>{money(totals.gross)}</dd>
+        <dd>
+          {money(totals.gross)}
+          <Star />
+        </dd>
       </div>
     </dl>
   )

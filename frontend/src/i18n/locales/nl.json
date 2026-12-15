@@ -112,7 +112,9 @@
     "add": "In winkelwagen",
     "added": "Toegevoegd",
     "perUnit": "per {{unit}}, netto excl. btw",
-    "total": "Totaal"
+    "total": "Totaal",
+    "priceFrom": "vanaf {{price}}",
+    "shippingNote": "*Verzendkosten worden berekend volgens onze actuele algemene voorwaarden."
   },
   "cart": {
     "title": "Winkelwagen",
@@ -152,6 +154,9 @@
     "glsText": "Pakketverzending met GLS.",
     "invoice": "Factuur",
     "receipt": "Je referentienummer",
+    "orderedBy": "Naam besteller / uw kenmerk",
+    "acceptTerms": "Ik heb de algemene voorwaarden gelezen en ga er uitdrukkelijk mee akkoord.",
+    "showTerms": "Weergeven",
     "orderNumber": "Je bestelnummer: {{number}}. De bestelling is naar Ihle verzonden.",
     "sending": "Wordt verzonden …",
     "paymentMethods": {
@@ -165,6 +170,7 @@
     },
     "errors": {
       "invalidItems": "De winkelwagen bevat ongeldige regels.",
+      "orderedByMissing": "Vul de naam van de besteller of uw kenmerk in.",
       "unavailableItems": "Een artikel in je winkelwagen is niet meer beschikbaar. Controleer je winkelwagen.",
       "invalidAddress": "Controleer het afleveradres.",
       "notLoggedIn": "Je sessie is verlopen. Log opnieuw in.",
@@ -172,7 +178,6 @@
       "serverError": "De bestelling kan nu niet worden verzonden. Probeer het opnieuw."
     },
     "deliveryNote": "Opmerking bij de levering",
-    "deliveryNoteHint": "Optioneel, bijv. contactpersoon of levertijden. Nog {{left}} van {{max}} tekens.",
     "eInvoice": "Je ontvangt de e-factuur op het volgende e-mailadres:",
     "eInvoiceNoEmail": "Je ontvangt de factuur als e-factuur per e-mail."
   },
@@ -181,7 +186,7 @@
     "discount": "Onlinekorting",
     "net": "Totaal excl. btw",
     "vat": "Wettelijke btw ({{rate}} %)",
-    "gross": "Totaal incl. btw"
+    "gross": "Totaal incl. btw, excl. verzendkosten"
   },
   "filters": {
     "title": "Filteren",
@@ -298,7 +303,7 @@
     "ranges": {
       "title": "Ons assortiment",
       "tabsLabel": "Productassortimenten",
-      "linesLabel": "Productlijnen",
+      "linesLabel": "Productgroepen",
       "cta": "Producten bekijken",
       "items": {
         "DIABETES": {
@@ -425,7 +430,7 @@
       "title": "Kleuren",
       "subtitleLine1": "Een palet van",
       "subtitleLine2": "comfort en karakter",
-      "text": "Schoenen worden steeds kleurrijker. Van ingetogen natuurtinten tot expressieve kleuren: ihle® verbindt textielkennis met modern kleurontwerp.",
+      "text": "Schoeisel wordt kleurrijk: deze trend zet zich ook door in orthopedische schoenen. Of het nu ingetogen antraciet, gemêleerd denimblauw of fel rood is – ihle® produceert bewust in een breed kleurenpalet. Wij verweven comfort en textielkennis tot een modieus, functioneel accessoire.",
       "cta": "Ontdek onze collecties",
       "names": {
         "black": "Zwart",
@@ -606,8 +611,6 @@
     }
   },
   "footer": {
-    "newsletterTitle": "Blijf op de hoogte van nieuwe producten, materialen en innovaties",
-    "newsletterButton": "Aanmelden",
     "about": "Diabetesschoenen, korsetten, orthesen of prothesen: ihle® is ervan overtuigd dat orthopedische zorg verder gaat dan het hulpmiddel zelf. Op die basis hebben we breisels ontwikkeld die betrouwbaar beschermen. Dit nauwkeurig passende textiel verhoogt niet alleen het draagcomfort, maar verbetert ook de levenskwaliteit en het behandelresultaat.",
     "quickLinks": "Snelle links",
     "resources": "Bronnen",
@@ -615,7 +618,6 @@
     "news": "Nieuws",
     "catalog": "Catalogus",
     "jobs": "Vacatures",
-    "newsletter": "Nieuwsbrief",
     "phone": "Tel.",
     "mail": "E-mail",
     "address": "Adres",
@@ -624,7 +626,7 @@
     "privacy": "Privacy",
     "terms": "Algemene voorwaarden",
     "hoursTitle": "Openingstijden fabriekswinkel:",
-    "hours": "Maandag t/m vrijdag: 7:00 tot 15:00 uur",
+    "hours": "Maandag t/m donderdag: 7.00 tot 15.00 uur, vrijdag: 7.00 tot 13.00 uur",
     "addressArea": "Bedrijventerrein Heinzebank"
   },
   "addresses": {
@@ -766,7 +768,7 @@
   },
   "landing": {
     "topbar": {
-      "outlet": "Fabriekswinkel ma–vr 7:00–15:00",
+      "outlet": "Fabriekswinkel ma–do 7.00–15.00 · vr 7.00–13.00",
       "login": "Dealerlogin"
     },
     "nav": {
@@ -819,6 +821,7 @@
       "label": "Kleuren",
       "groups": {
         "classic": "Klassiek",
+        "mottled": "Gemêleerd",
         "colourful": "Kleurrijk"
       },
       "tones_one": "{{count}} tint",
@@ -828,15 +831,19 @@
       "label": "Dealer zoeken",
       "text": "Onze medische breisels, sokken en ondergoed zijn uitsluitend verkrijgbaar bij de vakhandel. Neem contact op met uw vakhandelaar of een medische speciaalzaak bij u in de buurt.",
       "outlet": "Fabriekswinkel Wolkenstein",
-      "outletLine": "Reuterweg 1 · Bedrijventerrein Heinzebank · ma–vr 7:00–15:00",
+      "outletLine": "Reuterweg 1 · Bedrijventerrein Heinzebank · ma–do 7.00–15.00 · vr 7.00–13.00",
       "route": "Route plannen",
       "locate": "Mijn locatie",
-      "locateError": "Locatie niet beschikbaar"
+      "locateError": "Locatie niet beschikbaar",
+      "radius": "Straal",
+      "found_one": "{{count}} vakhandelaar binnen {{radius}} km",
+      "found_other": "{{count}} vakhandelaren binnen {{radius}} km",
+      "none": "Binnen {{radius}} km hebben we geen vakhandelaar gevonden. Kies een grotere straal.",
+      "yourLocation": "Uw locatie"
     },
     "footer": {
       "about": "ihle® is ervan overtuigd dat orthopedische zorg verder gaat dan het hulpmiddel zelf.",
-      "outlet": "Fabriekswinkel ma–vr 7:00–15:00",
-      "emailPlaceholder": "Uw e-mailadres"
+      "outlet": "Fabriekswinkel ma–do 7.00–15.00 · vr 7.00–13.00"
     }
   },
   "contact": {
@@ -844,11 +851,12 @@
     "fax": "Fax",
     "email": "E-mail",
     "hoursTitle": "Openingstijden fabriekswinkel",
-    "hours": "Maandag t/m vrijdag: 7.00 tot 15.00 uur",
-    "notice": "Let op! Op vrijdag zijn we tot nader bericht alleen open tot 13.00 uur!",
+    "hours": "Maandag t/m donderdag: 7.00 tot 15.00 uur, vrijdag: 7.00 tot 13.00 uur",
     "staffTitle": "Onze buitendienst",
     "route": "Route plannen",
-    "international": "Internationale verkoop"
+    "international": "Internationale verkoop",
+    "areaGermany": "Duitsland",
+    "areaGermanyInternational": "Duitsland + internationaal"
   },
   "catalog": {
     "label": "Downloads",
@@ -903,5 +911,14 @@
     "more": "Meer informatie",
     "applyNow": "Nu solliciteren",
     "mailSubject": "Sollicitatie: {{title}}"
+  },
+  "terms": {
+    "title": "Algemene verkoopvoorwaarden",
+    "validFrom": "geldig vanaf {{date}}",
+    "contents": "Inhoud",
+    "translationNote": "Vertaling van de Duitse originele versie."
+  },
+  "imprint": {
+    "translationNote": "Vertaling van de Duitse originele versie."
   }
 }

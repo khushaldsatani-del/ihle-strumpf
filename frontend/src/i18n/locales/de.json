@@ -112,7 +112,9 @@
     "add": "In den Warenkorb",
     "added": "Hinzugefügt",
     "perUnit": "pro {{unit}}, netto zzgl. MwSt.",
-    "total": "Gesamt"
+    "total": "Gesamt",
+    "priceFrom": "ab {{price}}",
+    "shippingNote": "*Versandkosten ermitteln sich gemäß aktueller AGB."
   },
   "cart": {
     "title": "Warenkorb",
@@ -152,6 +154,9 @@
     "glsText": "Paketversand mit GLS.",
     "invoice": "Rechnung",
     "receipt": "Ihre Belegnummer",
+    "orderedBy": "Name Besteller/Ihr Zeichen",
+    "acceptTerms": "Ich habe die Allgemeinen Geschäftsbedingungen gelesen und stimme diesen ausdrücklich zu.",
+    "showTerms": "Anzeigen",
     "orderNumber": "Ihre Bestellnummer: {{number}}. Die Bestellung wurde an Ihle übermittelt.",
     "sending": "Wird gesendet …",
     "paymentMethods": {
@@ -165,6 +170,7 @@
     },
     "errors": {
       "invalidItems": "Der Warenkorb enthält ungültige Positionen.",
+      "orderedByMissing": "Bitte geben Sie den Namen des Bestellers bzw. Ihr Zeichen ein.",
       "unavailableItems": "Ein Artikel im Warenkorb ist nicht mehr verfügbar. Bitte prüfen Sie den Warenkorb.",
       "invalidAddress": "Bitte prüfen Sie die Lieferadresse.",
       "notLoggedIn": "Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an.",
@@ -172,7 +178,6 @@
       "serverError": "Die Bestellung konnte gerade nicht gesendet werden. Bitte versuchen Sie es erneut."
     },
     "deliveryNote": "Anmerkung zur Lieferung",
-    "deliveryNoteHint": "Optional, z. B. Ansprechpartner oder Anlieferzeiten. Noch {{left}} von {{max}} Zeichen.",
     "eInvoice": "Sie erhalten die E-Rechnung an folgende Mail-Adresse:",
     "eInvoiceNoEmail": "Sie erhalten die Rechnung als E-Rechnung per E-Mail."
   },
@@ -181,7 +186,7 @@
     "discount": "Online-Rabatt",
     "net": "Gesamtsumme zzgl. Steuern",
     "vat": "gesetzliche MwSt. ({{rate}} %)",
-    "gross": "Gesamtsumme inkl. Steuern"
+    "gross": "Gesamtsumme inkl. Steuern zzgl. Versand"
   },
   "filters": {
     "title": "Filter",
@@ -298,7 +303,7 @@
     "ranges": {
       "title": "Unsere Bereiche",
       "tabsLabel": "Produktbereiche",
-      "linesLabel": "Produktlinien",
+      "linesLabel": "Produktgruppen",
       "cta": "Zu den Produkten",
       "items": {
         "DIABETES": {
@@ -425,7 +430,7 @@
       "title": "Farben",
       "subtitleLine1": "Ein Spektrum an",
       "subtitleLine2": "Komfort und Charakter",
-      "text": "Schuhe werden immer farbenfroher. Von dezenten Naturtönen bis hin zu ausdrucksstarken Farben verbindet ihle® textile Kompetenz mit modernem Farbdesign.",
+      "text": "Es wird bunt im Schuhwerk: Dieser Trend setzt sich auch in orthopädischen Schuhen durch. Ob zurückhaltendes Anthrazit, meliertes Jeansblau oder kräftiges Rot – ihle® produziert explizit in einer breiten Farbpalette. Wir verstricken Wohlfühlaspekte und textiles Knowhow zu einem modischen, funktionellen Accessoire.",
       "cta": "Entdecken Sie unsere Kollektionen",
       "names": {
         "black": "Schwarz",
@@ -449,7 +454,7 @@
         "pink": "Rosa",
         "purple": "Lila",
         "turquoise": "Türkis",
-        "royalBlue": "Royalblau"
+        "royalBlue": "Königsblau"
       }
     },
     "dealers": {
@@ -606,8 +611,6 @@
     }
   },
   "footer": {
-    "newsletterTitle": "Bleiben Sie informiert über neue Produkte, Materialien und Innovationen",
-    "newsletterButton": "Jetzt anmelden",
     "about": "Ob Diabetikerschuhe, Korsetts, Orthesen oder Prothesen: ihle® ist davon überzeugt, dass orthopädische Versorgung über das Hilfsmittel selbst hinausgeht. Auf dieser Grundlage wurden Gestricke entwickelt, die zuverlässigen Schutz bieten. Solche passgenauen Textilien steigern nicht nur den Tragekomfort, sondern verbessern auch die Lebensqualität und die Behandlungsergebnisse.",
     "quickLinks": "Quick Links",
     "resources": "Resources",
@@ -615,7 +618,6 @@
     "news": "Aktuelles",
     "catalog": "Katalog",
     "jobs": "Stellenangebote",
-    "newsletter": "Newsletter",
     "phone": "Tel",
     "mail": "Mail",
     "address": "Adresse",
@@ -624,7 +626,7 @@
     "privacy": "Datenschutz",
     "terms": "Geschäftsbedingungen",
     "hoursTitle": "Öffnungszeiten des Werksverkaufs:",
-    "hours": "Montag bis Freitag: 7:00 bis 15:00 Uhr",
+    "hours": "Montag bis Donnerstag: 7:00 bis 15:00 Uhr, Freitag: 7:00 bis 13:00 Uhr",
     "addressArea": "Gewerbegebiet Heinzebank"
   },
   "addresses": {
@@ -766,7 +768,7 @@
   },
   "landing": {
     "topbar": {
-      "outlet": "Werksverkauf Mo–Fr 7:00–15:00",
+      "outlet": "Werksverkauf Mo–Do 7:00–15:00 · Fr 7:00–13:00",
       "login": "Händler-Login"
     },
     "nav": {
@@ -819,6 +821,7 @@
       "label": "Farben",
       "groups": {
         "classic": "Klassisch",
+        "mottled": "Meliert",
         "colourful": "Farbig"
       },
       "tones_one": "{{count}} Ton",
@@ -828,15 +831,19 @@
       "label": "Händlersuche",
       "text": "Unsere medizinischen Gestricke, Strümpfe und Unterwäsche sind ausschließlich im Fachhandel erhältlich. Bitte wenden Sie sich an Ihren Fachhändler oder ein Sanitätshaus vor Ort.",
       "outlet": "Werksverkauf Wolkenstein",
-      "outletLine": "Reuterweg 1 · Gewerbepark Heinzebank · Mo–Fr 7:00–15:00",
+      "outletLine": "Reuterweg 1 · Gewerbepark Heinzebank · Mo–Do 7:00–15:00 · Fr 7:00–13:00",
       "route": "Route planen",
       "locate": "Mein Standort",
-      "locateError": "Standort nicht verfügbar"
+      "locateError": "Standort nicht verfügbar",
+      "radius": "Umkreis",
+      "found_one": "{{count}} Händler im Umkreis von {{radius}} km",
+      "found_other": "{{count}} Händler im Umkreis von {{radius}} km",
+      "none": "Im Umkreis von {{radius}} km haben wir keinen Händler gefunden. Bitte wählen Sie einen größeren Umkreis.",
+      "yourLocation": "Ihr Standort"
     },
     "footer": {
       "about": "ihle® ist davon überzeugt, dass orthopädische Versorgung über das Hilfsmittel selbst hinausgeht.",
-      "outlet": "Werksverkauf Mo–Fr 7:00–15:00 Uhr",
-      "emailPlaceholder": "Ihre E-Mail-Adresse"
+      "outlet": "Werksverkauf Mo–Do 7:00–15:00 · Fr 7:00–13:00"
     }
   },
   "contact": {
@@ -844,11 +851,12 @@
     "fax": "Fax",
     "email": "E-Mail",
     "hoursTitle": "Öffnungszeiten Werksverkauf",
-    "hours": "Montag bis Freitag: 7:00 bis 15:00 Uhr",
-    "notice": "Achtung! Freitags haben wir bis auf Weiteres nur bis 13:00 Uhr geöffnet!",
+    "hours": "Montag bis Donnerstag: 7:00 bis 15:00 Uhr, Freitag: 7:00 bis 13:00 Uhr",
     "staffTitle": "Unser Außendienst",
     "route": "Route planen",
-    "international": "Internationaler Vertrieb"
+    "international": "Internationaler Vertrieb",
+    "areaGermany": "Deutschland",
+    "areaGermanyInternational": "Deutschland + International"
   },
   "catalog": {
     "label": "Downloads",
@@ -903,5 +911,14 @@
     "more": "Mehr erfahren",
     "applyNow": "Jetzt bewerben",
     "mailSubject": "Bewerbung: {{title}}"
+  },
+  "terms": {
+    "title": "Allgemeine Verkaufs- und Lieferbedingungen",
+    "validFrom": "gültig ab {{date}}",
+    "contents": "Inhalt",
+    "translationNote": "Übersetzung der deutschen Originalfassung."
+  },
+  "imprint": {
+    "translationNote": "Übersetzung der deutschen Originalfassung."
   }
 }

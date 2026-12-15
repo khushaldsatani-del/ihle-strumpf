@@ -112,7 +112,9 @@
     "add": "Lägg i varukorgen",
     "added": "Tillagd",
     "perUnit": "per {{unit}}, netto exkl. moms",
-    "total": "Summa"
+    "total": "Summa",
+    "priceFrom": "från {{price}}",
+    "shippingNote": "*Fraktkostnaden beräknas enligt våra gällande allmänna villkor."
   },
   "cart": {
     "title": "Varukorg",
@@ -152,6 +154,9 @@
     "glsText": "Paketleverans med GLS.",
     "invoice": "Faktura",
     "receipt": "Ditt verifikationsnummer",
+    "orderedBy": "Beställarens namn / er referens",
+    "acceptTerms": "Jag har läst de allmänna villkoren och godkänner dem uttryckligen.",
+    "showTerms": "Visa",
     "orderNumber": "Ditt ordernummer: {{number}}. Beställningen har skickats till Ihle.",
     "sending": "Skickar …",
     "paymentMethods": {
@@ -165,6 +170,7 @@
     },
     "errors": {
       "invalidItems": "Varukorgen innehåller ogiltiga rader.",
+      "orderedByMissing": "Ange beställarens namn eller er referens.",
       "unavailableItems": "En artikel i din varukorg finns inte längre. Kontrollera din varukorg.",
       "invalidAddress": "Kontrollera leveransadressen.",
       "notLoggedIn": "Din inloggning har gått ut. Logga in igen.",
@@ -172,7 +178,6 @@
       "serverError": "Beställningen kunde inte skickas just nu. Försök igen."
     },
     "deliveryNote": "Leveransanmärkning",
-    "deliveryNoteHint": "Valfritt, t.ex. kontaktperson eller leveranstider. {{left}} av {{max}} tecken kvar.",
     "eInvoice": "Du får e-fakturan till den här e-postadressen:",
     "eInvoiceNoEmail": "Du får fakturan som e-faktura via e-post."
   },
@@ -181,7 +186,7 @@
     "discount": "Onlinerabatt",
     "net": "Summa exkl. moms",
     "vat": "Moms ({{rate}} %)",
-    "gross": "Summa inkl. moms"
+    "gross": "Summa inkl. moms, exkl. frakt"
   },
   "filters": {
     "title": "Filter",
@@ -298,7 +303,7 @@
     "ranges": {
       "title": "Våra områden",
       "tabsLabel": "Produktområden",
-      "linesLabel": "Produktlinjer",
+      "linesLabel": "Produktgrupper",
       "cta": "Visa produkter",
       "items": {
         "DIABETES": {
@@ -425,7 +430,7 @@
       "title": "Färger",
       "subtitleLine1": "Ett spektrum av",
       "subtitleLine2": "komfort och karaktär",
-      "text": "Skorna blir allt färggladare. Från diskreta naturtoner till uttrycksfulla färger förenar ihle® textil kunskap med modern färgdesign.",
+      "text": "Skorna blir färgglada: trenden slår igenom även i ortopediska skor. Oavsett om det är diskret antracit, melerat denimblått eller klart rött – ihle® tillverkar medvetet i en bred färgpalett. Vi stickar samman välbefinnande och textilkunnande till ett moderiktigt, funktionellt tillbehör.",
       "cta": "Upptäck våra kollektioner",
       "names": {
         "black": "Svart",
@@ -606,8 +611,6 @@
     }
   },
   "footer": {
-    "newsletterTitle": "Håll dig informerad om nya produkter, material och innovationer",
-    "newsletterButton": "Anmäl dig nu",
     "about": "Oavsett om det gäller diabetesskor, korsetter, ortoser eller proteser: ihle® är övertygat om att ortopedisk försörjning går längre än själva hjälpmedlet. Utifrån detta har vi utvecklat stickade material som ger pålitligt skydd. Sådana välsittande textilier ökar inte bara bärkomforten utan förbättrar också livskvaliteten och behandlingsresultaten.",
     "quickLinks": "Snabblänkar",
     "resources": "Resurser",
@@ -615,7 +618,6 @@
     "news": "Nyheter",
     "catalog": "Katalog",
     "jobs": "Lediga jobb",
-    "newsletter": "Nyhetsbrev",
     "phone": "Tel",
     "mail": "E-post",
     "address": "Adress",
@@ -624,7 +626,7 @@
     "privacy": "Dataskydd",
     "terms": "Allmänna villkor",
     "hoursTitle": "Öppettider för fabriksbutiken:",
-    "hours": "Måndag till fredag: 7.00 till 15.00",
+    "hours": "Måndag till torsdag: 7.00 till 15.00, fredag: 7.00 till 13.00",
     "addressArea": "Industriområdet Heinzebank"
   },
   "addresses": {
@@ -766,7 +768,7 @@
   },
   "landing": {
     "topbar": {
-      "outlet": "Fabriksbutik mån–fre 7.00–15.00",
+      "outlet": "Fabriksbutik mån–tor 7.00–15.00 · fre 7.00–13.00",
       "login": "Återförsäljarinloggning"
     },
     "nav": {
@@ -819,6 +821,7 @@
       "label": "Färger",
       "groups": {
         "classic": "Klassiska",
+        "mottled": "Melerad",
         "colourful": "Färgglada"
       },
       "tones_one": "{{count}} nyans",
@@ -828,15 +831,19 @@
       "label": "Återförsäljarsök",
       "text": "Våra medicinska stickade produkter, strumpor och underkläder säljs endast via fackhandeln. Kontakta din fackhandlare eller en sjukvårdsbutik nära dig.",
       "outlet": "Fabriksbutik Wolkenstein",
-      "outletLine": "Reuterweg 1 · Industriområdet Heinzebank · mån–fre 7.00–15.00",
+      "outletLine": "Reuterweg 1 · Industriområdet Heinzebank · mån–tor 7.00–15.00 · fre 7.00–13.00",
       "route": "Planera rutt",
       "locate": "Min plats",
-      "locateError": "Platsen är inte tillgänglig"
+      "locateError": "Platsen är inte tillgänglig",
+      "radius": "Radie",
+      "found_one": "{{count}} återförsäljare inom {{radius}} km",
+      "found_other": "{{count}} återförsäljare inom {{radius}} km",
+      "none": "Vi hittade ingen återförsäljare inom {{radius}} km. Välj en större radie.",
+      "yourLocation": "Din position"
     },
     "footer": {
       "about": "ihle® är övertygat om att ortopedisk försörjning går längre än själva hjälpmedlet.",
-      "outlet": "Fabriksbutik mån–fre 7.00–15.00",
-      "emailPlaceholder": "Din e-postadress"
+      "outlet": "Fabriksbutik mån–tor 7.00–15.00 · fre 7.00–13.00"
     }
   },
   "contact": {
@@ -844,11 +851,12 @@
     "fax": "Fax",
     "email": "E-post",
     "hoursTitle": "Öppettider för fabriksbutiken",
-    "hours": "Måndag till fredag: 7.00 till 15.00",
-    "notice": "Observera! På fredagar har vi tills vidare endast öppet till 13.00!",
+    "hours": "Måndag till torsdag: 7.00 till 15.00, fredag: 7.00 till 13.00",
     "staffTitle": "Våra säljare på fältet",
     "route": "Planera rutt",
-    "international": "Internationell försäljning"
+    "international": "Internationell försäljning",
+    "areaGermany": "Tyskland",
+    "areaGermanyInternational": "Tyskland + internationellt"
   },
   "catalog": {
     "label": "Nedladdningar",
@@ -903,5 +911,14 @@
     "more": "Läs mer",
     "applyNow": "Ansök nu",
     "mailSubject": "Ansökan: {{title}}"
+  },
+  "terms": {
+    "title": "Allmänna försäljningsvillkor",
+    "validFrom": "gäller från {{date}}",
+    "contents": "Innehåll",
+    "translationNote": "Översättning av det tyska originalet."
+  },
+  "imprint": {
+    "translationNote": "Översättning av det tyska originalet."
   }
 }

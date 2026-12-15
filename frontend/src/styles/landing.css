@@ -549,10 +549,6 @@
     background: var(--color-ihle-blue);
   }
 
-  .lp-ranges .ranges-facts__rule {
-    background: linear-gradient(to right, rgb(22 53 91 / 0.3), transparent);
-  }
-
   .lp-ranges .ranges-chip {
     border-color: rgb(22 53 91 / 0.15);
     background: #fff;
@@ -762,6 +758,18 @@
       inset 0 -6px 10px -6px rgb(0 0 0 / 0.12);
   }
 
+  /* mottled (meliert) yarn: small flecks of a darker and a lighter thread over the base colour */
+  .lp-swatch--mottled {
+    background-image:
+      radial-gradient(120% 60% at 30% 12%, rgb(255 255 255 / 0.3), transparent 60%),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.07) 0 2px, rgb(0 0 0 / 0.05) 2px 4px),
+      radial-gradient(circle at 30% 35%, var(--fleck-light) 0 0.9px, transparent 1.4px),
+      radial-gradient(circle at 70% 70%, var(--fleck-dark) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 55% 15%, var(--fleck-dark) 0 0.8px, transparent 1.3px),
+      radial-gradient(circle at 15% 80%, var(--fleck-light) 0 0.8px, transparent 1.3px);
+    background-size: auto, auto, 5px 6px, 7px 5px, 4px 7px, 6px 4px;
+  }
+
   .lp-swatch-item:hover .lp-swatch {
     transform: translateY(-6px) scale(1.05);
     box-shadow:
@@ -807,6 +815,14 @@
 
   .lp-search input::-webkit-search-cancel-button {
     display: none;
+  }
+
+  /* dealer search results: slightly smaller page buttons on phones, so the page navigation fits on one line */
+  @media (max-width: 639px) {
+    .dealer-results .page-btn {
+      min-width: 2.25rem;
+      height: 2.25rem;
+    }
   }
 
   /* ---------- Footer ---------- */
@@ -1102,32 +1118,6 @@ svg.lucide[width="63"] {
 svg.lucide[width="64"] {
   width: 4rem;
   height: 4rem;
-}
-
-/* Language button in the dark top bar: a light pill, so the language choice is easy to spot */
-.lp-topbar .lp-lang-pill {
-  display: inline-flex;
-  height: 1.75rem;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0 0.7rem 0 0.6rem;
-  border: 1px solid rgb(255 255 255 / 0.45);
-  border-radius: 9999px;
-  background: rgb(255 255 255 / 0.12);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: #fff;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.lp-topbar .lp-lang-pill:hover,
-.lp-topbar .lp-lang-pill.is-open {
-  border-color: #fff;
-  background: #fff;
-  color: var(--color-ihle-blue);
 }
 
 /* Long words (Russian, Czech, German compounds) in big headings: hyphenated only when a word is wider than the

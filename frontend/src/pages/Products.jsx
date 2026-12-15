@@ -1,8 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { Zap } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
+import QuickOrder from '../components/cart/QuickOrder.jsx'
 import { LoadError, ProductGridSkeleton, Skeleton } from '../components/common/Loading.jsx'
+import ShippingNote from '../components/common/ShippingNote.jsx'
 import FilterButton from '../components/filters/FilterButton.jsx'
 import FilterPanel from '../components/filters/FilterPanel.jsx'
 import Pagination from '../components/products/Pagination.jsx'
@@ -104,6 +107,9 @@ export default function Products() {
   const sidebarRef = useRef(null)
   useFitToScreen(sidebarRef, sideBySide && sidebarOpen)
   const [phoneOpen, setPhoneOpen] = useState(false)
+  // Quick order by full article number (logged-in customers): closed at first, so two rows of cards still fit
+  const [quickOpen, setQuickOpen] = useState(false)
+  const quickId = useId()
   const { isLoggedIn } = useAuth()
   const catalog = useCatalog()
   const priceData = usePrices() // null for guests
@@ -203,7 +209,22 @@ export default function Products() {
 
       {/* Filter button on the left, number of products and sorting on the right */}
       <div ref={toolbarRef} className="shop-toolbar mt-8 flex scroll-mt-28 flex-wrap items-center justify-between gap-x-6 gap-y-3 lg:mt-2">
-        <FilterButton open={panelOpen} count={activeCount} controls={panelId} onClick={() => setPanelOpen(!panelOpen)} />
+        {/* phones: Schnellbestellung goes below Filter (the view buttons sit next to Filter), then count and sorting */}
+        <div className="flex flex-wrap items-center gap-3">
+          <FilterButton open={panelOpen} count={activeCount} controls={panelId} onClick={() => setPanelOpen(!panelOpen)} />
+          {isLoggedIn && (
+            <button
+              type="button"
+              className="shop-chip"
+              aria-expanded={quickOpen}
+              aria-controls={quickId}
+              onClick={() => setQuickOpen(!quickOpen)}
+            >
+              <Zap size={16} strokeWidth={1.75} aria-hidden="true" />
+              {t('quickOrder.title')}
+            </button>
+          )}
+        </div>
 
         <div className="shop-toolbar__right flex flex-wrap items-center justify-end gap-x-5 gap-y-3 text-sm text-heading sm:gap-x-8">
           {catalog.status === 'loading' ? (
@@ -226,6 +247,24 @@ export default function Products() {
           <ViewToggle view={view} onChange={changeView} />
         </div>
       </div>
+
+      <AnimatePresence initial={false}>
+        {isLoggedIn && quickOpen && (
+          <motion.div
+            key="quick-order"
+            id={quickId}
+            className="overflow-hidden"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
+          >
+            <div className="pt-4">
+              <QuickOrder focusOnOpen />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="mt-6 md:mt-8 md:flex md:items-start lg:mt-5">
         <AnimatePresence initial={false}>
@@ -305,6 +344,7 @@ export default function Products() {
           )}
         </div>
       </div>
+      <ShippingNote />
     </div>
   )
 }

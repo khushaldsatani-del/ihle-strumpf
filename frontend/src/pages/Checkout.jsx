@@ -17,11 +17,10 @@ import { api } from '../utils/api.js'
 import countryName from '../utils/countryName.js'
 import { showNumber } from '../utils/articleNumber.js'
 import formatPrice from '../utils/formatPrice.js'
+import ShippingNote, { Star } from '../components/common/ShippingNote.jsx'
 import { orderTotals } from '../utils/orderTotals.js'
 import { useProductText } from '../utils/productText.js'
 
-// Longest delivery note; the backend cuts at the same length
-const NOTE_MAX = 250
 
 const addressLines = (address) => [address.company, address.street, `${address.zip} ${address.city}`, countryName(address.country)]
 
@@ -35,21 +34,6 @@ function Address({ address }) {
         </span>
       ))}
     </address>
-  )
-}
-
-// "Anmerkung zur Lieferung": free text for the delivery (contact person, delivery hours …), optional
-function DeliveryNote({ value, onChange }) {
-  const { t } = useTranslation()
-  const hintId = useId()
-  return (
-    <label className="order-field mt-5 max-w-[34rem]">
-      <span>{t('checkout.deliveryNote')}</span>
-      <textarea rows={3} maxLength={NOTE_MAX} value={value} aria-describedby={hintId} onChange={(event) => onChange(event.target.value)} />
-      <span id={hintId} className="text-xs font-normal text-body">
-        {t('checkout.deliveryNoteHint', { max: NOTE_MAX, left: NOTE_MAX - value.length })}
-      </span>
-    </label>
   )
 }
 
@@ -132,8 +116,9 @@ export default function Checkout() {
   const [reached, setReached] = useState(0) // furthest step opened so far
   const [sendTo, setSendTo] = useState('billing') // 'billing' | 'other'
   const [deliveryId, setDeliveryId] = useState(null) // id of a saved address ('' = none chosen)
-  const [note, setNote] = useState('') // "Anmerkung zur Lieferung"
   const [receipt, setReceipt] = useState('') // the customer's own receipt / order number (optional)
+  const [orderedBy, setOrderedBy] = useState('') // "Name Besteller/Ihr Zeichen", required (Ihle's wish)
+  const [termsAccepted, setTermsAccepted] = useState(false) // the AGB checkbox, required
   const [placed, setPlaced] = useState(null) // summary of the order after "place order"
 
   if (checking) return <PageLoader />
@@ -196,7 +181,8 @@ export default function Checkout() {
   const delivery = deliverElsewhere ? { type: 'saved', id: chosenDeliveryId } : { type: 'billing' }
   const deliverySummary = deliverElsewhere ? oneLine(deliveryAddress) : t('checkout.sameAsBilling')
 
-  const placeOrder = async () => {
+  const placeOrder = async (event) => {
+    event.preventDefault()
     setSending(true)
     setOrderError(null)
     try {
@@ -206,7 +192,8 @@ export default function Checkout() {
           items: lines.map(({ item }) => ({ sku: item.sku, quantity: item.quantity, commission: item.commission })),
           delivery,
           receiptNo: receipt.trim(),
-          deliveryNote: note.trim(),
+          orderedBy: orderedBy.trim(), // "Name Besteller/Ihr Zeichen"
+          deliveryNote: '', // no "Anmerkung zur Lieferung" field any more (Ihle); the order XML keeps an empty element
         },
       })
       setPlaced({ orderNo: result.orderNo, count: lines.length, total: money(totals.gross) })
@@ -262,13 +249,11 @@ export default function Checkout() {
                   </Choice>
                 </fieldset>
               )}
-              {/* Delivered here: the delivery step is skipped, so the note is written in this step */}
-              {!deliverElsewhere && <DeliveryNote value={note} onChange={setNote} />}
               {actions()}
             </form>
           </Step>
 
-          {/* 2 Delivery address: one of the customer's delivery addresses from NAV, and the delivery note */}
+          {/* 2 Delivery address: one of the customer's delivery addresses from NAV */}
           <Step
             number={2}
             title={t('checkout.delivery')}
@@ -294,7 +279,6 @@ export default function Checkout() {
                   onChange={setDeliveryId}
                 />
               </div>
-              <DeliveryNote value={note} onChange={setNote} />
               {actions(0)}
             </form>
           </Step>
@@ -362,8 +346,12 @@ export default function Checkout() {
                     <span className="shrink-0 text-right text-sm text-body">
                       <span className="block">
                         {item.quantity} × {money(price)}
+                        <Star />
                       </span>
-                      <span className="block font-bold text-heading">{money(price * item.quantity)}</span>
+                      <span className="block font-bold text-heading">
+                        {money(price * item.quantity)}
+                        <Star />
+                      </span>
                     </span>
                   </li>
                 )
@@ -391,23 +379,50 @@ export default function Checkout() {
                 <dt className="font-bold text-heading">{t('checkout.payment')}</dt>
                 <dd className="mt-1">{paymentLabel}</dd>
               </div>
-              {note.trim() && (
-                <div className="sm:col-span-2">
-                  <dt className="font-bold text-heading">{t('checkout.deliveryNote')}</dt>
-                  <dd className="mt-1 whitespace-pre-line break-words">{note.trim()}</dd>
-                </div>
-              )}
             </dl>
 
-            {/* Totals as on the invoice, then the order button under them */}
-            <div className="mt-6 border-t border-slate-200 pt-5">
+            {/* Totals as on the invoice; then the orderer's name and the AGB checkbox (both required, Ihle's wish),
+                and the order button. The browser checks the two required fields before sending. */}
+            <form className="mt-6 border-t border-slate-200 pt-5" onSubmit={placeOrder}>
               <OrderTotals totals={totals} money={money} className="ml-auto max-w-sm" />
-              <div className="mt-5 flex justify-end">
-                <button type="button" className="auth-btn" onClick={placeOrder} disabled={sending || lines.length === 0}>
+
+              <label className="order-field mt-6 max-w-[34rem]">
+                <span>
+                  {t('checkout.orderedBy')} <span className="text-ihle-accent">*</span>
+                </span>
+                <input
+                  type="text"
+                  required
+                  maxLength={35}
+                  autoComplete="name"
+                  value={orderedBy}
+                  onChange={(event) => setOrderedBy(event.target.value)}
+                  onBlur={() => setOrderedBy((value) => value.trim())}
+                />
+              </label>
+
+              <label className="mt-5 flex items-start gap-3 text-sm text-body">
+                <input
+                  type="checkbox"
+                  required
+                  className="mt-0.5 size-4 shrink-0 accent-ihle-blue"
+                  checked={termsAccepted}
+                  onChange={(event) => setTermsAccepted(event.target.checked)}
+                />
+                <span>
+                  {t('checkout.acceptTerms')}{' '}
+                  <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-heading underline underline-offset-4">
+                    {t('checkout.showTerms')}
+                  </a>
+                </span>
+              </label>
+
+              <div className="mt-6 flex justify-end">
+                <button type="submit" className="auth-btn" disabled={sending || lines.length === 0}>
                   <RollText>{t(sending ? 'checkout.sending' : 'checkout.placeOrder')}</RollText>
                 </button>
               </div>
-            </div>
+            </form>
             {orderError && (
               <p className="mt-4 rounded-xl bg-[#fbeceb] px-4 py-3 text-sm text-[#b64558]" role="alert">
                 {orderError}
@@ -459,7 +474,10 @@ export default function Checkout() {
             </dl>
             <p className="flex items-baseline justify-between gap-4 border-t border-slate-200 pt-2">
               <span>{t('totals.gross')}</span>
-              <strong className="text-base text-heading tabular-nums">{money(totals.gross)}</strong>
+              <strong className="text-base text-heading tabular-nums">
+                {money(totals.gross)}
+                <Star />
+              </strong>
             </p>
             <p className="mt-0.5 text-xs">{t('cart.count', { count: lines.length })}</p>
           </div>
@@ -468,6 +486,7 @@ export default function Checkout() {
           </Link>
         </aside>
       </div>
+      <ShippingNote />
     </div>
   )
 }

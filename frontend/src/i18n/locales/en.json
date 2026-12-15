@@ -112,7 +112,9 @@
     "add": "Add to cart",
     "added": "Added",
     "perUnit": "per {{unit}}, net plus VAT",
-    "total": "Total"
+    "total": "Total",
+    "priceFrom": "from {{price}}",
+    "shippingNote": "*Shipping costs are calculated according to our current terms and conditions."
   },
   "cart": {
     "title": "Cart",
@@ -152,6 +154,9 @@
     "glsText": "Parcel delivery with GLS.",
     "invoice": "Invoice",
     "receipt": "Your receipt number",
+    "orderedBy": "Ordered by (name) / your reference",
+    "acceptTerms": "I have read the General Terms and Conditions and expressly agree to them.",
+    "showTerms": "Show",
     "orderNumber": "Your order number: {{number}}. The order has been sent to Ihle.",
     "sending": "Sending …",
     "paymentMethods": {
@@ -165,6 +170,7 @@
     },
     "errors": {
       "invalidItems": "The cart contains invalid lines.",
+      "orderedByMissing": "Please enter the name of the person ordering or your reference.",
       "unavailableItems": "An item in your cart is no longer available. Please check your cart.",
       "invalidAddress": "Please check the delivery address.",
       "notLoggedIn": "Your login has expired. Please log in again.",
@@ -172,7 +178,6 @@
       "serverError": "The order could not be sent right now. Please try again."
     },
     "deliveryNote": "Delivery note",
-    "deliveryNoteHint": "Optional, e.g. contact person or delivery times. {{left}} of {{max}} characters left.",
     "eInvoice": "You will receive the e-invoice at this email address:",
     "eInvoiceNoEmail": "You will receive the invoice as an e-invoice by email."
   },
@@ -181,7 +186,7 @@
     "discount": "Online discount",
     "net": "Total excl. VAT",
     "vat": "VAT ({{rate}} %)",
-    "gross": "Total incl. VAT"
+    "gross": "Total incl. VAT, plus shipping"
   },
   "filters": {
     "title": "Filter",
@@ -298,7 +303,7 @@
     "ranges": {
       "title": "Our ranges",
       "tabsLabel": "Product ranges",
-      "linesLabel": "Product lines",
+      "linesLabel": "Product groups",
       "cta": "View products",
       "items": {
         "DIABETES": {
@@ -425,31 +430,31 @@
       "title": "Colours",
       "subtitleLine1": "A spectrum of",
       "subtitleLine2": "comfort and character",
-      "text": "Shoes are becoming more and more colourful. From subtle natural tones to expressive colours, ihle® combines textile expertise with modern colour design.",
+      "text": "Footwear is going colourful: this trend is also catching on in orthopaedic shoes. Whether restrained anthracite, mottled denim blue or vivid red – ihle® explicitly produces in a wide range of colours. We knit together feel-good aspects and textile expertise to create a fashionable, functional accessory.",
       "cta": "Discover our collections",
       "names": {
         "black": "Black",
         "marine": "Navy",
-        "gray": "Gray",
+        "gray": "Grey",
         "anthracite": "Anthracite",
         "graphite": "Graphite",
         "brown": "Brown",
         "white": "White",
         "silver": "Silver",
         "beige": "Beige",
-        "nature": "Nature",
+        "nature": "Natural",
         "pearl": "Pearl",
-        "beigeMottled": "Beige Mottled",
-        "denimBlueMelange": "Denim Blue Melange",
-        "lightGreyMelange": "Light Grey Melange",
-        "darkGreyMelange": "Dark Grey Melange",
+        "beigeMottled": "Beige mottled",
+        "denimBlueMelange": "Mottled jean blue",
+        "lightGreyMelange": "Mottled light grey",
+        "darkGreyMelange": "Dark grey mottled",
         "yellow": "Yellow",
         "red": "Red",
         "green": "Green",
         "pink": "Pink",
         "purple": "Purple",
         "turquoise": "Turquoise",
-        "royalBlue": "Royal Blue"
+        "royalBlue": "Royal blue"
       }
     },
     "dealers": {
@@ -606,8 +611,6 @@
     }
   },
   "footer": {
-    "newsletterTitle": "Stay informed about new products, materials and innovations",
-    "newsletterButton": "Sign up now",
     "about": "Whether diabetic shoes, corsets, orthoses or prostheses: ihle® is convinced that orthopaedic care goes beyond the aid itself. On this basis we developed knitted fabrics that offer reliable protection. Such precisely fitting textiles not only increase wearing comfort, they also improve quality of life and treatment results.",
     "quickLinks": "Quick Links",
     "resources": "Resources",
@@ -615,7 +618,6 @@
     "news": "News",
     "catalog": "Catalogue",
     "jobs": "Jobs",
-    "newsletter": "Newsletter",
     "phone": "Tel",
     "mail": "Mail",
     "address": "Address",
@@ -624,7 +626,7 @@
     "privacy": "Privacy",
     "terms": "Terms and conditions",
     "hoursTitle": "Factory outlet opening hours:",
-    "hours": "Monday to Friday: 7:00 am to 3:00 pm",
+    "hours": "Monday to Thursday: 7:00 a.m. to 3:00 p.m., Friday: 7:00 a.m. to 1:00 p.m.",
     "addressArea": "Heinzebank industrial park"
   },
   "addresses": {
@@ -766,7 +768,7 @@
   },
   "landing": {
     "topbar": {
-      "outlet": "Factory outlet Mon–Fri 7:00 am–3:00 pm",
+      "outlet": "Factory outlet Mon–Thu 7 am–3 pm · Fri 7 am–1 pm",
       "login": "Retailer login"
     },
     "nav": {
@@ -819,6 +821,7 @@
       "label": "Colours",
       "groups": {
         "classic": "Classic",
+        "mottled": "Mottled",
         "colourful": "Colourful"
       },
       "tones_one": "{{count}} shade",
@@ -828,15 +831,19 @@
       "label": "Retailer search",
       "text": "Our medical knitwear, socks and underwear are available exclusively from specialist retailers. Please contact your specialist retailer or a local medical supply store.",
       "outlet": "Factory outlet Wolkenstein",
-      "outletLine": "Reuterweg 1 · Heinzebank industrial park · Mon–Fri 7:00 am–3:00 pm",
+      "outletLine": "Reuterweg 1 · Heinzebank industrial park · Mon–Thu 7 am–3 pm · Fri 7 am–1 pm",
       "route": "Plan route",
       "locate": "My location",
-      "locateError": "Location not available"
+      "locateError": "Location not available",
+      "radius": "Radius",
+      "found_one": "{{count}} retailer within {{radius}} km",
+      "found_other": "{{count}} retailers within {{radius}} km",
+      "none": "We found no retailer within {{radius}} km. Please choose a larger radius.",
+      "yourLocation": "Your location"
     },
     "footer": {
       "about": "ihle® is convinced that orthopaedic care goes beyond the aid itself.",
-      "outlet": "Factory outlet Mon–Fri 7:00 am–3:00 pm",
-      "emailPlaceholder": "Your email address"
+      "outlet": "Factory outlet Mon–Thu 7 am–3 pm · Fri 7 am–1 pm"
     }
   },
   "contact": {
@@ -844,11 +851,12 @@
     "fax": "Fax",
     "email": "Email",
     "hoursTitle": "Factory outlet opening hours",
-    "hours": "Monday to Friday: 7:00 a.m. to 3:00 p.m.",
-    "notice": "Attention! On Fridays, until further notice, we are only open until 1 p.m.!",
+    "hours": "Monday to Thursday: 7:00 a.m. to 3:00 p.m., Friday: 7:00 a.m. to 1:00 p.m.",
     "staffTitle": "Our field staff",
     "route": "Plan route",
-    "international": "International Sales"
+    "international": "International Sales",
+    "areaGermany": "Germany",
+    "areaGermanyInternational": "Germany + International"
   },
   "catalog": {
     "label": "Downloads",
@@ -903,5 +911,14 @@
     "more": "Learn more",
     "applyNow": "Apply now",
     "mailSubject": "Application: {{title}}"
+  },
+  "terms": {
+    "title": "General Terms and Conditions of Sale",
+    "validFrom": "valid from {{date}}",
+    "contents": "Contents",
+    "translationNote": "Translation of the German original."
+  },
+  "imprint": {
+    "translationNote": "Translation of the German original."
   }
 }

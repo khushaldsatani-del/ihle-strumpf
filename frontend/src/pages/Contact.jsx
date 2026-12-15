@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Clock, Mail, MapPin, Phone, Printer, TriangleAlert, UserRound } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone, Printer, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Skeleton } from '../components/common/Loading.jsx'
 import Reveal from '../components/landing/Reveal.jsx'
@@ -15,18 +15,18 @@ const FAX = '+49 37369 846919'
 const EMAIL = 'info@ihle-strumpf.de'
 const OUTLET = { lat: 50.6759, lon: 13.1168 }
 
-// Field staff, in Ihle's order. role: an extra line under the name (text: contact.<role>)
+// Field staff, in Ihle's order. area: the line under the name (text: contact.<area>); phone numbers with the country
+// code, written like the footer's ("+49 (0) …"); Dana Aubry has a Czech number
 const STAFF = [
-  { name: 'Irene Dick', phone: '0151 26524730' },
-  { name: 'Margret Neumann', phone: '0172 6916989' },
-  { name: 'Florian Humpisch', phone: '0176 21467625' },
-  { name: 'Falk Krähmer', phone: '0151 50812404' },
-  { name: 'Dana Aubry', role: 'international', phone: '0171 1137750' },
+  { name: 'Irene Dick', area: 'areaGermanyInternational', phone: '+49 (0) 151 26524730' },
+  { name: 'Margret Neumann', area: 'areaGermany', phone: '+49 (0) 172 6916989' },
+  { name: 'Florian Humpisch', area: 'areaGermany', phone: '+49 (0) 176 21467625' },
+  { name: 'Falk Krähmer', area: 'areaGermany', phone: '+49 (0) 151 50812404' },
+  { name: 'Dana Aubry', area: 'international', phone: '+420 171 137 750' },
 ]
 
-// "0151 26524730" or "+49 37369 84690" -> "tel:+4915126524730"
-const telHref = (number) =>
-  `tel:${number.startsWith('+') ? number.replace(/[^\d+]/g, '') : `+49${number.replace(/\D/g, '').slice(1)}`}`
+// "+49 (0) 151 26524730" -> "tel:+4915126524730" (the "(0)" is only dialled inside the country)
+const telHref = (number) => `tel:${number.replace('(0)', '').replace(/[^\d+]/g, '')}`
 
 // One line of the contact card: icon, small label, value
 function Row({ icon: Icon, label, children }) {
@@ -43,8 +43,8 @@ function Row({ icon: Icon, label, children }) {
   )
 }
 
-// Contact page: the claim, then the contact card (address, phone, fax, e-mail), the factory-outlet hours with the
-// current notice, and the map; below, the field staff with their mobile numbers.
+// Contact page: the claim, then the contact card (address, phone, fax, e-mail), the factory-outlet hours and the
+// map; below, the field staff with their mobile numbers.
 export default function Contact() {
   const { t } = useTranslation()
 
@@ -53,7 +53,7 @@ export default function Contact() {
       <section className="lp-section bg-ihle-mist">
         <div className="lp-container">
           <Reveal>
-            <h1 className="type-display max-w-[40rem] text-[clamp(1.75rem,1.35rem+1.4vw,2.5rem)]! leading-tight!">
+            <h1 className="type-display text-[clamp(1.75rem,1.35rem+1.4vw,2.5rem)]! leading-tight!">
               {t('landing.hero.title')}
               <span className="block opacity-70">Made in Germany.</span>
             </h1>
@@ -86,7 +86,7 @@ export default function Contact() {
                 </div>
               </Reveal>
 
-              {/* Opening hours with the current notice */}
+              {/* Opening hours (Friday shorter) */}
               <Reveal delay={0.06} className="rounded-[1.5rem] bg-white p-6 shadow-[0_20px_50px_-36px_rgb(22_53_91/0.45)] sm:p-8">
                 <div className="flex items-start gap-4">
                   <span className="grid size-10 shrink-0 place-items-center rounded-full bg-ihle-accent-soft text-ihle-accent">
@@ -97,10 +97,6 @@ export default function Contact() {
                     <p className="type-body mt-1">{t('contact.hours')}</p>
                   </div>
                 </div>
-                <p className="mt-5 flex items-start gap-3 rounded-2xl bg-ihle-accent-soft px-4 py-3 text-[0.9375rem] font-medium text-ihle-accent-ink">
-                  <TriangleAlert size={18} strokeWidth={2} aria-hidden="true" className="mt-0.5 shrink-0" />
-                  {t('contact.notice')}
-                </p>
               </Reveal>
             </div>
 
@@ -134,15 +130,15 @@ export default function Contact() {
             <h2 className="type-section-title">{t('contact.staffTitle')}</h2>
           </Reveal>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {STAFF.map(({ name, role, phone }, index) => (
-              <Reveal as="li" key={name} delay={index * 0.06} className="flex flex-col rounded-[1.5rem] bg-ihle-mist p-6 sm:p-7">
+            {STAFF.map(({ name, area, phone }, index) => (
+              <Reveal as="li" key={name} delay={index * 0.06} className="flex flex-col rounded-[1.5rem] bg-ihle-mist p-6 sm:p-7 xl:px-5">
                 <span className="grid size-11 place-items-center rounded-full bg-white text-ihle-accent">
                   <UserRound size={20} strokeWidth={1.75} aria-hidden="true" />
                 </span>
                 <h3 className="mt-4 text-lg font-medium not-italic leading-snug text-ihle-blue">{name}</h3>
-                {role && <p className="type-small mt-1">{t(`contact.${role}`)}</p>}
-                <a href={telHref(phone)} className="contact-link mt-auto flex items-center gap-2 pt-4 text-base">
-                  <Phone size={17} strokeWidth={1.75} aria-hidden="true" className="text-ihle-accent" />
+                <p className="type-small mt-1">{t(`contact.${area}`)}</p>
+                <a href={telHref(phone)} className="contact-link mt-auto flex items-center gap-2 whitespace-nowrap pt-4 text-base xl:text-[0.9375rem]">
+                  <Phone size={17} strokeWidth={1.75} aria-hidden="true" className="shrink-0 text-ihle-accent" />
                   {phone}
                 </a>
               </Reveal>

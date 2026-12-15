@@ -6,6 +6,7 @@ import { LoadError, ProductDetailSkeleton } from '../components/common/Loading.j
 import Magnifier from '../components/products/Magnifier.jsx'
 import PhotoSlider from '../components/products/PhotoSlider.jsx'
 import OrderForm from '../components/products/OrderForm.jsx'
+import ShippingNote from '../components/common/ShippingNote.jsx'
 import ProductCard from '../components/products/ProductCard.jsx'
 import ProductImage from '../components/products/ProductImage.jsx'
 import { photosOf, useCatalog, variantOf } from '../context/CatalogContext.jsx'
@@ -242,6 +243,7 @@ export default function ProductDetail() {
           </ul>
         </section>
       )}
+      <ShippingNote />
     </div>
   )
 }

@@ -215,7 +215,8 @@ router.get('/orders', requireCustomer, async (req, res) => {
   const { rows } = await query(
     // the newest 200 orders first (index on customer_number), then only their lines: stays fast for customers
     // with years of orders, instead of assembling every order before keeping 200
-    `SELECT o.order_no, o.created_at, o.receipt_no, o.billing, o.shipping_address, o.status, o.delivery_note,
+    // ordered_by via to_jsonb: also works before the migration that adds it has run (then no name)
+    `SELECT o.order_no, o.created_at, o.receipt_no, to_jsonb(o) ->> 'ordered_by' AS ordered_by, o.billing, o.shipping_address, o.status, o.delivery_note,
             (SELECT json_agg(json_build_object('sku', i.sku, 'amount', i.amount, 'unitPrice', i.unit_price, 'commission', i.commission,
                       'vatRate', i.vat_rate,
                       'productId', replace(v.article_no, ' ', ''), 'name', p.name, 'colorName', v.color_name, 'color', v.color, 'size', v.size)
@@ -241,6 +242,7 @@ router.get('/orders', requireCustomer, async (req, res) => {
         orderNo: row.order_no,
         date: row.created_at,
         receiptNo: row.receipt_no,
+        orderedBy: row.ordered_by || '',
         // NULL shipping address = delivered to the billing address
         delivery: shopAddress(row.shipping_address || row.billing, row.shipping_address ? 'delivery' : 'billing'),
         deliveryNote: row.delivery_note,
@@ -259,7 +261,25 @@ const clean = (value, max) => String(value ?? '').trim().slice(0, max)
 // Longest "Anmerkung zur Lieferung" (delivery note) a customer can write
 export const DELIVERY_NOTE_MAX = 250
 
-// Body: { items: [{ sku, quantity, commission }], delivery: { type: 'billing' | 'saved', id }, receiptNo, deliveryNote }
+// Longest "Name Besteller/Ihr Zeichen": NAV's "Your Reference" is Text 35
+export const ORDERED_BY_MAX = 35
+
+// Whether orders.ordered_by exists (its migration has run). Until then orders are saved without the name;
+// once found it is remembered, while missing it is checked again on each order, so it takes over right after the migration.
+let orderedByColumn = false
+async function hasOrderedByColumn(client) {
+  if (!orderedByColumn) {
+    const { rows } = await client.query(
+      `SELECT 1 FROM information_schema.columns
+        WHERE table_schema = current_schema() AND table_name = 'orders' AND column_name = 'ordered_by'`,
+    )
+    orderedByColumn = rows.length > 0
+  }
+  return orderedByColumn
+}
+
+// Body: { items: [{ sku, quantity, commission }], delivery: { type: 'billing' | 'saved', id }, receiptNo, orderedBy, deliveryNote }
+// orderedBy ("Name Besteller/Ihr Zeichen") is required (Ihle's wish).
 // Prices are taken from the database for the customer's price group, never from the browser.
 // Deliveries go only to the billing address or one of the customer's delivery addresses from NAV (Ihle's wish:
 // no addresses typed in at checkout); a note for the delivery goes into deliveryNote instead.
@@ -274,6 +294,9 @@ router.post('/orders', requireCustomer, async (req, res) => {
     commission: clean(item?.commission, 30),
   }))
   if (!lines.length || lines.some((line) => !line.sku || line.amount < 1)) return res.status(400).json({ error: 'invalidItems' })
+  // only text counts, as with the delivery note
+  const orderedBy = typeof req.body?.orderedBy === 'string' ? clean(req.body.orderedBy, ORDERED_BY_MAX) : ''
+  if (!orderedBy) return res.status(400).json({ error: 'orderedByMissing' })
 
   const column = priceColumn(customer.price_group)
   const { rows: prices } = await query(
@@ -297,20 +320,29 @@ router.post('/orders', requireCustomer, async (req, res) => {
   const order = await transaction(async (client) => {
     const { rows } = await client.query("SELECT nextval('order_no_seq')::text AS order_no")
     const orderNo = rows[0].order_no
-    await client.query(
-      `INSERT INTO orders (order_no, customer_number, receipt_no, billing, shipping_address, payment_code, delivery_note)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)`,
-      [
-        orderNo,
-        customer.number,
-        clean(req.body?.receiptNo, 35),
-        customer.billing,
-        shippingAddress,
-        customer.payment_code,
-        // only text counts; anything else a client might send (a list, an object) is no note
-        typeof req.body?.deliveryNote === 'string' ? clean(req.body.deliveryNote, DELIVERY_NOTE_MAX) : '',
-      ],
-    )
+    const values = [
+      orderNo,
+      customer.number,
+      clean(req.body?.receiptNo, 35),
+      customer.billing,
+      shippingAddress,
+      customer.payment_code,
+      // only text counts; anything else a client might send (a list, an object) is no note
+      typeof req.body?.deliveryNote === 'string' ? clean(req.body.deliveryNote, DELIVERY_NOTE_MAX) : '',
+    ]
+    if (await hasOrderedByColumn(client)) {
+      await client.query(
+        `INSERT INTO orders (order_no, customer_number, receipt_no, billing, shipping_address, payment_code, delivery_note, ordered_by)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+        [...values, orderedBy],
+      )
+    } else {
+      await client.query(
+        `INSERT INTO orders (order_no, customer_number, receipt_no, billing, shipping_address, payment_code, delivery_note)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        values,
+      )
+    }
     await client.query(
       `INSERT INTO order_items (order_no, line_no, sku, amount, unit_price, commission, vat_rate)
        SELECT $1, r.line_no, r.sku, r.amount, r.unit_price, r.commission, r.vat_rate

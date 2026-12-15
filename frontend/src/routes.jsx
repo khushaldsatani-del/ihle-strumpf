@@ -26,13 +26,12 @@ const Contact = lazy(() => import('./pages/Contact.jsx'))
 const Search = lazy(() => import('./pages/Search.jsx'))
 const Services = lazy(() => import('./pages/Services.jsx'))
 const Settings = lazy(() => import('./pages/account/Settings.jsx'))
+const Terms = lazy(() => import('./pages/Terms.jsx'))
+const Imprint = lazy(() => import('./pages/Imprint.jsx'))
 
 // Pages linked from the footer that are not built yet: path -> i18n key of the title
 const FOOTER_PAGES = {
-  '/newsletter': 'footer.newsletter',
-  '/imprint': 'footer.imprint',
   '/privacy': 'footer.privacy',
-  '/terms': 'footer.terms',
 }
 
 function FooterPlaceholder({ titleKey }) {
@@ -64,6 +63,8 @@ export default function AppRoutes() {
         <Route path="/account/addresses" element={<Addresses />} />
         <Route path="/account/orders" element={<AccountOrders />} />
         <Route path="/account/settings" element={<Settings />} />
+        <Route path="/terms" element={<Terms />} />
+        <Route path="/imprint" element={<Imprint />} />
         {Object.entries(FOOTER_PAGES).map(([path, titleKey]) => (
           <Route key={path} path={path} element={<FooterPlaceholder titleKey={titleKey} />} />
         ))}

@@ -112,7 +112,9 @@
     "add": "Aggiungi al carrello",
     "added": "Aggiunto",
     "perUnit": "per {{unit}}, netto più IVA",
-    "total": "Totale"
+    "total": "Totale",
+    "priceFrom": "da {{price}}",
+    "shippingNote": "*Le spese di spedizione sono calcolate secondo le nostre condizioni generali in vigore."
   },
   "cart": {
     "title": "Carrello",
@@ -152,6 +154,9 @@
     "glsText": "Spedizione pacchi con GLS.",
     "invoice": "Fattura",
     "receipt": "Il tuo numero di riferimento",
+    "orderedBy": "Nome del committente / vostro riferimento",
+    "acceptTerms": "Ho letto le condizioni generali e le accetto espressamente.",
+    "showTerms": "Mostra",
     "orderNumber": "Il tuo numero d’ordine: {{number}}. L’ordine è stato trasmesso a Ihle.",
     "sending": "Invio in corso …",
     "paymentMethods": {
@@ -165,6 +170,7 @@
     },
     "errors": {
       "invalidItems": "Il carrello contiene righe non valide.",
+      "orderedByMissing": "Inserite il nome del committente o il vostro riferimento.",
       "unavailableItems": "Un articolo del carrello non è più disponibile. Controlla il carrello.",
       "invalidAddress": "Controlla l’indirizzo di consegna.",
       "notLoggedIn": "La sessione è scaduta. Accedi di nuovo.",
@@ -172,7 +178,6 @@
       "serverError": "Al momento non è stato possibile inviare l’ordine. Riprova."
     },
     "deliveryNote": "Nota per la consegna",
-    "deliveryNoteHint": "Facoltativo, ad es. referente o orari di consegna. Ancora {{left}} di {{max}} caratteri.",
     "eInvoice": "Riceverai la fattura elettronica al seguente indirizzo e-mail:",
     "eInvoiceNoEmail": "Riceverai la fattura elettronica via e-mail."
   },
@@ -181,7 +186,7 @@
     "discount": "Sconto online",
     "net": "Totale IVA esclusa",
     "vat": "IVA di legge ({{rate}} %)",
-    "gross": "Totale IVA inclusa"
+    "gross": "Totale IVA inclusa, spese di spedizione escluse"
   },
   "filters": {
     "title": "Filtra",
@@ -298,7 +303,7 @@
     "ranges": {
       "title": "Le nostre linee",
       "tabsLabel": "Linee di prodotti",
-      "linesLabel": "Linee",
+      "linesLabel": "Gruppi di prodotti",
       "cta": "Vedi i prodotti",
       "items": {
         "DIABETES": {
@@ -425,11 +430,11 @@
       "title": "Colori",
       "subtitleLine1": "Una gamma di",
       "subtitleLine2": "comfort e carattere",
-      "text": "Le scarpe diventano sempre più colorate. Dalle tonalità naturali discrete ai colori espressivi, ihle® unisce competenza tessile e design moderno del colore.",
+      "text": "Le calzature sono sempre più colorate: questa moda si sta diffondendo anche per le scarpe ortopediche. Dal sobrio antracite, al blu denim screziato o un rosso intenso, ihle® produce i suoi prodotti in un’ampia gamma di colori. Uniamo l’esigenza di benessere al know-how tessile per creare un accessorio funzionale e alla moda.",
       "cta": "Scopri le collezioni",
       "names": {
         "black": "Nero",
-        "marine": "Blu marino",
+        "marine": "Blu",
         "gray": "Grigio",
         "anthracite": "Antracite",
         "graphite": "Grafite",
@@ -438,18 +443,18 @@
         "silver": "Argento",
         "beige": "Beige",
         "nature": "Naturale",
-        "pearl": "Perla",
-        "beigeMottled": "Beige melange",
-        "denimBlueMelange": "Blu jeans melange",
-        "lightGreyMelange": "Grigio chiaro melange",
-        "darkGreyMelange": "Grigio scuro melange",
+        "pearl": "Perlato",
+        "beigeMottled": "Beige mélange",
+        "denimBlueMelange": "Blu jeans mélange",
+        "lightGreyMelange": "Grigio chiaro mélange",
+        "darkGreyMelange": "Grigio scuro mélange",
         "yellow": "Giallo",
         "red": "Rosso",
         "green": "Verde",
         "pink": "Rosa",
-        "purple": "Viola",
+        "purple": "Lilla",
         "turquoise": "Turchese",
-        "royalBlue": "Blu reale"
+        "royalBlue": "Blu royal"
       }
     },
     "dealers": {
@@ -606,8 +611,6 @@
     }
   },
   "footer": {
-    "newsletterTitle": "Resta aggiornato su nuovi prodotti, materiali e innovazioni",
-    "newsletterButton": "Iscriviti ora",
     "about": "Calzature per diabetici, corsetti, ortesi o protesi: ihle® è convinta che l’assistenza ortopedica vada oltre l’ausilio stesso. Su questa base abbiamo sviluppato tessuti a maglia che offrono una protezione affidabile. Questi tessili dalla vestibilità precisa non aumentano solo il comfort, ma migliorano anche la qualità della vita e i risultati del trattamento.",
     "quickLinks": "Link rapidi",
     "resources": "Risorse",
@@ -615,7 +618,6 @@
     "news": "Notizie",
     "catalog": "Catalogo",
     "jobs": "Lavora con noi",
-    "newsletter": "Newsletter",
     "phone": "Tel.",
     "mail": "E-mail",
     "address": "Indirizzo",
@@ -624,7 +626,7 @@
     "privacy": "Privacy",
     "terms": "Condizioni generali",
     "hoursTitle": "Orari dello spaccio aziendale:",
-    "hours": "Da lunedì a venerdì: dalle 7:00 alle 15:00",
+    "hours": "Dal lunedì al giovedì: dalle 7:00 alle 15:00, venerdì: dalle 7:00 alle 13:00",
     "addressArea": "Zona industriale Heinzebank"
   },
   "addresses": {
@@ -766,7 +768,7 @@
   },
   "landing": {
     "topbar": {
-      "outlet": "Spaccio aziendale lun–ven 7:00–15:00",
+      "outlet": "Spaccio aziendale lun–gio 7:00–15:00 · ven 7:00–13:00",
       "login": "Accesso rivenditori"
     },
     "nav": {
@@ -819,6 +821,7 @@
       "label": "Colori",
       "groups": {
         "classic": "Classici",
+        "mottled": "Mélange",
         "colourful": "Colorati"
       },
       "tones_one": "{{count}} tonalità",
@@ -828,15 +831,19 @@
       "label": "Ricerca rivenditori",
       "text": "La nostra maglieria medicale, le calze e la biancheria sono disponibili esclusivamente presso i rivenditori specializzati. Rivolgetevi al vostro rivenditore specializzato o a un negozio di articoli sanitari nella vostra zona.",
       "outlet": "Spaccio aziendale Wolkenstein",
-      "outletLine": "Reuterweg 1 · Zona industriale Heinzebank · lun–ven 7:00–15:00",
+      "outletLine": "Reuterweg 1 · Zona industriale Heinzebank · lun–gio 7:00–15:00 · ven 7:00–13:00",
       "route": "Calcola percorso",
       "locate": "La mia posizione",
-      "locateError": "Posizione non disponibile"
+      "locateError": "Posizione non disponibile",
+      "radius": "Raggio",
+      "found_one": "{{count}} rivenditore entro {{radius}} km",
+      "found_other": "{{count}} rivenditori entro {{radius}} km",
+      "none": "Nessun rivenditore trovato entro {{radius}} km. Scegli un raggio più ampio.",
+      "yourLocation": "La tua posizione"
     },
     "footer": {
       "about": "ihle® è convinta che l’assistenza ortopedica vada oltre l’ausilio stesso.",
-      "outlet": "Spaccio aziendale lun–ven 7:00–15:00",
-      "emailPlaceholder": "Il tuo indirizzo e-mail"
+      "outlet": "Spaccio aziendale lun–gio 7:00–15:00 · ven 7:00–13:00"
     }
   },
   "contact": {
@@ -844,11 +851,12 @@
     "fax": "Fax",
     "email": "E-mail",
     "hoursTitle": "Orari dello spaccio aziendale",
-    "hours": "Dal lunedì al venerdì: dalle 7:00 alle 15:00",
-    "notice": "Attenzione! Fino a nuovo avviso il venerdì siamo aperti solo fino alle 13:00!",
+    "hours": "Dal lunedì al giovedì: dalle 7:00 alle 15:00, venerdì: dalle 7:00 alle 13:00",
     "staffTitle": "I nostri agenti",
     "route": "Calcola percorso",
-    "international": "Vendite internazionali"
+    "international": "Vendite internazionali",
+    "areaGermany": "Germania",
+    "areaGermanyInternational": "Germania + estero"
   },
   "catalog": {
     "label": "Download",
@@ -903,5 +911,14 @@
     "more": "Scopri di più",
     "applyNow": "Candidati ora",
     "mailSubject": "Candidatura: {{title}}"
+  },
+  "terms": {
+    "title": "Condizioni generali di vendita",
+    "validFrom": "valide dal {{date}}",
+    "contents": "Indice",
+    "translationNote": "Traduzione della versione originale tedesca."
+  },
+  "imprint": {
+    "translationNote": "Traduzione della versione originale tedesca."
   }
 }

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Check, ShoppingCart } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Skeleton } from '../common/Loading.jsx'
+import { Star } from '../common/ShippingNote.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { useCart } from '../../context/CartContext.jsx'
 import { variantOf } from '../../context/CatalogContext.jsx'
@@ -75,7 +76,10 @@ export default function OrderForm({ product, size, color, summary, large = false
       <form className="order-box" onSubmit={onSubmit}>
         <div className="order-box__head">
           <div>
-            <p className="order-box__price">{money(price)}</p>
+            <p className="order-box__price">
+              {money(price)}
+              <Star />
+            </p>
             <p className="order-box__note">{t('order.perUnit', { unit })}</p>
           </div>
           {summary && <p className="order-box__variant">{summary}</p>}
@@ -101,7 +105,10 @@ export default function OrderForm({ product, size, color, summary, large = false
 
         <div className="order-box__total">
           <span>{t('order.total')}</span>
-          <strong aria-live="polite">{money(price * count)}</strong>
+          <strong aria-live="polite">
+            {money(price * count)}
+            <Star />
+          </strong>
         </div>
 
         {button}

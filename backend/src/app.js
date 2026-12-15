@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser'
 import express from 'express'
 import { requireAdmin } from './middleware/auth.js'
 import adminRoutes from './modules/admin/adminRoutes.js'
+import { shopDealers } from './modules/content/dealersRoutes.js'
 import { adminJobs, shopJobs } from './modules/content/jobsRoutes.js'
 import { adminNews, shopNews } from './modules/content/newsRoutes.js'
 import photoRoutes from './modules/photos/photoRoutes.js'
@@ -44,6 +45,8 @@ app.use('/api/photos', photoRoutes)
 app.use('/api/shop/news', shopNews)
 // Training & jobs ("Ausbildung & Jobs"): public list for the shop, editing only with an admin session
 app.use('/api/shop/jobs', shopJobs)
+// Dealer search with a radius: asks the old website's dealer service (no data stored here)
+app.use('/api/shop/dealers', shopDealers)
 app.use('/api/shop', shopRoutes)
 app.use('/api/admin/news', requireAdmin, adminNews)
 app.use('/api/admin/jobs', requireAdmin, adminJobs)

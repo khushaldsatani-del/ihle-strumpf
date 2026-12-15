@@ -31,8 +31,8 @@ function BrandText({ children }) {
   )
 }
 
-// The details of one range: the two text blocks with the checklist beside them (where the range has one),
-// then a box with the product lines (where it has them) and the link to its products
+// The details of one range: the product groups (where it has them), then the two text blocks with the checklist
+// beside them (where the range has one), then the link to its products
 function Details({ code }) {
   const { t } = useTranslation()
   const item = (key, options) => t(`home.ranges.items.${code}.${key}`, options)
@@ -51,6 +51,24 @@ function Details({ code }) {
 
   return (
     <div className="ranges-details">
+      {/* Ihle: the product groups first, then the descriptions */}
+      {lines.length > 0 && (
+        <div className="ranges-facts">
+          {/* label and number of groups */}
+          <div className="ranges-facts__head">
+            <p className="ranges-label">{t('home.ranges.linesLabel')}</p>
+            <span className="ranges-facts__count">{lines.length}</span>
+          </div>
+          <ul className="mt-4 flex flex-wrap gap-2">
+            {lines.map((line) => (
+              <li key={line} className="ranges-chip">
+                {line}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
       <div className={`grid gap-7 md:grid-cols-2 md:gap-10 ${list.length > 0 ? 'xl:grid-cols-3' : ''}`}>
         {blocks.map(({ title, text }) => (
           <div key={title}>
@@ -80,28 +98,7 @@ function Details({ code }) {
         )}
       </div>
 
-      {lines.length > 0 ? (
-        <div className="ranges-facts">
-          {/* label, number of lines and a thin line in the range colour running out to the right */}
-          <div className="ranges-facts__head">
-            <p className="ranges-label">{t('home.ranges.linesLabel')}</p>
-            <span className="ranges-facts__count">{lines.length}</span>
-            <span aria-hidden="true" className="ranges-facts__rule" />
-          </div>
-          <div className="ranges-facts__body">
-            <ul className="flex min-w-0 flex-1 flex-wrap gap-2">
-              {lines.map((line) => (
-                <li key={line} className="ranges-chip">
-                  {line}
-                </li>
-              ))}
-            </ul>
-            {button}
-          </div>
-        </div>
-      ) : (
-        <div className="mt-8">{button}</div>
-      )}
+      <div className="mt-8">{button}</div>
     </div>
   )
 }

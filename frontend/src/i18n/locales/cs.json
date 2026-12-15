@@ -116,7 +116,9 @@
     "add": "Do košíku",
     "added": "Přidáno",
     "perUnit": "za {{unit}}, netto bez DPH",
-    "total": "Celkem"
+    "total": "Celkem",
+    "priceFrom": "od {{price}}",
+    "shippingNote": "*Náklady na dopravu se řídí aktuálními obchodními podmínkami."
   },
   "cart": {
     "title": "Košík",
@@ -160,6 +162,9 @@
     "glsText": "Doručení balíku přes GLS.",
     "invoice": "Faktura",
     "receipt": "Vaše číslo dokladu",
+    "orderedBy": "Jméno objednatele / vaše značka",
+    "acceptTerms": "Přečetl/a jsem všeobecné obchodní podmínky a výslovně s nimi souhlasím.",
+    "showTerms": "Zobrazit",
     "orderNumber": "Číslo vaší objednávky: {{number}}. Objednávka byla odeslána firmě Ihle.",
     "sending": "Odesílání …",
     "paymentMethods": {
@@ -173,6 +178,7 @@
     },
     "errors": {
       "invalidItems": "Košík obsahuje neplatné řádky.",
+      "orderedByMissing": "Zadejte prosím jméno objednatele nebo vaši značku.",
       "unavailableItems": "Položka ve vašem košíku již není k dispozici. Zkontrolujte prosím košík.",
       "invalidAddress": "Zkontrolujte prosím dodací adresu.",
       "notLoggedIn": "Vaše přihlášení vypršelo. Přihlaste se prosím znovu.",
@@ -180,7 +186,6 @@
       "serverError": "Objednávku se teď nepodařilo odeslat. Zkuste to prosím znovu."
     },
     "deliveryNote": "Poznámka k doručení",
-    "deliveryNoteHint": "Nepovinné, např. kontaktní osoba nebo časy doručení. Zbývá {{left}} z {{max}} znaků.",
     "eInvoice": "Elektronickou fakturu obdržíte na tuto e-mailovou adresu:",
     "eInvoiceNoEmail": "Fakturu obdržíte jako elektronickou fakturu e-mailem."
   },
@@ -189,7 +194,7 @@
     "discount": "Online sleva",
     "net": "Celkem bez DPH",
     "vat": "DPH ({{rate}} %)",
-    "gross": "Celkem vč. DPH"
+    "gross": "Celkem vč. DPH, bez dopravy"
   },
   "filters": {
     "title": "Filtr",
@@ -310,7 +315,7 @@
     "ranges": {
       "title": "Naše oblasti",
       "tabsLabel": "Oblasti produktů",
-      "linesLabel": "Produktové řady",
+      "linesLabel": "Skupiny produktů",
       "cta": "Zobrazit produkty",
       "items": {
         "DIABETES": {
@@ -437,7 +442,7 @@
       "title": "Barvy",
       "subtitleLine1": "Spektrum",
       "subtitleLine2": "pohodlí a charakteru",
-      "text": "Boty jsou stále barevnější. Od jemných přírodních tónů po výrazné barvy spojuje ihle® textilní know-how s moderním barevným designem.",
+      "text": "Obuv je stále barevnější: tento trend se prosazuje i u ortopedické obuvi. Ať už jde o decentní antracit, melírovanou denimovou modř nebo sytou červenou – ihle® vyrábí záměrně v široké paletě barev. Spojujeme pohodlí a textilní know-how do módního a funkčního doplňku.",
       "cta": "Objevte naše kolekce",
       "names": {
         "black": "Černá",
@@ -618,8 +623,6 @@
     }
   },
   "footer": {
-    "newsletterTitle": "Zůstaňte informováni o nových produktech, materiálech a inovacích",
-    "newsletterButton": "Přihlásit se k odběru",
     "about": "Ať diabetická obuv, korzety, ortézy nebo protézy: ihle® je přesvědčena, že ortopedická péče jde nad rámec samotné pomůcky. Na tomto základě vznikly úplety, které poskytují spolehlivou ochranu. Takto přesně padnoucí textilie zvyšují nejen pohodlí při nošení, ale zlepšují i kvalitu života a výsledky léčby.",
     "quickLinks": "Rychlé odkazy",
     "resources": "Zdroje",
@@ -627,7 +630,6 @@
     "news": "Novinky",
     "catalog": "Katalog",
     "jobs": "Volná místa",
-    "newsletter": "Newsletter",
     "phone": "Tel",
     "mail": "E-mail",
     "address": "Adresa",
@@ -636,7 +638,7 @@
     "privacy": "Ochrana osobních údajů",
     "terms": "Obchodní podmínky",
     "hoursTitle": "Otevírací doba podnikové prodejny:",
-    "hours": "Pondělí až pátek: 7:00 až 15:00",
+    "hours": "Pondělí až čtvrtek: 7:00 až 15:00, pátek: 7:00 až 13:00",
     "addressArea": "Průmyslová zóna Heinzebank"
   },
   "addresses": {
@@ -790,7 +792,7 @@
   },
   "landing": {
     "topbar": {
-      "outlet": "Podniková prodejna Po–Pá 7:00–15:00",
+      "outlet": "Podniková prodejna Po–Čt 7:00–15:00 · Pá 7:00–13:00",
       "login": "Přihlášení pro prodejce"
     },
     "nav": {
@@ -843,6 +845,7 @@
       "label": "Barvy",
       "groups": {
         "classic": "Klasické",
+        "mottled": "Melír",
         "colourful": "Barevné"
       },
       "tones_one": "{{count}} odstín",
@@ -854,15 +857,21 @@
       "label": "Hledání prodejců",
       "text": "Naše zdravotnické úplety, ponožky a prádlo jsou k dostání výhradně u specializovaných prodejců. Obraťte se prosím na svého prodejce nebo na prodejnu zdravotnických potřeb ve vašem okolí.",
       "outlet": "Podniková prodejna Wolkenstein",
-      "outletLine": "Reuterweg 1 · Průmyslová zóna Heinzebank · Po–Pá 7:00–15:00",
+      "outletLine": "Reuterweg 1 · Průmyslová zóna Heinzebank · Po–Čt 7:00–15:00 · Pá 7:00–13:00",
       "route": "Naplánovat trasu",
       "locate": "Moje poloha",
-      "locateError": "Poloha není k dispozici"
+      "locateError": "Poloha není k dispozici",
+      "radius": "Okruh",
+      "found_one": "{{count}} prodejce v okruhu {{radius}} km",
+      "found_few": "{{count}} prodejci v okruhu {{radius}} km",
+      "found_many": "{{count}} prodejce v okruhu {{radius}} km",
+      "found_other": "{{count}} prodejců v okruhu {{radius}} km",
+      "none": "V okruhu {{radius}} km jsme nenašli žádného prodejce. Zvolte prosím větší okruh.",
+      "yourLocation": "Vaše poloha"
     },
     "footer": {
       "about": "ihle® je přesvědčena, že ortopedická péče jde nad rámec samotné pomůcky.",
-      "outlet": "Podniková prodejna Po–Pá 7:00–15:00",
-      "emailPlaceholder": "Vaše e-mailová adresa"
+      "outlet": "Podniková prodejna Po–Čt 7:00–15:00 · Pá 7:00–13:00"
     }
   },
   "contact": {
@@ -870,11 +879,12 @@
     "fax": "Fax",
     "email": "E-mail",
     "hoursTitle": "Otevírací doba podnikové prodejny",
-    "hours": "Pondělí až pátek: 7:00 až 15:00",
-    "notice": "Pozor! V pátek máme až do odvolání otevřeno jen do 13:00!",
+    "hours": "Pondělí až čtvrtek: 7:00 až 15:00, pátek: 7:00 až 13:00",
     "staffTitle": "Naši obchodní zástupci",
     "route": "Naplánovat trasu",
-    "international": "Mezinárodní prodej"
+    "international": "Mezinárodní prodej",
+    "areaGermany": "Německo",
+    "areaGermanyInternational": "Německo + zahraničí"
   },
   "catalog": {
     "label": "Ke stažení",
@@ -929,5 +939,14 @@
     "more": "Zjistit více",
     "applyNow": "Podat přihlášku",
     "mailSubject": "Přihláška: {{title}}"
+  },
+  "terms": {
+    "title": "Všeobecné obchodní podmínky",
+    "validFrom": "platné od {{date}}",
+    "contents": "Obsah",
+    "translationNote": "Překlad německého originálu."
+  },
+  "imprint": {
+    "translationNote": "Překlad německého originálu."
   }
 }

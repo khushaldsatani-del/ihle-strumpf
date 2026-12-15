@@ -112,7 +112,9 @@
     "add": "Ajouter au panier",
     "added": "Ajouté",
     "perUnit": "par {{unit}}, net hors TVA",
-    "total": "Total"
+    "total": "Total",
+    "priceFrom": "à partir de {{price}}",
+    "shippingNote": "*Les frais de port sont calculés selon nos conditions générales de vente en vigueur."
   },
   "cart": {
     "title": "Panier",
@@ -152,6 +154,9 @@
     "glsText": "Envoi de colis avec GLS.",
     "invoice": "Facture",
     "receipt": "Votre numéro de référence",
+    "orderedBy": "Nom du donneur d’ordre / votre référence",
+    "acceptTerms": "J’ai lu les conditions générales de vente et je les accepte expressément.",
+    "showTerms": "Afficher",
     "orderNumber": "Votre numéro de commande : {{number}}. La commande a été transmise à Ihle.",
     "sending": "Envoi en cours …",
     "paymentMethods": {
@@ -165,6 +170,7 @@
     },
     "errors": {
       "invalidItems": "Le panier contient des lignes non valides.",
+      "orderedByMissing": "Veuillez indiquer le nom du donneur d’ordre ou votre référence.",
       "unavailableItems": "Un article de votre panier n’est plus disponible. Veuillez vérifier votre panier.",
       "invalidAddress": "Veuillez vérifier l’adresse de livraison.",
       "notLoggedIn": "Votre session a expiré. Veuillez vous reconnecter.",
@@ -172,7 +178,6 @@
       "serverError": "La commande n’a pas pu être envoyée pour le moment. Veuillez réessayer."
     },
     "deliveryNote": "Remarque pour la livraison",
-    "deliveryNoteHint": "Facultatif, p. ex. interlocuteur ou horaires de livraison. Encore {{left}} caractères sur {{max}}.",
     "eInvoice": "Vous recevrez la facture électronique à l’adresse e-mail suivante :",
     "eInvoiceNoEmail": "Vous recevrez la facture électronique par e-mail."
   },
@@ -181,7 +186,7 @@
     "discount": "Remise en ligne",
     "net": "Total hors taxes",
     "vat": "TVA légale ({{rate}} %)",
-    "gross": "Total TTC"
+    "gross": "Total TTC, hors frais de port"
   },
   "filters": {
     "title": "Filtrer",
@@ -298,7 +303,7 @@
     "ranges": {
       "title": "Nos gammes",
       "tabsLabel": "Gammes de produits",
-      "linesLabel": "Lignes de produits",
+      "linesLabel": "Groupes de produits",
       "cta": "Voir les produits",
       "items": {
         "DIABETES": {
@@ -425,7 +430,7 @@
       "title": "Couleurs",
       "subtitleLine1": "Un éventail de",
       "subtitleLine2": "confort et de caractère",
-      "text": "Les chaussures sont de plus en plus colorées. Des tons naturels discrets aux couleurs expressives, ihle® allie savoir-faire textile et design moderne des couleurs.",
+      "text": "La couleur s’installe dans les chaussures : cette tendance s’impose aussi dans les souliers orthopédiques. Anthracite discret, bleu jeans moucheté ou rouge vif, ihle® produit très clairement dans un large éventail de couleurs. Nous mêlons des critères de bien-être et le savoir-faire textile pour obtenir au final un accessoire mode fonctionnel.",
       "cta": "Découvrir nos collections",
       "names": {
         "black": "Noir",
@@ -447,7 +452,7 @@
         "red": "Rouge",
         "green": "Vert",
         "pink": "Rose",
-        "purple": "Violet",
+        "purple": "Lilas",
         "turquoise": "Turquoise",
         "royalBlue": "Bleu roi"
       }
@@ -606,8 +611,6 @@
     }
   },
   "footer": {
-    "newsletterTitle": "Restez informé des nouveaux produits, matériaux et innovations",
-    "newsletterButton": "S’inscrire",
     "about": "Chaussures pour diabétiques, corsets, orthèses ou prothèses : ihle® est convaincu que l’appareillage orthopédique va au-delà de l’aide technique elle-même. Sur cette base, nous avons développé des tricots qui offrent une protection fiable. Ces textiles parfaitement ajustés n’augmentent pas seulement le confort de port, ils améliorent aussi la qualité de vie et les résultats du traitement.",
     "quickLinks": "Liens rapides",
     "resources": "Ressources",
@@ -615,7 +618,6 @@
     "news": "Actualités",
     "catalog": "Catalogue",
     "jobs": "Emplois",
-    "newsletter": "Newsletter",
     "phone": "Tél.",
     "mail": "E-mail",
     "address": "Adresse",
@@ -624,7 +626,7 @@
     "privacy": "Confidentialité",
     "terms": "Conditions générales",
     "hoursTitle": "Horaires du magasin d’usine :",
-    "hours": "Du lundi au vendredi : de 7 h à 15 h",
+    "hours": "Du lundi au jeudi : de 7 h à 15 h, le vendredi : de 7 h à 13 h",
     "addressArea": "Zone industrielle Heinzebank"
   },
   "addresses": {
@@ -766,7 +768,7 @@
   },
   "landing": {
     "topbar": {
-      "outlet": "Magasin d’usine lun–ven 7h00–15h00",
+      "outlet": "Magasin d’usine lun–jeu 7h00–15h00 · ven 7h00–13h00",
       "login": "Connexion revendeurs"
     },
     "nav": {
@@ -819,6 +821,7 @@
       "label": "Couleurs",
       "groups": {
         "classic": "Classiques",
+        "mottled": "Chiné",
         "colourful": "Colorées"
       },
       "tones_one": "{{count}} teinte",
@@ -828,15 +831,19 @@
       "label": "Recherche de revendeurs",
       "text": "Nos tricots médicaux, chaussettes et sous-vêtements sont disponibles exclusivement chez les revendeurs spécialisés. Veuillez vous adresser à votre revendeur spécialisé ou à un magasin de matériel médical près de chez vous.",
       "outlet": "Magasin d’usine Wolkenstein",
-      "outletLine": "Reuterweg 1 · Zone industrielle Heinzebank · lun–ven 7h00–15h00",
+      "outletLine": "Reuterweg 1 · Zone industrielle Heinzebank · lun–jeu 7h00–15h00 · ven 7h00–13h00",
       "route": "Itinéraire",
       "locate": "Ma position",
-      "locateError": "Position indisponible"
+      "locateError": "Position indisponible",
+      "radius": "Rayon",
+      "found_one": "{{count}} revendeur dans un rayon de {{radius}} km",
+      "found_other": "{{count}} revendeurs dans un rayon de {{radius}} km",
+      "none": "Aucun revendeur trouvé dans un rayon de {{radius}} km. Veuillez choisir un rayon plus grand.",
+      "yourLocation": "Votre position"
     },
     "footer": {
       "about": "ihle® est convaincu que les soins orthopédiques vont au-delà de l’aide technique elle-même.",
-      "outlet": "Magasin d’usine lun–ven 7h00–15h00",
-      "emailPlaceholder": "Votre adresse e-mail"
+      "outlet": "Magasin d’usine lun–jeu 7h00–15h00 · ven 7h00–13h00"
     }
   },
   "contact": {
@@ -844,11 +851,12 @@
     "fax": "Fax",
     "email": "E-mail",
     "hoursTitle": "Horaires de la vente d’usine",
-    "hours": "Du lundi au vendredi : de 7 h à 15 h",
-    "notice": "Attention ! Jusqu’à nouvel ordre, nous fermons à 13 h le vendredi !",
+    "hours": "Du lundi au jeudi : de 7 h à 15 h, le vendredi : de 7 h à 13 h",
     "staffTitle": "Nos représentants",
     "route": "Itinéraire",
-    "international": "Ventes internationales"
+    "international": "Ventes internationales",
+    "areaGermany": "Allemagne",
+    "areaGermanyInternational": "Allemagne + international"
   },
   "catalog": {
     "label": "Téléchargements",
@@ -903,5 +911,14 @@
     "more": "En savoir plus",
     "applyNow": "Postuler",
     "mailSubject": "Candidature : {{title}}"
+  },
+  "terms": {
+    "title": "Conditions générales de vente",
+    "validFrom": "en vigueur à partir du {{date}}",
+    "contents": "Sommaire",
+    "translationNote": "Traduction de la version originale allemande."
+  },
+  "imprint": {
+    "translationNote": "Traduction de la version originale allemande."
   }
 }

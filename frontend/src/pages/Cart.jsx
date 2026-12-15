@@ -2,6 +2,7 @@ import { ShoppingCart, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import QuickOrder from '../components/cart/QuickOrder.jsx'
+import ShippingNote, { Star } from '../components/common/ShippingNote.jsx'
 import { PageLoader } from '../components/common/Loading.jsx'
 import RollText from '../components/common/RollText.jsx'
 import ProductImage from '../components/products/ProductImage.jsx'
@@ -102,6 +103,7 @@ export default function Cart() {
                     </h2>
                     <p className="mt-1 text-sm text-body">
                       {colorLabel(variant.colorName, variant.color)} · {sizeLabel(variant.size)} · {money(price)}
+                      <Star />
                     </p>
 
                     {/* The Kommission entered with the product, as small text below the details */}
@@ -122,7 +124,10 @@ export default function Cart() {
                   </div>
 
                   <div className="flex shrink-0 flex-col items-end justify-between gap-3">
-                    <p className="text-base font-medium text-heading sm:text-lg">{money(price * item.quantity)}</p>
+                    <p className="text-base font-medium text-heading sm:text-lg">
+                      {money(price * item.quantity)}
+                      <Star />
+                    </p>
                     <button type="button" className="cart-remove" aria-label={t('cart.remove', { name })} onClick={() => remove(item.key)}>
                       <Trash2 size={18} strokeWidth={1.75} aria-hidden="true" />
                     </button>
@@ -144,7 +149,10 @@ export default function Cart() {
             <div className="w-full sm:w-80">
               <p className="flex items-baseline justify-between gap-4 text-lg font-bold text-heading">
                 <span>{t('cart.total')}</span>
-                <span aria-live="polite">{money(total)}</span>
+                <span aria-live="polite">
+                  {money(total)}
+                  <Star />
+                </span>
               </p>
               <p className="mt-1 text-right text-xs text-body">{t('cart.totalNote')}</p>
               <Link to="/checkout" className="auth-btn mt-5 w-full">
@@ -154,6 +162,7 @@ export default function Cart() {
           </div>
         </>
       )}
+      <ShippingNote />
     </div>
   )
 }

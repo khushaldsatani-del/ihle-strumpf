@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { CircleAlert, CircleCheck, Zap } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import QuantityInput from '../products/QuantityInput.jsx'
@@ -10,8 +10,9 @@ import { useProductText } from '../../utils/productText.js'
 /**
  * Quick order on the cart page: customers who know Ihle's full article numbers ("40 000 001 12", with or without
  * spaces) type number, quantity and an optional Kommission and add the line without opening the product.
+ * Also on the product list (Ihle's wish), opened from its toolbar: focusOnOpen puts the cursor in the number field.
  */
-export default function QuickOrder() {
+export default function QuickOrder({ focusOnOpen = false }) {
   const { t } = useTranslation()
   const id = useId()
   const inputRef = useRef(null)
@@ -22,6 +23,10 @@ export default function QuickOrder() {
   const [quantity, setQuantity] = useState(1)
   const [commission, setCommission] = useState('')
   const [message, setMessage] = useState(null) // { ok: boolean, text }
+
+  useEffect(() => {
+    if (focusOnOpen) inputRef.current?.focus()
+  }, [focusOnOpen])
 
   const onSubmit = (event) => {
     event.preventDefault()

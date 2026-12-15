@@ -1,15 +1,15 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import OrderForm from './OrderForm.jsx'
+import PriceFrom from './PriceFrom.jsx'
 import ProductImage from './ProductImage.jsx'
 import { showNumber } from '../../utils/articleNumber.js'
 import { useProductText } from '../../utils/productText.js'
 
-// One product in a list. Picture and text link to its detail page; logged-in customers also get the price
-// and the order fields (quantity, Kommission, add to cart) below it. Guests see no prices.
+// One product in a list. Picture and text link to its detail page; logged-in customers also see the price
+// ("ab 4,30 €"). Ordering (colour, size, quantity, Kommission) happens on the product page. Guests see no prices.
 // layout: 'grid' (picture on top) or 'list' (one row).
 // colors: the colours chosen in the colour filter. Then the card shows the article in the first of them it comes
-// in (photo, price/order fields), and the link opens the product page in that colour.
+// in (photo, price), and the link opens the product page in that colour.
 export default function ProductCard({ product, layout = 'grid', colors = [] }) {
   const { t } = useTranslation()
   const text = useProductText()
@@ -42,7 +42,7 @@ export default function ProductCard({ product, layout = 'grid', colors = [] }) {
             {description && <p className="mt-1.5 max-w-xl text-sm leading-relaxed text-body sm:text-base">{description}</p>}
           </div>
         </Link>
-        <OrderForm product={product} color={color} />
+        <PriceFrom product={product} color={color} />
       </li>
     )
   }
@@ -55,9 +55,9 @@ export default function ProductCard({ product, layout = 'grid', colors = [] }) {
         <h2 className="mt-1 text-base font-bold text-heading sm:text-lg">{name}</h2>
         {description && <p className="mt-1.5 max-w-[18rem] text-sm leading-relaxed text-body">{description}</p>}
       </Link>
-      {/* mt-auto: the order fields line up at the bottom of each row of cards */}
+      {/* mt-auto: the prices line up at the bottom of each row of cards */}
       <div className="product-order mt-auto pt-4">
-        <OrderForm product={product} color={color} />
+        <PriceFrom product={product} color={color} />
       </div>
     </li>
   )

@@ -1,9 +1,7 @@
-import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate } from 'react-router-dom'
-import { LANGUAGES, setLanguage } from '../../i18n/index.js'
-import { Flag } from '../layout/Flag.jsx'
+import { Link } from 'react-router-dom'
 import BrandText from './BrandText.jsx'
+import LanguagePills from './LanguagePills.jsx'
 
 const PHONE = '+49 (0) 37369 84690'
 const EMAIL = 'info@ihle-strumpf.de'
@@ -28,7 +26,13 @@ const LEGAL_LINKS = [
 const INSTAGRAM = 'https://www.instagram.com/ihlestrumpf'
 // The two seals: white logo with a short caption (proper names, the same in every language)
 const SEALS = [
-  { src: 'ddb.svg', width: 35, height: 32, lines: ['Deutscher', 'Diabetiker Bund'], title: 'Deutscher Diabetiker Bund – Offizieller Förderer' },
+  {
+    src: 'ddb.svg',
+    width: 35,
+    height: 32,
+    lines: ['Deutscher', 'Diabetiker Bund'],
+    title: 'Deutscher Diabetiker Bund – Offizieller Förderer',
+  },
   { src: 'tuev.svg', width: 32, height: 32, lines: ['TÜV SÜD', 'DIN ISO 9001'], title: 'TÜV SÜD – DIN ISO 9001:2015' },
 ]
 
@@ -67,26 +71,24 @@ function Badges() {
   )
 }
 
-// Footer of every page: dark Ihle blue, four columns, legal links and languages.
+// Footer of every page: dark Ihle blue, three columns (about, quick links, contact), legal links and languages.
+// No newsletter: Ihle doesn't want one.
 export default function LandingFooter() {
-  const { t, i18n } = useTranslation()
-  const navigate = useNavigate()
-  const [email, setEmail] = useState('')
-
-  // The newsletter sign-up has its own page (not built yet); the field only leads there
-  const onSubscribe = (event) => {
-    event.preventDefault()
-    navigate('/newsletter')
-  }
-
+  const { t } = useTranslation()
   return (
     <footer className="lp-footer relative overflow-hidden bg-ihle-blue text-white/80">
-      {/* Phones (below 640): less space, quick links in two columns, languages in three, full-width newsletter */}
+      {/* Phones (below 640): less space, quick links in two columns, languages in three */}
       <div className="lp-container pt-20 max-sm:pt-12 lg:pt-24">
-        <div className="grid gap-12 max-sm:gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <div className="grid gap-12 max-sm:gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           <div>
             <Link to="/" aria-label={t('nav.home')} className="inline-block">
-              <img src="/images/landing/logo-ihle-white.svg" alt="" width="233" height="95" className="w-[9.4rem] max-sm:w-[7.5rem]" />
+              <img
+                src="/images/landing/logo-ihle-white.svg"
+                alt=""
+                width="233"
+                height="95"
+                className="w-[9.4rem] max-sm:w-[7.5rem]"
+              />
             </Link>
             <p className="mt-6 max-w-[17rem] max-sm:mt-4 max-sm:max-w-[22rem] text-[0.9375rem] leading-relaxed [&_strong]:text-white">
               <BrandText>{t('landing.footer.about')}</BrandText>
@@ -122,25 +124,6 @@ export default function LandingFooter() {
               <p>{t('landing.footer.outlet')}</p>
             </address>
           </div>
-
-          <div>
-            <h2 className="text-lg font-medium not-italic text-white">{t('footer.newsletter')}</h2>
-            <p className="mt-4 text-[0.9375rem] leading-relaxed">{t('footer.newsletterTitle')}</p>
-            <form onSubmit={onSubscribe} className="mt-5 flex max-w-[17.5rem] flex-col gap-3 max-sm:max-w-none">
-              <input
-                type="email"
-                value={email}
-                autoComplete="email"
-                placeholder={t('landing.footer.emailPlaceholder')}
-                aria-label={t('landing.footer.emailPlaceholder')}
-                onChange={(event) => setEmail(event.target.value)}
-                className="h-12.5 rounded-full bg-white px-5 text-[0.9375rem] text-ihle-blue outline-none max-sm:text-base focus-visible:ring-2 focus-visible:ring-ihle-accent"
-              />
-              <button type="submit" className="lp-btn btn-light self-start max-sm:self-stretch">
-                {t('footer.newsletterButton')}
-              </button>
-            </form>
-          </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-5 max-sm:mt-10 max-sm:gap-6 border-t border-white/15 py-7 text-sm lg:flex-row lg:items-center lg:justify-between">
@@ -153,28 +136,7 @@ export default function LandingFooter() {
             ))}
           </div>
 
-          <div role="group" aria-label={t('nav.language')} className="flex flex-wrap gap-2 max-sm:grid max-sm:grid-cols-3">
-            {LANGUAGES.map(({ code, name }) => {
-              const active = code === i18n.resolvedLanguage
-              return (
-                <button
-                  key={code}
-                  type="button"
-                  lang={code}
-                  title={name}
-                  aria-label={name}
-                  aria-pressed={active}
-                  className={`inline-flex h-8 items-center gap-2 rounded-full pl-2 pr-3 text-[0.8125rem] font-medium uppercase transition-colors max-sm:h-10 max-sm:justify-center max-sm:px-2 ${
-                    active ? 'bg-white text-ihle-blue' : 'text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.3)] hover:bg-white/10'
-                  }`}
-                  onClick={() => setLanguage(code)}
-                >
-                  <Flag code={code} className="h-3.5 w-5 rounded-[3px]" />
-                  {code}
-                </button>
-              )
-            })}
-          </div>
+          <LanguagePills className="max-sm:grid max-sm:grid-cols-3" />
         </div>
       </div>
     </footer>

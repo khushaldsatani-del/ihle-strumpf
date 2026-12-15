@@ -486,9 +486,9 @@ body {
     padding: 0.25rem 0 2rem;
   }
 
-  /* product lines: no box, just a heading row with a coloured rule and outlined tags */
+  /* product groups: no box, just a heading row and outlined tags, above the texts */
   .ranges-facts {
-    margin-top: 2.25rem;
+    margin-bottom: 2.25rem;
   }
 
   .ranges-facts__head {
@@ -510,20 +510,6 @@ body {
     font-weight: 700;
     color: #fff;
     font-variant-numeric: tabular-nums;
-  }
-
-  /* thin line that fades out to the right */
-  .ranges-facts__rule {
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(to right, color-mix(in srgb, var(--accent) 45%, transparent), transparent);
-  }
-
-  .ranges-facts__body {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-top: 1rem;
   }
 
   /* checklist beside the text blocks, on the plain page like the texts */
@@ -682,14 +668,6 @@ body {
 
     .ranges-details {
       padding: 0 5rem 3rem 6.5rem;
-    }
-
-    /* tags on the left, the button at the right end of the same row */
-    .ranges-facts__body {
-      flex-direction: row;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 2.5rem;
     }
   }
 
@@ -1569,6 +1547,15 @@ body {
   }
 
   /* ---------- Price and order fields (OrderForm.jsx), for logged-in customers ---------- */
+  /* "*" after every article price and total; explained by the shipping note at the end of the page */
+  .price-star {
+    margin-left: 0.1em;
+    font-size: 0.75em;
+    font-weight: 400;
+    vertical-align: super;
+    line-height: 0;
+  }
+
   .order-form {
     display: flex;
     flex-direction: column;
@@ -2277,6 +2264,10 @@ body {
   --pin: #16355b;
 }
 
+.map-pin--dealer {
+  --pin: #b64558;
+}
+
 .map-pin__pulse {
   position: absolute;
   left: 50%;
@@ -2340,6 +2331,12 @@ body {
   margin: 0 !important;
   font-size: 0.8rem;
   line-height: 1.5;
+}
+
+.map-popup__link a {
+  color: #16355b !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .map-popup__route {

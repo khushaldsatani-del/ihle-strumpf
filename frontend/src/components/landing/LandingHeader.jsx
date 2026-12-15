@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence } from 'motion/react'
-import { ChevronDown, Globe, LogOut, MapPin, Package, Settings, ShoppingCart, User, UserCheck } from 'lucide-react'
+import { ChevronDown, LogOut, MapPin, Package, Settings, ShoppingCart, User, UserCheck } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV_LINKS } from '../../config/navigation.js'
@@ -16,6 +16,7 @@ import MobileMenu, { MenuToggle } from '../layout/MobileMenu.jsx'
 import ProductsDropdown from '../layout/ProductsDropdown.jsx'
 import SearchBar from '../layout/SearchBar.jsx'
 import UserMenu from '../layout/UserMenu.jsx'
+import LanguagePills, { languageLabel } from './LanguagePills.jsx'
 import { scrollToDealers } from './scrollToDealers.js'
 
 const PHONE = '+49 (0) 37369 84690'
@@ -26,10 +27,9 @@ const FLAG_ICONS = Object.fromEntries(
   LANGUAGES.map(({ code }) => [code, () => <Flag code={code} className="h-3.5 w-5 rounded-[3px]" />]),
 )
 
-// Language menu: the menu lists every language with its flag and name and switches the whole site at once.
-// variant 'topbar' (desktop, dark bar): a clearly visible pill with globe icon, flag and language name;
-// variant 'compact' (phone/tablet header): a small outlined pill with flag and language code.
-function LanguageMenu({ open, onOpenChange, variant = 'topbar' }) {
+// Language menu of the phone/tablet header (the desktop top bar shows all languages as pills): a small outlined pill
+// with flag and language code; the menu lists every language with its flag and name and switches the site at once.
+function LanguageMenu({ open, onOpenChange }) {
   const { t, i18n } = useTranslation()
   const current = i18n.resolvedLanguage
   const currentName = LANGUAGES.find(({ code }) => code === current)?.name ?? current
@@ -58,34 +58,20 @@ function LanguageMenu({ open, onOpenChange, variant = 'topbar' }) {
       items={items}
       label={t('nav.language')}
       header={<p className="lp-caption px-3 pb-1 pt-2">{t('nav.language')}</p>}
-      renderTrigger={(triggerProps) =>
-        variant === 'compact' ? (
-          <button
-            type="button"
-            className={`flex h-10 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-semibold uppercase text-ihle-blue transition-colors ${
-              open ? 'border-ihle-blue bg-ihle-blue/5' : 'border-ihle-blue/25 hover:border-ihle-blue'
-            }`}
-            aria-label={`${t('nav.language')}: ${currentName}`}
-            {...triggerProps}
-          >
-            <Flag code={current} className="h-3.5 w-5 rounded-[3px]" />
-            {current}
-            {chevron}
-          </button>
-        ) : (
-          <button
-            type="button"
-            className={`lp-lang-pill ${open ? 'is-open' : ''}`}
-            aria-label={`${t('nav.language')}: ${currentName}`}
-            {...triggerProps}
-          >
-            <Globe size={15} strokeWidth={1.75} aria-hidden="true" />
-            <Flag code={current} className="h-3.5 w-5 rounded-[3px]" />
-            <span>{currentName}</span>
-            {chevron}
-          </button>
-        )
-      }
+      renderTrigger={(triggerProps) => (
+        <button
+          type="button"
+          className={`flex h-10 items-center gap-1.5 rounded-full border px-3 text-[0.8125rem] font-semibold uppercase text-ihle-blue transition-colors ${
+            open ? 'border-ihle-blue bg-ihle-blue/5' : 'border-ihle-blue/25 hover:border-ihle-blue'
+          }`}
+          aria-label={`${t('nav.language')}: ${currentName}`}
+          {...triggerProps}
+        >
+          <Flag code={current} className="h-3.5 w-5 rounded-[3px]" />
+          {languageLabel(current)}
+          {chevron}
+        </button>
+      )}
     />
   )
 }
@@ -153,15 +139,15 @@ export default function LandingHeader() {
   const location = useLocation()
   const { isLoggedIn } = useAuth()
   const { y, direction } = useScrollPosition()
-  const [openMenu, setOpenMenu] = useState(null) // 'products' | 'search' | 'searchTablet' | 'language' | 'languageMobile' | 'account' | 'user' | 'mobile' | null
+  const [openMenu, setOpenMenu] = useState(null) // 'products' | 'search' | 'searchTablet' | 'languageMobile' | 'account' | 'user' | 'mobile' | null
   const headerRef = useRef(null)
   const toggleRef = useRef(null)
   const scrolled = y > SCROLLED_AFTER
   const mobileOpen = openMenu === 'mobile'
   const showCart = SHOW_CART && isLoggedIn
   // Desktop: the blue top bar slides away while scrolling down and comes back as soon as you scroll up (always
-  // shown at the top of the page and while its language or account menu is open)
-  const topbarHidden = scrolled && direction === 'down' && openMenu !== 'language' && openMenu !== 'account'
+  // shown at the top of the page and while its account menu is open)
+  const topbarHidden = scrolled && direction === 'down' && openMenu !== 'account'
 
   // Props for one menu; opening one closes the others
   const menu = (name) => ({
@@ -215,11 +201,14 @@ export default function LandingHeader() {
         {/* Top bar (desktop): part of the sticky header; slides out above the window while scrolling down */}
         <div className="lp-topbar relative z-20 hidden lg:block">
           <div className="lp-container flex h-9 items-center justify-between gap-6 text-sm">
-            <p>
-              {t('landing.topbar.outlet')} · <a href={`tel:${PHONE.replace(/[^\d+]/g, '')}`}>Tel. {PHONE}</a>
+            {/* below 1440 px only the phone number, so the language pills still fit on one line (the hours with the
+                shorter Friday are long in some languages) */}
+            <p className="whitespace-nowrap">
+              <span className="hidden min-[1440px]:inline">{t('landing.topbar.outlet')} · </span>
+              <a href={`tel:${PHONE.replace(/[^\d+]/g, '')}`}>Tel. {PHONE}</a>
             </p>
-            <div className="flex items-center gap-4">
-              <LanguageMenu {...menu('language')} />
+            <div className="flex items-center gap-4 whitespace-nowrap">
+              <LanguagePills size="small" />
               <span aria-hidden="true" className="h-4 w-px bg-white/25" />
               <TopbarAccount {...menu('account')} />
               {showCart && <TopbarCart />}
@@ -282,13 +271,9 @@ export default function LandingHeader() {
               {showCart && <CartIcon />}
               {/* own open state: the top-bar menu is hidden here but still on the page, and two menus sharing one
                   state close each other as soon as a language is pressed */}
-              <LanguageMenu {...menu('languageMobile')} variant="compact" />
+              <LanguageMenu {...menu('languageMobile')} />
               <UserMenu {...menu('user')} />
-              <MenuToggle
-                ref={toggleRef}
-                open={mobileOpen}
-                onClick={() => menu('mobile').onOpenChange(!mobileOpen)}
-              />
+              <MenuToggle ref={toggleRef} open={mobileOpen} onClick={() => menu('mobile').onOpenChange(!mobileOpen)} />
             </div>
           </div>
         </nav>
