@@ -257,6 +257,97 @@
       "errors": "Fehler"
     },
     "errorRow": "Eintrag {{row}} ({{value}}):",
+    "errorList": {
+      "entry": "Eintrag",
+      "value": "Artikel / Code",
+      "reason": "Grund",
+      "notSaved": "Die Fehlerzeilen wurden bei diesem Import noch nicht gespeichert (nur die Anzahl). Zum Ansehen die gleiche Datei erneut auswählen: Die Vorschau zeigt die Fehler, ohne etwas zu speichern.",
+      "hint": "Eintrag = Position des Datensatzes in der Datei (1 = der erste). Diese Zeilen wurden nicht importiert; alle anderen schon."
+    },
+    "details": {
+      "show": {
+        "errors": "Fehler anzeigen",
+        "created": "Neue Datensätze anzeigen",
+        "updated": "Geänderte Datensätze anzeigen"
+      },
+      "many": "{{count}} Einträge – zu viele für die Anzeige hier. Die vollständige Liste können Sie als Datei herunterladen (öffnet in Excel).",
+      "summary": "Was geändert wurde",
+      "summaryErrors": "Fehler nach Grund",
+      "capped": "Gespeichert sind die ersten {{count}} Einträge; die Anzahl oben ist vollständig.",
+      "notSaved": "Bei diesem Import wurden nur die Anzahlen gespeichert, nicht die einzelnen Datensätze. Ab jetzt speichert jeder Import sie mit.",
+      "loadError": "Die Details konnten nicht geladen werden.",
+      "download": "Liste herunterladen (Excel/CSV)",
+      "skus_one": "{{count}} SKU",
+      "skus_other": "{{count}} SKUs",
+      "open": "Öffnen",
+      "openTitle": "Im Admin in einem neuen Tab öffnen",
+      "various": "unterschiedlich (siehe Datei)",
+      "yes": "ja",
+      "no": "nein",
+      "fileSuffix": {
+        "errors": "Fehler",
+        "created": "neu",
+        "updated": "geaendert"
+      },
+      "table": {
+        "info": "Details",
+        "part": "Betrifft"
+      },
+      "csv": {
+        "key": "Nummer / Code",
+        "name": "Name",
+        "change": "Art",
+        "field": "Feld",
+        "part": "SKU / Sprache / Teil",
+        "from": "Alt",
+        "to": "Neu",
+        "link": "Link"
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Kurztext",
+      "category": "Kategorie",
+      "productGroup": "Produktgruppe",
+      "material": "Material",
+      "unit": "Einheit",
+      "pictures": "Bilder",
+      "translations": "Übersetzungen",
+      "newSku": "Neue SKUs",
+      "price": "Preis VK01",
+      "price2": "Preis VK02",
+      "vat": "MwSt.",
+      "blocked": "Gesperrt",
+      "size": "Größe",
+      "color": "Farbe",
+      "email": "E-Mail",
+      "priceGroup": "Preisgruppe",
+      "paymentCode": "Zahlungsart",
+      "billing": "Rechnungsadresse",
+      "shippingAddresses": "Lieferadresse",
+      "codeDescription": "Beschreibung",
+      "application": "Anwendung",
+      "circumference": "Umfang",
+      "remark": "Bemerkung",
+      "noVisibleChange": "Keine sichtbare Änderung (nur intern anders gespeichert)"
+    },
+    "errorKinds": {
+      "invalidSku": "SKU-Format falsch",
+      "missingPrice": "Preis fehlt",
+      "missingBilling": "Rechnungsadresse fehlt",
+      "missingNumber": "Kundennummer fehlt",
+      "missingCode": "Code fehlt"
+    },
+    "addressParts": {
+      "company": "Firma",
+      "firstName": "Name 1",
+      "lastName": "Name 2",
+      "street": "Straße",
+      "postcode": "PLZ",
+      "city": "Ort",
+      "country": "Land",
+      "phone": "Telefon"
+    },
     "errors": {
       "notXml": "Bitte eine XML-Datei auswählen.",
       "tooLarge": "Die Datei ist zu groß für den Upload.",

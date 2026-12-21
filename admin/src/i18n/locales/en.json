@@ -257,6 +257,97 @@
       "errors": "Errors"
     },
     "errorRow": "Entry {{row}} ({{value}}):",
+    "errorList": {
+      "entry": "Entry",
+      "value": "Article / code",
+      "reason": "Reason",
+      "notSaved": "The error rows were not saved yet for this import (only the count). To see them, choose the same file again: the preview shows the errors without saving anything.",
+      "hint": "Entry = position of the record in the file (1 = the first). These rows were not imported; all others were."
+    },
+    "details": {
+      "show": {
+        "errors": "Show errors",
+        "created": "Show new records",
+        "updated": "Show changed records"
+      },
+      "many": "{{count}} entries – too many to list here. You can download the full list as a file (opens in Excel).",
+      "summary": "What changed",
+      "summaryErrors": "Errors by reason",
+      "capped": "The first {{count}} entries are saved; the count above is complete.",
+      "notSaved": "This import saved only the counts, not the single records. From now on every import saves them too.",
+      "loadError": "The details could not be loaded.",
+      "download": "Download list (Excel/CSV)",
+      "skus_one": "{{count}} SKU",
+      "skus_other": "{{count}} SKUs",
+      "open": "Open",
+      "openTitle": "Open in the admin in a new tab",
+      "various": "different (see file)",
+      "yes": "yes",
+      "no": "no",
+      "fileSuffix": {
+        "errors": "errors",
+        "created": "new",
+        "updated": "changed"
+      },
+      "table": {
+        "info": "Details",
+        "part": "Applies to"
+      },
+      "csv": {
+        "key": "Number / code",
+        "name": "Name",
+        "change": "Kind",
+        "field": "Field",
+        "part": "SKU / language / part",
+        "from": "Old",
+        "to": "New",
+        "link": "Link"
+      }
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Short text",
+      "category": "Category",
+      "productGroup": "Product group",
+      "material": "Material",
+      "unit": "Unit",
+      "pictures": "Pictures",
+      "translations": "Translations",
+      "newSku": "New SKUs",
+      "price": "Price VK01",
+      "price2": "Price VK02",
+      "vat": "VAT",
+      "blocked": "Blocked",
+      "size": "Size",
+      "color": "Colour",
+      "email": "E-mail",
+      "priceGroup": "Price group",
+      "paymentCode": "Payment",
+      "billing": "Billing address",
+      "shippingAddresses": "Shipping address",
+      "codeDescription": "Description",
+      "application": "Application",
+      "circumference": "Circumference",
+      "remark": "Remark",
+      "noVisibleChange": "No visible change (only stored differently)"
+    },
+    "errorKinds": {
+      "invalidSku": "Wrong SKU format",
+      "missingPrice": "Price missing",
+      "missingBilling": "Billing address missing",
+      "missingNumber": "Customer number missing",
+      "missingCode": "Code missing"
+    },
+    "addressParts": {
+      "company": "Company",
+      "firstName": "Name 1",
+      "lastName": "Name 2",
+      "street": "Street",
+      "postcode": "Postcode",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone"
+    },
     "errors": {
       "notXml": "Please choose an XML file.",
       "tooLarge": "The file is too large to upload.",

@@ -2,7 +2,7 @@ import { Router } from 'express'
 import multer from 'multer'
 import { gunzipSync } from 'node:zlib'
 import { query } from '../../config/db.js'
-import { applyImport, previewImport } from '../../integrations/nav/import/applyImport.js'
+import { applyImport, hasImportDetailColumns, previewImport } from '../../integrations/nav/import/applyImport.js'
 import { buildOrderXml } from '../../integrations/nav/export/orderXml.js'
 import { loginLimiter, requireAdmin } from '../../middleware/auth.js'
 import { savePhoto } from '../photos/photoService.js'
@@ -75,7 +75,16 @@ router.get('/data', async (req, res) => {
          FROM orders o JOIN order_items i ON i.order_no = o.order_no
         GROUP BY o.order_no ORDER BY o.created_at DESC`,
     ),
-    query('SELECT * FROM import_runs ORDER BY created_at DESC LIMIT 50'),
+    // never the long lists (error_list, change_list): GET /imports/:id loads them when an import is opened
+    hasImportDetailColumns().then((ready) =>
+      query(
+        ready
+          ? `SELECT id, created_at, file_name, type, created, updated, unchanged, errors, change_summary,
+                    error_list IS NOT NULL AS details_saved
+               FROM import_runs ORDER BY created_at DESC LIMIT 50`
+          : 'SELECT * FROM import_runs ORDER BY created_at DESC LIMIT 50',
+      ),
+    ),
     query(`SELECT count(*)::int AS total, max(uploaded_at) AS last FROM photos`),
     navDescriptions(),
   ])
@@ -143,6 +152,9 @@ router.get('/data', async (req, res) => {
       updated: row.updated,
       unchanged: row.unchanged,
       errors: row.errors,
+      // counts per kind of change ({ price: 480, … }) and whether the rows were saved (runs before migration 010: no)
+      summary: row.change_summary || null,
+      detailsSaved: Boolean(row.details_saved),
     })),
     photoStats: photoStats.rows[0],
   })
@@ -186,6 +198,20 @@ router.post('/photos', photoUpload.array('files', 20), async (req, res) => {
   for (const file of files) results.push(await savePhoto(file.originalname, file.buffer))
   clearShopCache()
   res.json({ results })
+})
+
+// What one import did, row by row: the rows that failed and the new and changed records
+// (null for runs from before migration 010, which kept only the counts)
+router.get('/imports/:id', async (req, res) => {
+  const id = /^\d{1,9}$/.test(req.params.id) ? Number(req.params.id) : null
+  if (!id) return res.status(404).json({ error: 'notFound' })
+  if (!(await hasImportDetailColumns())) {
+    const { rowCount } = await query('SELECT 1 FROM import_runs WHERE id = $1', [id])
+    return rowCount ? res.json({ id, errors: null, changes: null }) : res.status(404).json({ error: 'notFound' })
+  }
+  const { rows } = await query('SELECT error_list, change_list FROM import_runs WHERE id = $1', [id])
+  if (!rows[0]) return res.status(404).json({ error: 'notFound' })
+  res.json({ id, errors: rows[0].error_list, changes: rows[0].change_list })
 })
 
 async function loadOrder(orderNo) {

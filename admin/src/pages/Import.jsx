@@ -1,6 +1,8 @@
-import { AlertTriangle, CheckCircle2, FileCode2, Loader2, Upload, X } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { AlertTriangle, CheckCircle2, ChevronDown, FileCode2, Loader2, Upload, X } from 'lucide-react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useSearchParams } from 'react-router-dom'
+import ImportDetails from '../components/ImportDetails.jsx'
 import PhotoUpload from '../components/PhotoUpload.jsx'
 import { Badge, EmptyState, PageHeader, TableWrap } from '../components/ui.jsx'
 import { useData } from '../context/contexts.js'
@@ -39,6 +41,24 @@ function ProgressBar({ progress }) {
   )
 }
 
+// A count in the import history that opens what is behind it (errors, new or changed records)
+function CountButton({ count, open, controls, label, tone, onClick }) {
+  if (!count) return count
+  return (
+    <button
+      type="button"
+      className={`inline-flex items-center gap-1 font-semibold underline underline-offset-2 hover:no-underline ${tone}`}
+      aria-expanded={open}
+      aria-controls={controls}
+      onClick={onClick}
+    >
+      {count}
+      <ChevronDown size={14} className={`transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+      <span className="sr-only">{label}</span>
+    </button>
+  )
+}
+
 // Two steps against the backend: preview (nothing saved) and confirm (saved). The file stays in the page
 // between them and is sent again on confirm, so the backend keeps nothing half-finished.
 export default function Import() {
@@ -54,6 +74,44 @@ export default function Import() {
   const busy = Boolean(progress)
 
   const errorText = (code) => t(`import.errors.${code}`, { defaultValue: t('import.errors.serverError') })
+
+  // The opened run and count live in the URL (/import?run=12&show=updated), so the page address is a link straight
+  // to them. A link with only ?run= opens its errors, else its changed, else its new records.
+  const [params, setParams] = useSearchParams()
+  const openRun = params.get('run')
+  const shownFor = (entry) => {
+    const asked = params.get('show')
+    if (['errors', 'created', 'updated'].includes(asked)) return asked
+    return entry.errors ? 'errors' : entry.updated ? 'updated' : 'created'
+  }
+  const toggle = (entry, show) => {
+    const next = new URLSearchParams(params)
+    if (openRun === String(entry.id) && shownFor(entry) === show) {
+      next.delete('run')
+      next.delete('show')
+    } else {
+      next.set('run', entry.id)
+      next.set('show', show)
+    }
+    setParams(next, { replace: true })
+  }
+
+  // Opened from such a link: scroll that run into view once (a click on the page must not scroll)
+  const [linkedRun] = useState(openRun)
+  useEffect(() => {
+    if (!linkedRun) return
+    // Not at once: the layout scrolls every new page to the top after this effect, and on a fresh page load the
+    // browser restores the old scroll position when loading has finished, so wait for that
+    const scroll = () => document.getElementById(`import-run-${linkedRun}`)?.scrollIntoView({ block: 'center' })
+    let timer
+    const later = () => (timer = setTimeout(scroll, 0))
+    if (document.readyState === 'complete') later()
+    else window.addEventListener('load', later, { once: true })
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('load', later)
+    }
+  }, [linkedRun])
 
   const readFile = async (selected) => {
     setError(null)
@@ -361,16 +419,44 @@ export default function Import() {
                 </tr>
               </thead>
               <tbody>
-                {imports.map((entry) => (
-                  <tr key={entry.id}>
-                    <td className="whitespace-nowrap text-muted">{formatDateTime(entry.date)}</td>
-                    <td className="font-medium text-heading">{entry.fileName}</td>
-                    <td>{t(`import.type.${entry.type}`)}</td>
-                    <td className="num">{entry.created}</td>
-                    <td className="num">{entry.updated}</td>
-                    <td className={`num ${entry.errors ? 'font-semibold text-danger' : ''}`}>{entry.errors}</td>
-                  </tr>
-                ))}
+                {imports.map((entry) => {
+                  const show = openRun === String(entry.id) ? shownFor(entry) : null
+                  const count = (key, tone) => (
+                    <CountButton
+                      count={entry[key]}
+                      open={show === key}
+                      controls={`import-details-${entry.id}`}
+                      label={t(`import.details.show.${key}`)}
+                      tone={tone}
+                      onClick={() => toggle(entry, key)}
+                    />
+                  )
+                  return (
+                    <Fragment key={entry.id}>
+                      <tr id={`import-run-${entry.id}`}>
+                        <td className="whitespace-nowrap text-muted">{formatDateTime(entry.date)}</td>
+                        <td className="font-medium text-heading">{entry.fileName}</td>
+                        <td>{t(`import.type.${entry.type}`)}</td>
+                        <td className="num">{count('created', 'text-heading')}</td>
+                        <td className="num">{count('updated', 'text-heading')}</td>
+                        <td className="num">{count('errors', 'text-danger')}</td>
+                      </tr>
+                      {show && entry[show] > 0 && (
+                        <tr id={`import-details-${entry.id}`}>
+                          <td colSpan={6} className={show === 'errors' ? 'bg-red-50/60' : 'bg-cream/60'}>
+                            <p className="mb-1.5 text-xs font-semibold tracking-wider text-muted uppercase">
+                              {t(`import.counts.${show}`)}: {entry[show]}
+                            </p>
+                            {/* w-0 min-w-full: the details take the history's width instead of widening it */}
+                            <div className="w-0 min-w-full">
+                              <ImportDetails entry={entry} show={show} />
+                            </div>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
+                  )
+                })}
               </tbody>
             </table>
           </TableWrap>

@@ -1,5 +1,6 @@
 import { query, transaction } from '../../../config/db.js'
 import { photoName } from '../../../modules/photos/photoService.js'
+import { describeChanges } from './importChanges.js'
 import { parseNavXml } from './parseNavXml.js'
 
 // Import of a NAV file: preview (what would change) and apply (save it). Both start from the same file,
@@ -15,7 +16,7 @@ async function loadProducts(articleNos) {
     `SELECT p.article_no, p.name, p.description, p.category, p.product_group, p.material, p.unit, p.pictures,
             coalesce(to_jsonb(p) -> 'translations', '{}'::jsonb) AS translations, p.blocked,
             coalesce(json_agg(json_build_object('sku', v.sku, 'color', v.color, 'size', v.size, 'price', v.price,
-              'price2', v.price2, 'blocked', v.blocked, 'colorName', v.color_name)) FILTER (WHERE v.sku IS NOT NULL), '[]') AS variants
+              'price2', v.price2, 'vat', v.vat, 'blocked', v.blocked, 'colorName', v.color_name)) FILTER (WHERE v.sku IS NOT NULL), '[]') AS variants
        FROM products p LEFT JOIN variants v ON v.article_no = p.article_no
       WHERE p.article_no = ANY($1)
       GROUP BY p.article_no`,
@@ -81,14 +82,16 @@ async function saveCodes(client, kind, records) {
   )
 }
 
-// What the file would change, without saving anything
-export async function previewImport(xml) {
+// What the file would change, without saving anything.
+// details: also what changed in each record (for the import history; only applyImport asks for it)
+export async function previewImport(xml, { details = false } = {}) {
   const parsed = parseNavXml(xml)
   if (!parsed.type) return { error: parsed.error }
 
   const diff = { created: [], updated: [], unchanged: [] }
+  let existing
   if (parsed.type === 'items') {
-    const existing = await loadProducts(parsed.records.map((record) => record.articleNo))
+    existing = await loadProducts(parsed.records.map((record) => record.articleNo))
     for (const record of parsed.records) {
       const current = existing.get(record.articleNo)
       if (!current) diff.created.push(record)
@@ -96,14 +99,14 @@ export async function previewImport(xml) {
       else diff.unchanged.push(record)
     }
   } else if (CODE_KINDS[parsed.type]) {
-    const existing = await loadCodes(CODE_KINDS[parsed.type])
+    existing = await loadCodes(CODE_KINDS[parsed.type])
     for (const record of parsed.records) {
       if (!existing.has(record.code)) diff.created.push(record)
       else if (existing.get(record.code) !== record.description) diff.updated.push(record)
       else diff.unchanged.push(record)
     }
   } else {
-    const existing = await loadCustomers(parsed.records.map((record) => record.number))
+    existing = await loadCustomers(parsed.records.map((record) => record.number))
     for (const record of parsed.records) {
       const current = existing.get(record.number)
       if (!current) diff.created.push(record)
@@ -118,7 +121,9 @@ export async function previewImport(xml) {
     const uploaded = new Set(rows.map((row) => row.name))
     for (const record of parsed.records) record.photoCount = record.pictures.filter((file) => uploaded.has(photoName(file))).length
   }
-  return { type: parsed.type, rowCount: parsed.rowCount, errors: parsed.errors, diff }
+  const result = { type: parsed.type, rowCount: parsed.rowCount, errors: parsed.errors, diff }
+  if (details) result.changes = describeChanges(parsed.type, diff, existing)
+  return result
 }
 
 // Whether migration 003 (products.translations) has run; until then imports save everything except translations
@@ -219,9 +224,28 @@ async function saveCustomers(client, records) {
   )
 }
 
+// At most this many error rows are kept per run (a completely wrong file could have thousands)
+const MAX_STORED_ERRORS = 500
+
+// Whether migration 010 (import_runs.error_list, change_list, change_summary) has run. Only "yes" is remembered,
+// so a server that started before the migration picks the columns up without a restart.
+let detailColumns = false
+export async function hasImportDetailColumns(db = { query }) {
+  if (!detailColumns) {
+    const { rows } = await db.query(
+      `SELECT 1 FROM information_schema.columns WHERE table_name = 'import_runs' AND column_name = 'change_summary'`,
+    )
+    detailColumns = rows.length > 0
+  }
+  return detailColumns
+}
+
+// The run as the admin panel gets it back (never the long lists)
+const RUN_COLUMNS = 'id, created_at, file_name, type, created, updated, unchanged, errors, admin'
+
 // Saves the file's new and changed records in one transaction and logs the run
 export async function applyImport(xml, { fileName, admin }) {
-  const preview = await previewImport(xml)
+  const preview = await previewImport(xml, { details: true })
   if (preview.error) return preview
 
   const changed = [...preview.diff.created, ...preview.diff.updated]
@@ -231,12 +255,28 @@ export async function applyImport(xml, { fileName, admin }) {
       else if (CODE_KINDS[preview.type]) await saveCodes(client, CODE_KINDS[preview.type], changed)
       else await saveCustomers(client, changed)
     }
-    const { rows } = await client.query(
-      `INSERT INTO import_runs (file_name, type, created, updated, unchanged, errors, admin)
-       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING *`,
-      [fileName, preview.type, preview.diff.created.length, preview.diff.updated.length, preview.diff.unchanged.length, preview.errors.length, admin],
-    )
+    const values = [fileName, preview.type, preview.diff.created.length, preview.diff.updated.length, preview.diff.unchanged.length, preview.errors.length, admin]
+    // What the import did, row by row (migration 010), so the admin panel can show it later; capped, the counts stay exact
+    const { rows } = (await hasImportDetailColumns(client))
+      ? await client.query(
+          `INSERT INTO import_runs (file_name, type, created, updated, unchanged, errors, admin, error_list, change_list, change_summary)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING ${RUN_COLUMNS}`,
+          [
+            ...values,
+            JSON.stringify(preview.errors.slice(0, MAX_STORED_ERRORS)),
+            JSON.stringify(preview.changes.list),
+            JSON.stringify(preview.changes.summary),
+          ],
+        )
+      : await client.query(
+          `INSERT INTO import_runs (file_name, type, created, updated, unchanged, errors, admin)
+           VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING ${RUN_COLUMNS}`,
+          values,
+        )
     return rows[0]
   })
-  return { ...preview, run }
+  // the change details are stored with the run, not sent back
+  const answer = { ...preview, run }
+  delete answer.changes
+  return answer
 }
