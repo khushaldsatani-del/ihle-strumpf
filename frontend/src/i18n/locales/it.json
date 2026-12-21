@@ -920,5 +920,67 @@
   },
   "imprint": {
     "translationNote": "Traduzione della versione originale tedesca."
+  },
+  "about": {
+    "hero": {
+      "title": "Calzini, calze e prodotti tessili",
+      "since": "dal 1994",
+      "lead": "Dalla nostra fondazione nel 1994 siamo specializzati nella produzione e vendita di calze, in particolare per persone con diabete, nonché di calze e prodotti tessili per uso ortopedico."
+    },
+    "story": {
+      "title": "Produzione in sede, vendita tramite rivenditori specializzati",
+      "production": "Produciamo direttamente in sede, con impianti moderni di ultima generazione e molta esperienza. Da un’azienda con una chiara specializzazione è nato un team di oltre 50 colleghi. Inoltre formiamo apprendisti in professioni tecniche e commerciali.",
+      "range": "La nostra gamma comprende oggi più di 3.000 articoli standard. Sono offerti tramite i rivenditori medici specializzati e venduti con la consulenza adeguata. Tra i nostri interlocutori e partner commerciali ci sono, ad esempio, sanitarie, tecnici ortopedici e podologi."
+    },
+    "solutions": {
+      "title": "Soluzioni individuali",
+      "intro": "Oltre alla nostra ampia gamma standard, sviluppiamo insieme ai nostri clienti prodotti individuali nel campo dei tessuti a maglia medicali. Grazie al nostro sviluppo prodotti e alla campionatura interni, realizziamo idee e richieste in modo rapido e semplice.",
+      "process": "Dalla progettazione alla produzione fino al confezionamento dei prodotti, seguiamo l’intero processo di sviluppo. Naturalmente tutto avviene nel rispetto dei requisiti di legge vigenti, ad esempio il Regolamento sui dispositivi medici (MDR).",
+      "steps": {
+        "design": "Progettazione",
+        "production": "Produzione",
+        "packaging": "Confezionamento"
+      }
+    },
+    "facts": {
+      "founded": {
+        "value": "1994",
+        "label": "fondata a Wolkenstein"
+      },
+      "team": {
+        "value": "50+",
+        "label": "colleghi nel team"
+      },
+      "articles": {
+        "value": "3.000+",
+        "label": "articoli standard"
+      },
+      "training": {
+        "value": "Azienda formatrice",
+        "label": "Formiamo apprendisti in professioni tecniche e commerciali."
+      }
+    }
+  },
+  "services": {
+    "lead": "Dallo sviluppo e dalla produzione interni alla consegna in tutto il mondo.",
+    "making": {
+      "title": "Sviluppo e produzione",
+      "custom": "Realizzazione su misura",
+      "logos": "Inserimento di loghi",
+      "development": "Sviluppo di prodotti",
+      "inHouse": "Produzione interna",
+      "mdr": "Produzione conforme al MDR (Regolamento sui dispositivi medici)"
+    },
+    "range": {
+      "title": "Gamma e consegna",
+      "stock": "2.600 prodotti disponibili a magazzino",
+      "lasting": "Una gamma costante",
+      "worldwide": "Consegna in tutto il mondo"
+    },
+    "advice": {
+      "title": "Consulenza e formazione",
+      "onSite": "Consulenza in loco presso i rivenditori specializzati da parte di consulenti qualificati per dispositivi medici",
+      "training": "Formazione sui prodotti"
+    }
   }
 }

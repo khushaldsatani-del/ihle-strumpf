@@ -920,5 +920,67 @@
   },
   "imprint": {
     "translationNote": "Vertaling van de Duitse originele versie."
+  },
+  "about": {
+    "hero": {
+      "title": "Sokken, kousen en textiel",
+      "since": "sinds 1994",
+      "lead": "Sinds onze oprichting in 1994 zijn wij gespecialiseerd in het maken en verkopen van sokken, vooral voor mensen met diabetes, en van kousen en textiel voor orthopedisch gebruik."
+    },
+    "story": {
+      "title": "Eigen productie, verkoop via de vakhandel",
+      "production": "Wij produceren direct bij ons ter plaatse – met moderne machines van de nieuwste generatie en veel ervaring. Uit een bedrijf met een duidelijke specialisatie is inmiddels een team van meer dan 50 collega’s gegroeid. Daarnaast leiden wij op in technische en commerciële beroepen.",
+      "range": "Ons assortiment omvat inmiddels meer dan 3.000 standaardartikelen. Deze worden via de medische vakhandel aangeboden en met passend advies verkocht. Tot onze contactpersonen en verkooppartners behoren bijvoorbeeld medische speciaalzaken, orthopedisch instrumentmakers en podologen."
+    },
+    "solutions": {
+      "title": "Individuele oplossingen",
+      "intro": "Naast ons uitgebreide standaardassortiment ontwikkelen wij samen met onze klanten individuele producten op het gebied van medisch breiwerk. Dankzij onze eigen productontwikkeling en bemonstering kunnen wij ideeën en wensen snel en eenvoudig realiseren.",
+      "process": "Van ontwerp en productie tot de verpakking van de producten begeleiden wij het hele ontwikkelproces. Daarbij houden wij uiteraard rekening met de geldende wettelijke eisen, bijvoorbeeld de Verordening medische hulpmiddelen (MDR).",
+      "steps": {
+        "design": "Ontwerp",
+        "production": "Productie",
+        "packaging": "Verpakking"
+      }
+    },
+    "facts": {
+      "founded": {
+        "value": "1994",
+        "label": "opgericht in Wolkenstein"
+      },
+      "team": {
+        "value": "50+",
+        "label": "collega’s in het team"
+      },
+      "articles": {
+        "value": "3.000+",
+        "label": "standaardartikelen"
+      },
+      "training": {
+        "value": "Leerbedrijf",
+        "label": "Wij leiden op in technische en commerciële beroepen."
+      }
+    }
+  },
+  "services": {
+    "lead": "Van ontwikkeling en productie in eigen huis tot wereldwijde levering.",
+    "making": {
+      "title": "Ontwikkeling en productie",
+      "custom": "Maatwerk",
+      "logos": "Verwerking van logo’s",
+      "development": "Productontwikkeling",
+      "inHouse": "Productie in eigen huis",
+      "mdr": "Productie volgens de MDR (Verordening medische hulpmiddelen)"
+    },
+    "range": {
+      "title": "Assortiment en levering",
+      "stock": "2.600 producten uit voorraad leverbaar",
+      "lasting": "Een vast assortiment",
+      "worldwide": "Wereldwijde levering"
+    },
+    "advice": {
+      "title": "Advies en training",
+      "onSite": "Advies ter plaatse in de vakhandel door geschoolde adviseurs voor medische hulpmiddelen",
+      "training": "Producttrainingen"
+    }
   }
 }

@@ -920,5 +920,67 @@
   },
   "imprint": {
     "translationNote": "Translation of the German original."
+  },
+  "about": {
+    "hero": {
+      "title": "Socks, stockings and textiles",
+      "since": "since 1994",
+      "lead": "Since we were founded in 1994, we have specialised in making and selling socks, especially for people with diabetes, as well as stockings and textiles for orthopaedic use."
+    },
+    "story": {
+      "title": "Made on site, sold through specialist retailers",
+      "production": "Everything is produced right here on site – with modern, latest-generation machines and a lot of experience. A company with a clear specialisation has grown into a team of more than 50 colleagues. We also train apprentices in both technical and commercial professions.",
+      "range": "Our range now includes more than 3,000 standard articles. They are offered through specialist medical retailers and sold with expert advice. Our contacts and sales partners include, for example, medical supply stores, orthopaedic technicians and podiatrists."
+    },
+    "solutions": {
+      "title": "Individual solutions",
+      "intro": "Alongside our extensive standard range, we develop individual products in the field of medical knitwear together with our customers. Thanks to our in-house product development and sampling, we can turn ideas quickly and easily into products.",
+      "process": "From design and production to the packaging of the products, we support the whole development process. Of course, everything is done in line with the applicable legal requirements, for example the Medical Device Regulation (MDR).",
+      "steps": {
+        "design": "Design",
+        "production": "Production",
+        "packaging": "Packaging"
+      }
+    },
+    "facts": {
+      "founded": {
+        "value": "1994",
+        "label": "founded in Wolkenstein"
+      },
+      "team": {
+        "value": "50+",
+        "label": "Colleagues in our team"
+      },
+      "articles": {
+        "value": "3,000+",
+        "label": "Standard articles"
+      },
+      "training": {
+        "value": "Training company",
+        "label": "We train apprentices in technical and commercial professions."
+      }
+    }
+  },
+  "services": {
+    "lead": "From in-house development and production to delivery worldwide.",
+    "making": {
+      "title": "Development and production",
+      "custom": "Made to measure",
+      "logos": "Incorporation of logos",
+      "development": "Product development",
+      "inHouse": "Made in our own factory",
+      "mdr": "Production in line with the MDR (Medical Device Regulation)"
+    },
+    "range": {
+      "title": "Range and delivery",
+      "stock": "2,600 products available from stock",
+      "lasting": "A long-term range",
+      "worldwide": "Worldwide delivery"
+    },
+    "advice": {
+      "title": "Advice and training",
+      "onSite": "On-site advice at specialist retailers from trained medical device consultants",
+      "training": "Product training"
+    }
   }
 }

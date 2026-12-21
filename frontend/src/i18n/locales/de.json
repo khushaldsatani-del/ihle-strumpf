@@ -920,5 +920,67 @@
   },
   "imprint": {
     "translationNote": "Übersetzung der deutschen Originalfassung."
+  },
+  "about": {
+    "hero": {
+      "title": "Socken, Strümpfe und Textilien",
+      "since": "seit 1994",
+      "lead": "Seit unserer Gründung 1994 sind wir auf die Herstellung und den Vertrieb von Socken, insbesondere für Diabetiker, sowie Strümpfen und Textilien für orthopädische Anwendungen spezialisiert."
+    },
+    "story": {
+      "title": "Produktion vor Ort, Vertrieb über den Fachhandel",
+      "production": "Produziert wird direkt bei uns vor Ort – mit modernen Produktionsanlagen der neusten Generation und viel Erfahrung. Aus einem Unternehmen mit einer klaren Spezialisierung ist mittlerweile ein Team von über 50 Kollegen gewachsen. Zudem bilden wir in unserem Betrieb sowohl in technischen als auch in kaufmännischen Berufen aus.",
+      "range": "Unser Sortiment umfasst inzwischen mehr als 3.000 Standardartikel. Diese werden über den medizinischen Fachhandel angeboten und mit entsprechender Beratung vertrieben. Zu unseren Ansprechpartnern und Vertriebspartnern zählen beispielsweise Sanitätshäuser, Orthopädietechniken und Podologen."
+    },
+    "solutions": {
+      "title": "Individuelle Lösungen",
+      "intro": "Neben unserem umfangreichen Standardsortiment entwickeln wir gemeinsam mit unseren Kunden individuelle Produkte im Bereich der medizinischen Gestricke. Durch unsere hauseigene Produktentwicklung und Musterung können wir Ideen und Vorstellungen schnell und unkompliziert umsetzen.",
+      "process": "Von der Gestaltung über die Fertigung bis hin zur Aufmachung der Produkte begleiten wir den gesamten Entwicklungsprozess. Dabei erfolgt die Umsetzung selbstverständlich unter Berücksichtigung der geltenden rechtlichen Anforderungen, beispielsweise der Medizinprodukteverordnung (MDR).",
+      "steps": {
+        "design": "Gestaltung",
+        "production": "Fertigung",
+        "packaging": "Aufmachung"
+      }
+    },
+    "facts": {
+      "founded": {
+        "value": "1994",
+        "label": "gegründet in Wolkenstein"
+      },
+      "team": {
+        "value": "50+",
+        "label": "Kollegen im Team"
+      },
+      "articles": {
+        "value": "3.000+",
+        "label": "Standardartikel"
+      },
+      "training": {
+        "value": "Ausbildungsbetrieb",
+        "label": "Wir bilden in technischen und kaufmännischen Berufen aus."
+      }
+    }
+  },
+  "services": {
+    "lead": "Von der Entwicklung und Fertigung im eigenen Haus bis zur weltweiten Lieferung.",
+    "making": {
+      "title": "Entwicklung und Fertigung",
+      "custom": "Anfertigung nach Maß",
+      "logos": "Einarbeitung von Logos",
+      "development": "Produktentwicklung",
+      "inHouse": "Herstellung im eigenen Haus",
+      "mdr": "Fertigung nach MDR (Medizinprodukteverordnung)"
+    },
+    "range": {
+      "title": "Sortiment und Lieferung",
+      "stock": "2.600 Produkte ab Lager verfügbar",
+      "lasting": "Beständiges Sortiment",
+      "worldwide": "Lieferung weltweit"
+    },
+    "advice": {
+      "title": "Beratung und Schulung",
+      "onSite": "Beratung vor Ort durch geschulte Medizinprodukteberater im Fachhandel",
+      "training": "Produktschulungen"
+    }
   }
 }

@@ -920,5 +920,67 @@
   },
   "imprint": {
     "translationNote": "Traducción de la versión original alemana."
+  },
+  "about": {
+    "hero": {
+      "title": "Calcetines, medias y textiles",
+      "since": "desde 1994",
+      "lead": "Desde nuestra fundación en 1994 estamos especializados en la fabricación y venta de calcetines, sobre todo para personas con diabetes, así como de medias y textiles para uso ortopédico."
+    },
+    "story": {
+      "title": "Producción propia, venta a través del comercio especializado",
+      "production": "Producimos directamente en nuestras instalaciones, con maquinaria moderna de última generación y mucha experiencia. Una empresa con una especialización clara se ha convertido en un equipo de más de 50 compañeros. Además, formamos aprendices en profesiones técnicas y comerciales.",
+      "range": "Nuestra gama incluye hoy más de 3.000 artículos estándar. Se ofrecen a través del comercio médico especializado y se venden con el asesoramiento adecuado. Entre nuestros interlocutores y socios de venta se encuentran, por ejemplo, ortopedias, técnicos ortopédicos y podólogos."
+    },
+    "solutions": {
+      "title": "Soluciones individuales",
+      "intro": "Además de nuestra amplia gama estándar, desarrollamos junto con nuestros clientes productos individuales en el ámbito de los tejidos de punto médicos. Gracias a nuestro propio desarrollo de productos y muestreo, podemos hacer realidad ideas y deseos de forma rápida y sencilla.",
+      "process": "Desde el diseño y la fabricación hasta la presentación de los productos, acompañamos todo el proceso de desarrollo. Por supuesto, todo se realiza conforme a los requisitos legales vigentes, por ejemplo el Reglamento sobre los productos sanitarios (MDR).",
+      "steps": {
+        "design": "Diseño",
+        "production": "Fabricación",
+        "packaging": "Presentación"
+      }
+    },
+    "facts": {
+      "founded": {
+        "value": "1994",
+        "label": "fundada en Wolkenstein"
+      },
+      "team": {
+        "value": "50+",
+        "label": "compañeros en el equipo"
+      },
+      "articles": {
+        "value": "3.000+",
+        "label": "artículos estándar"
+      },
+      "training": {
+        "value": "Empresa formadora",
+        "label": "Formamos aprendices en profesiones técnicas y comerciales."
+      }
+    }
+  },
+  "services": {
+    "lead": "Desde el desarrollo y la fabricación propios hasta la entrega en todo el mundo.",
+    "making": {
+      "title": "Desarrollo y fabricación",
+      "custom": "Fabricación a medida",
+      "logos": "Incorporación de logotipos",
+      "development": "Desarrollo de productos",
+      "inHouse": "Fabricación propia",
+      "mdr": "Fabricación conforme al MDR (Reglamento sobre los productos sanitarios)"
+    },
+    "range": {
+      "title": "Gama y entrega",
+      "stock": "2.600 productos disponibles en almacén",
+      "lasting": "Una gama estable",
+      "worldwide": "Entrega en todo el mundo"
+    },
+    "advice": {
+      "title": "Asesoramiento y formación",
+      "onSite": "Asesoramiento presencial en el comercio especializado por asesores de productos sanitarios cualificados",
+      "training": "Formación sobre productos"
+    }
   }
 }

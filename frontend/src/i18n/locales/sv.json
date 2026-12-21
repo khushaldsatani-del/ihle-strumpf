@@ -920,5 +920,67 @@
   },
   "imprint": {
     "translationNote": "Översättning av det tyska originalet."
+  },
+  "about": {
+    "hero": {
+      "title": "Sockor, strumpor och textilier",
+      "since": "sedan 1994",
+      "lead": "Sedan vi grundades 1994 har vi specialiserat oss på att tillverka och sälja sockor, särskilt för personer med diabetes, samt strumpor och textilier för ortopedisk användning."
+    },
+    "story": {
+      "title": "Egen tillverkning, försäljning via fackhandeln",
+      "production": "Vi tillverkar direkt hos oss på plats – med moderna maskiner av senaste generation och mycket erfarenhet. Ett företag med en tydlig specialisering har vuxit till ett team med över 50 kollegor. Vi utbildar också lärlingar inom både tekniska och kommersiella yrken.",
+      "range": "Vårt sortiment omfattar i dag mer än 3 000 standardartiklar. De erbjuds via den medicinska fackhandeln och säljs med rätt rådgivning. Till våra kontakter och försäljningspartner hör till exempel hjälpmedelsbutiker, ortopedingenjörer och fotterapeuter."
+    },
+    "solutions": {
+      "title": "Individuella lösningar",
+      "intro": "Utöver vårt omfattande standardsortiment utvecklar vi tillsammans med våra kunder individuella produkter inom medicinska stickade textilier. Tack vare vår egen produktutveckling och provtillverkning kan vi förverkliga idéer och önskemål snabbt och enkelt.",
+      "process": "Från design och tillverkning till förpackning av produkterna följer vi hela utvecklingsprocessen. Allt sker naturligtvis enligt gällande lagkrav, till exempel förordningen om medicintekniska produkter (MDR).",
+      "steps": {
+        "design": "Design",
+        "production": "Tillverkning",
+        "packaging": "Förpackning"
+      }
+    },
+    "facts": {
+      "founded": {
+        "value": "1994",
+        "label": "grundat i Wolkenstein"
+      },
+      "team": {
+        "value": "50+",
+        "label": "kollegor i teamet"
+      },
+      "articles": {
+        "value": "3 000+",
+        "label": "standardartiklar"
+      },
+      "training": {
+        "value": "Utbildningsföretag",
+        "label": "Vi utbildar lärlingar inom tekniska och kommersiella yrken."
+      }
+    }
+  },
+  "services": {
+    "lead": "Från egen utveckling och tillverkning till leverans över hela världen.",
+    "making": {
+      "title": "Utveckling och tillverkning",
+      "custom": "Måttanpassad tillverkning",
+      "logos": "Inarbetning av logotyper",
+      "development": "Produktutveckling",
+      "inHouse": "Egen tillverkning",
+      "mdr": "Tillverkning enligt MDR (förordningen om medicintekniska produkter)"
+    },
+    "range": {
+      "title": "Sortiment och leverans",
+      "stock": "2 600 produkter i lager",
+      "lasting": "Ett stabilt sortiment",
+      "worldwide": "Leverans över hela världen"
+    },
+    "advice": {
+      "title": "Rådgivning och utbildning",
+      "onSite": "Rådgivning på plats i fackhandeln av utbildade medicintekniska rådgivare",
+      "training": "Produktutbildningar"
+    }
   }
 }

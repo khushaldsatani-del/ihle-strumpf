@@ -920,5 +920,67 @@
   },
   "imprint": {
     "translationNote": "Traduction de la version originale allemande."
+  },
+  "about": {
+    "hero": {
+      "title": "Chaussettes, bas et textiles",
+      "since": "depuis 1994",
+      "lead": "Depuis notre création en 1994, nous sommes spécialisés dans la fabrication et la vente de chaussettes, en particulier pour les personnes diabétiques, ainsi que de bas et de textiles à usage orthopédique."
+    },
+    "story": {
+      "title": "Production sur place, vente par le commerce spécialisé",
+      "production": "Nous produisons directement sur place – avec des machines modernes de dernière génération et beaucoup d’expérience. Une entreprise à la spécialisation claire est devenue une équipe de plus de 50 collègues. Nous formons également des apprentis aux métiers techniques et commerciaux.",
+      "range": "Notre gamme comprend aujourd’hui plus de 3 000 articles standard. Ils sont proposés par le commerce médical spécialisé et vendus avec les conseils adaptés. Nos interlocuteurs et partenaires commerciaux sont par exemple les magasins de matériel médical, les orthopédistes-orthésistes et les podologues."
+    },
+    "solutions": {
+      "title": "Solutions individuelles",
+      "intro": "En plus de notre vaste gamme standard, nous développons avec nos clients des produits individuels dans le domaine des tricots médicaux. Grâce à notre propre développement de produits et à notre échantillonnage, nous réalisons les idées et les souhaits rapidement et simplement.",
+      "process": "De la conception à la fabrication jusqu’au conditionnement des produits, nous accompagnons tout le processus de développement. La réalisation respecte bien sûr les exigences légales en vigueur, par exemple le règlement relatif aux dispositifs médicaux (MDR).",
+      "steps": {
+        "design": "Conception",
+        "production": "Fabrication",
+        "packaging": "Conditionnement"
+      }
+    },
+    "facts": {
+      "founded": {
+        "value": "1994",
+        "label": "fondée à Wolkenstein"
+      },
+      "team": {
+        "value": "50+",
+        "label": "collègues dans l’équipe"
+      },
+      "articles": {
+        "value": "3\u202f000+",
+        "label": "articles standard"
+      },
+      "training": {
+        "value": "Entreprise formatrice",
+        "label": "Nous formons des apprentis aux métiers techniques et commerciaux."
+      }
+    }
+  },
+  "services": {
+    "lead": "Du développement et de la fabrication dans notre propre usine à la livraison dans le monde entier.",
+    "making": {
+      "title": "Développement et fabrication",
+      "custom": "Fabrication sur mesure",
+      "logos": "Intégration de logos",
+      "development": "Développement de produits",
+      "inHouse": "Fabrication dans notre propre usine",
+      "mdr": "Fabrication conforme au MDR (règlement relatif aux dispositifs médicaux)"
+    },
+    "range": {
+      "title": "Gamme et livraison",
+      "stock": "2\u202f600 produits disponibles en stock",
+      "lasting": "Une gamme pérenne",
+      "worldwide": "Livraison dans le monde entier"
+    },
+    "advice": {
+      "title": "Conseil et formation",
+      "onSite": "Conseil sur place, dans le commerce spécialisé, par des conseillers en dispositifs médicaux formés",
+      "training": "Formations aux produits"
+    }
   }
 }

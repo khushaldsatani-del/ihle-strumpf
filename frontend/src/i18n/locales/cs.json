@@ -948,5 +948,67 @@
   },
   "imprint": {
     "translationNote": "Překlad německého originálu."
+  },
+  "about": {
+    "hero": {
+      "title": "Ponožky, punčochy a textilie",
+      "since": "od roku 1994",
+      "lead": "Od našeho založení v roce 1994 se specializujeme na výrobu a prodej ponožek, zejména pro diabetiky, a také punčoch a textilií pro ortopedické použití."
+    },
+    "story": {
+      "title": "Výroba na místě, prodej přes specializované obchody",
+      "production": "Vyrábíme přímo u nás – na moderních strojích nejnovější generace a s velkými zkušenostmi. Z firmy s jasnou specializací vyrostl tým více než 50 kolegů. Ve firmě také vychováváme učně v technických i obchodních oborech.",
+      "range": "Náš sortiment dnes zahrnuje více než 3 000 standardních artiklů. Nabízíme je přes specializované zdravotnické obchody a prodáváme s odpovídajícím poradenstvím. Mezi naše kontaktní a obchodní partnery patří například prodejny zdravotnických potřeb, ortopedičtí technici a podologové."
+    },
+    "solutions": {
+      "title": "Individuální řešení",
+      "intro": "Vedle našeho rozsáhlého standardního sortimentu vyvíjíme společně se zákazníky individuální výrobky v oblasti zdravotnických pletenin. Díky vlastnímu vývoji výrobků a vzorkování dokážeme nápady a představy realizovat rychle a jednoduše.",
+      "process": "Od návrhu přes výrobu až po balení výrobků provázíme celý vývojový proces. Vše samozřejmě probíhá v souladu s platnými právními požadavky, například s nařízením o zdravotnických prostředcích (MDR).",
+      "steps": {
+        "design": "Návrh",
+        "production": "Výroba",
+        "packaging": "Balení"
+      }
+    },
+    "facts": {
+      "founded": {
+        "value": "1994",
+        "label": "založeno ve Wolkensteinu"
+      },
+      "team": {
+        "value": "50+",
+        "label": "kolegů v týmu"
+      },
+      "articles": {
+        "value": "3 000+",
+        "label": "standardních artiklů"
+      },
+      "training": {
+        "value": "Firma vychovávající učně",
+        "label": "Vychováváme učně v technických a obchodních oborech."
+      }
+    }
+  },
+  "services": {
+    "lead": "Od vlastního vývoje a výroby až po dodání do celého světa.",
+    "making": {
+      "title": "Vývoj a výroba",
+      "custom": "Výroba na míru",
+      "logos": "Zapracování log",
+      "development": "Vývoj výrobků",
+      "inHouse": "Vlastní výroba",
+      "mdr": "Výroba podle MDR (nařízení o zdravotnických prostředcích)"
+    },
+    "range": {
+      "title": "Sortiment a dodání",
+      "stock": "2 600 výrobků skladem",
+      "lasting": "Stálý sortiment",
+      "worldwide": "Dodání do celého světa"
+    },
+    "advice": {
+      "title": "Poradenství a školení",
+      "onSite": "Poradenství přímo ve specializovaných prodejnách od vyškolených poradců pro zdravotnické prostředky",
+      "training": "Školení o výrobcích"
+    }
   }
 }

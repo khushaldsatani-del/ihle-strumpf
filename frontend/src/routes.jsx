@@ -29,15 +29,14 @@ const Settings = lazy(() => import('./pages/account/Settings.jsx'))
 const Terms = lazy(() => import('./pages/Terms.jsx'))
 const Imprint = lazy(() => import('./pages/Imprint.jsx'))
 
-// Pages linked from the footer that are not built yet: path -> i18n key of the title
-const FOOTER_PAGES = {
-  '/privacy': 'footer.privacy',
+function PrivacyPlaceholder() {
+  const { t } = useTranslation()
+  return <PlaceholderPage title={t('footer.privacy')} />
 }
 
-function FooterPlaceholder({ titleKey }) {
-  const { t } = useTranslation()
-  return <PlaceholderPage title={t(titleKey)} />
-}
+// The privacy text is a draft: only the local dev server shows it. The live shop keeps the empty page (and its build does
+// not contain the draft) until Ihle approves it. Then make this a normal lazy() line like the others above.
+const Privacy = import.meta.env.DEV ? lazy(() => import('./pages/Privacy.jsx')) : PrivacyPlaceholder
 
 // All page routes. /products also handles ?category=… (filters), /products/:id is one product, /search handles ?q=…
 export default function AppRoutes() {
@@ -65,9 +64,7 @@ export default function AppRoutes() {
         <Route path="/account/settings" element={<Settings />} />
         <Route path="/terms" element={<Terms />} />
         <Route path="/imprint" element={<Imprint />} />
-        {Object.entries(FOOTER_PAGES).map(([path, titleKey]) => (
-          <Route key={path} path={path} element={<FooterPlaceholder titleKey={titleKey} />} />
-        ))}
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </Suspense>
