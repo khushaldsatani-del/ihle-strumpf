@@ -1,8 +1,7 @@
-// Privacy policy: a DRAFT written from what the shop's code does, not yet approved by Ihle. Until then the page is only
-// shown on the local dev server (see routes.jsx). Text in [square brackets] is information Ihle must still give;
-// the page highlights it. A string is a paragraph, an array is a bullet list.
-// When Ihle approves: fill in the brackets, add the other languages, remove the `draft` lines (the notice on the page) and switch
-// the page on in routes.jsx.
+// Privacy policy: a DRAFT written from what the shop's code does, not yet approved by Ihle. It is online with a notice so
+// that Mike and Ihle can check it. Text in [square brackets] is information Ihle must still give; the page highlights it.
+// A string is a paragraph, an array is a bullet list.
+// When Ihle approves: fill in the brackets, remove the `draft` lines (the notice on the page) and add the other languages.
 export const PRIVACY = {
   de: {
     draft: 'Entwurf: noch nicht von Ihle freigegeben. Markierte Stellen fehlen noch.',

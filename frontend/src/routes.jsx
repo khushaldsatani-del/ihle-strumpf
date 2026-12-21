@@ -1,8 +1,6 @@
 import { lazy, Suspense } from 'react'
-import { useTranslation } from 'react-i18next'
 import { Route, Routes } from 'react-router-dom'
 import { PageLoader } from './components/common/Loading.jsx'
-import PlaceholderPage from './components/common/PlaceholderPage.jsx'
 import Home from './pages/Home.jsx'
 
 // The home page is part of the first download; every other page is its own file that loads when it is
@@ -28,15 +26,7 @@ const Services = lazy(() => import('./pages/Services.jsx'))
 const Settings = lazy(() => import('./pages/account/Settings.jsx'))
 const Terms = lazy(() => import('./pages/Terms.jsx'))
 const Imprint = lazy(() => import('./pages/Imprint.jsx'))
-
-function PrivacyPlaceholder() {
-  const { t } = useTranslation()
-  return <PlaceholderPage title={t('footer.privacy')} />
-}
-
-// The privacy text is a draft: only the local dev server shows it. The live shop keeps the empty page (and its build does
-// not contain the draft) until Ihle approves it. Then make this a normal lazy() line like the others above.
-const Privacy = import.meta.env.DEV ? lazy(() => import('./pages/Privacy.jsx')) : PrivacyPlaceholder
+const Privacy = lazy(() => import('./pages/Privacy.jsx'))
 
 // All page routes. /products also handles ?category=… (filters), /products/:id is one product, /search handles ?q=…
 export default function AppRoutes() {
