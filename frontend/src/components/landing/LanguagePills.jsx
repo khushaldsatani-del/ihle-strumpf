@@ -9,14 +9,14 @@ export const languageLabel = (code) => (code === 'cs' ? 'cz' : code)
 /**
  * All languages side by side as small pills with flag and code, on dark Ihle blue (the top bar and the footer);
  * the active one is white. A press switches the whole site at once, no menu to open.
- * size 'small': the slim top bar; 'normal': the footer (taller and three per row on phones).
+ * size 'small': the slim top bar (always one line, never wraps); 'normal': the footer (taller and three per row on phones).
  */
 export default function LanguagePills({ size = 'normal', className = '' }) {
   const { t, i18n } = useTranslation()
   const small = size === 'small'
 
   return (
-    <div role="group" aria-label={t('nav.language')} className={`flex flex-wrap gap-2 ${small ? 'gap-1.5' : ''} ${className}`}>
+    <div role="group" aria-label={t('nav.language')} className={`flex ${small ? 'shrink-0 flex-nowrap gap-1.5' : 'flex-wrap gap-2'} ${className}`}>
       {LANGUAGES.map(({ code, name }) => {
         const active = code === i18n.resolvedLanguage
         return (

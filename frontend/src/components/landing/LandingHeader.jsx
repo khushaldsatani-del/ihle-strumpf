@@ -104,7 +104,7 @@ function TopbarAccount({ open, onOpenChange }) {
       items={items}
       label={t('nav.account')}
       renderTrigger={(triggerProps) => (
-        <button type="button" className="flex min-h-9 max-w-56 items-center gap-1.5 text-sm" {...triggerProps}>
+        <button type="button" className="flex min-h-9 max-w-40 items-center gap-1.5 text-sm xl:max-w-56" {...triggerProps}>
           <UserCheck size={16} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
           <span className="truncate">{user.company}</span>
         </button>
@@ -202,12 +202,13 @@ export default function LandingHeader() {
         <div className="lp-topbar relative z-20 hidden lg:block">
           <div className="lp-container flex h-9 items-center justify-between gap-6 text-sm">
             {/* below 1440 px only the phone number, so the language pills still fit on one line (the hours with the
-                shorter Friday are long in some languages) */}
+                shorter Friday are long in some languages). Logged in, the company name and the cart take that room,
+                so dealers see only the phone number (the factory outlet hours are for walk-in visitors anyway). */}
             <p className="whitespace-nowrap">
-              <span className="hidden min-[1440px]:inline">{t('landing.topbar.outlet')} · </span>
+              {!isLoggedIn && <span className="hidden min-[1440px]:inline">{t('landing.topbar.outlet')} · </span>}
               <a href={`tel:${PHONE.replace(/[^\d+]/g, '')}`}>Tel. {PHONE}</a>
             </p>
-            <div className="flex items-center gap-4 whitespace-nowrap">
+            <div className="flex min-w-0 items-center gap-4 whitespace-nowrap">
               <LanguagePills size="small" />
               <span aria-hidden="true" className="h-4 w-px bg-white/25" />
               <TopbarAccount {...menu('account')} />
