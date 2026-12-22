@@ -1,7 +1,8 @@
 import { useId, useState } from 'react'
-import { ChevronRight, CircleAlert, CircleCheck, Eye, EyeOff, Globe, KeyRound, LayoutGrid, List, Lock, LogOut, SlidersHorizontal, UserRound } from 'lucide-react'
+import { ChevronRight, CircleAlert, CircleCheck, Globe, KeyRound, LayoutGrid, List, LogOut, SlidersHorizontal, UserRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
+import PasswordField from '../../components/auth/PasswordField.jsx'
 import { PageLoader } from '../../components/common/Loading.jsx'
 import RollText from '../../components/common/RollText.jsx'
 import { Flag } from '../../components/layout/Flag.jsx'
@@ -59,41 +60,6 @@ function Choice({ label, options, value, onChange, columns = 'grid-cols-2' }) {
         })}
       </div>
     </fieldset>
-  )
-}
-
-// Password input with the show/hide eye of the login page
-function PasswordField({ id, label, value, onChange, autoComplete, describedBy, invalid }) {
-  const { t } = useTranslation()
-  const [visible, setVisible] = useState(false)
-  return (
-    <>
-      <label htmlFor={id} className="auth-label mt-5">
-        {label}
-      </label>
-      <div className="auth-field">
-        <Lock size={18} strokeWidth={1.75} aria-hidden="true" />
-        <input
-          id={id}
-          type={visible ? 'text' : 'password'}
-          autoComplete={autoComplete}
-          required
-          value={value}
-          aria-invalid={invalid || undefined}
-          aria-describedby={describedBy}
-          onChange={(event) => onChange(event.target.value)}
-        />
-        <button
-          type="button"
-          className="auth-eye"
-          aria-label={t(visible ? 'login.hidePassword' : 'login.showPassword')}
-          aria-pressed={visible}
-          onClick={() => setVisible((current) => !current)}
-        >
-          {visible ? <EyeOff size={18} strokeWidth={1.75} aria-hidden="true" /> : <Eye size={18} strokeWidth={1.75} aria-hidden="true" />}
-        </button>
-      </div>
-    </>
   )
 }
 

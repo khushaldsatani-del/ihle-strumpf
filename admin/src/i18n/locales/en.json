@@ -138,7 +138,76 @@
     "orderHistory": "Order history",
     "allPayments": "All payment methods",
     "empty": "No customers yet",
-    "emptyText": "Upload nav_ShopCustomers.xml under \"Import\"."
+    "emptyText": "Upload nav_ShopCustomers.xml under \"Import\".",
+    "access": {
+      "title": "Shop access",
+      "all": "All access states",
+      "noEmailFilter": "No email",
+      "state": {
+        "active": "active",
+        "notActivated": "not activated",
+        "blocked": "blocked"
+      },
+      "explain": {
+        "active": "The customer has a password and can log in to the shop.",
+        "notActivated": "The customer has no password yet. When they enter their customer number in the shop, they get a link by email.",
+        "blocked": "The customer can't log in and gets no link."
+      },
+      "lastLink": {
+        "shop": "Last link: {{date}}, requested by the customer in the shop",
+        "admin": "Last link: {{date}}, emailed from the admin",
+        "copy": "Last link: {{date}}, copied in the admin"
+      },
+      "send": "Send link by email",
+      "copy": "Copy link",
+      "block": "Block",
+      "unblock": "Unblock",
+      "blockQuestion": "Really block this customer? They are logged out at once and can't order any more.",
+      "blockYes": "Yes, block",
+      "cancel": "Cancel",
+      "sent": "The link was sent to {{email}}. It is valid for 24 hours.",
+      "copied": "Link copied. It is valid until {{date}} and works once. Only pass it on to this customer.",
+      "copyByHand": "Please copy the link here. It is valid until {{date}} and works once. Only pass it on to this customer.",
+      "linkLabel": "Link to set the password",
+      "blockedDone": "The customer is blocked now.",
+      "unblockedDone": "The customer is no longer blocked.",
+      "errors": {
+        "blocked": "The customer is blocked. Please unblock them first.",
+        "noEmail": "This customer has no valid email address. Please add it in NAV and import again, or copy the link.",
+        "mailNotSetUp": "The shop can't send emails yet (mail server not set up). Please copy the link.",
+        "mailFailed": "The mail server did not accept the email. Please try again later or copy the link.",
+        "shopUrlMissing": "The address of the shop is not set on the server (SHOP_URL).",
+        "offline": "No connection to the server. Please try again.",
+        "notLoggedIn": "Your session has expired. Please log in again.",
+        "generic": "That did not work. Please try again."
+      }
+    },
+    "export": {
+      "button": "Export all customers (Excel)",
+      "fileName": "Ihle_customers",
+      "failed": "The export did not work. Please reload the page and try again.",
+      "sheetCustomers": "Customers",
+      "sheetShipping": "Delivery addresses",
+      "number": "Customer no.",
+      "company": "Company",
+      "firstName": "Name",
+      "lastName": "Name 2",
+      "street": "Street",
+      "postcode": "Postcode",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone",
+      "email": "Email",
+      "priceGroup": "Price group",
+      "customerGroup": "Customer group",
+      "paymentCode": "Payment code",
+      "paymentMethod": "Payment method",
+      "shippingAgent": "Shipping agent",
+      "shippingCount": "Number of delivery addresses",
+      "shippingNo": "Delivery address no.",
+      "hasLogin": "Shop access",
+      "updated": "Updated in the shop"
+    }
   },
   "payment": {
     "purchaseorder": "Invoice",

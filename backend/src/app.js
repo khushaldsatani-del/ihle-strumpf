@@ -3,6 +3,7 @@ import cookieParser from 'cookie-parser'
 import express from 'express'
 import { requireAdmin } from './middleware/auth.js'
 import adminRoutes from './modules/admin/adminRoutes.js'
+import { adminAccess, shopAccess } from './modules/authentication/accessRoutes.js'
 import { shopDealers } from './modules/content/dealersRoutes.js'
 import { adminJobs, shopJobs } from './modules/content/jobsRoutes.js'
 import { adminNews, shopNews } from './modules/content/newsRoutes.js'
@@ -47,9 +48,12 @@ app.use('/api/shop/news', shopNews)
 app.use('/api/shop/jobs', shopJobs)
 // Dealer search with a radius: asks the old website's dealer service (no data stored here)
 app.use('/api/shop/dealers', shopDealers)
+// Customer number → password or link by email, and setting the password with that link
+app.use('/api/shop/access', shopAccess)
 app.use('/api/shop', shopRoutes)
 app.use('/api/admin/news', requireAdmin, adminNews)
 app.use('/api/admin/jobs', requireAdmin, adminJobs)
+app.use('/api/admin/access', requireAdmin, adminAccess)
 app.use('/api/admin', adminRoutes)
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'notFound' }))

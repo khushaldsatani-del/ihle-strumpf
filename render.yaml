@@ -35,3 +35,16 @@ services:
         value: "1" # processes per instance (one per CPU core); raise on instance types with more than one core
       - key: SESSION_SECRET
         generateValue: true # long random value created by Render; changing it logs everyone out
+      # Emails with the password link; the four secrets are typed in Render's dashboard (from Ihle's IT)
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: MAIL_FROM
+        sync: false # e.g. Ihle Strumpf <shop@…>
+      - key: SHOP_URL
+        value: https://ihle-strumpf.vercel.app # links in the emails; at go-live: https://www.ihle-strumpf.de

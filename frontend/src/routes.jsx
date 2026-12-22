@@ -24,6 +24,7 @@ const Contact = lazy(() => import('./pages/Contact.jsx'))
 const Search = lazy(() => import('./pages/Search.jsx'))
 const Services = lazy(() => import('./pages/Services.jsx'))
 const Settings = lazy(() => import('./pages/account/Settings.jsx'))
+const SetPassword = lazy(() => import('./pages/SetPassword.jsx'))
 const Terms = lazy(() => import('./pages/Terms.jsx'))
 const Imprint = lazy(() => import('./pages/Imprint.jsx'))
 const Privacy = lazy(() => import('./pages/Privacy.jsx'))
@@ -47,6 +48,7 @@ export default function AppRoutes() {
         <Route path="/jobs/:id" element={<JobDetail />} />
         <Route path="/search" element={<Search />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/set-password" element={<SetPassword />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/account/addresses" element={<Addresses />} />

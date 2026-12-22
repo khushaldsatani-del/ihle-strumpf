@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { api } from '../utils/api.js'
 
-const AuthContext = createContext({ isLoggedIn: false, checking: true, user: null, login: async () => false, logout: () => {} })
+const AuthContext = createContext({ isLoggedIn: false, checking: true, user: null, login: async () => 'offline', setPasswordWithLink: async () => 'offline', logout: () => {} })
 
 const CART_STORAGE_KEY = 'ihle_cart' // same key as in CartContext.jsx; the cart ends with the login
 
@@ -30,14 +30,25 @@ export function AuthProvider({ children }) {
       isLoggedIn: user !== null,
       checking,
       user,
-      // Resolves to true when customer number and password are correct
+      // Resolves to null when customer number and password are correct, otherwise to the error code
+      // (wrongCredentials, tooManyAttempts, blocked, offline, …)
       login: async (customerNumber, password) => {
         try {
           const data = await api('/shop/login', { method: 'POST', body: { customerNumber: String(customerNumber).trim(), password } })
           setUser(data.user)
-          return true
-        } catch {
-          return false
+          return null
+        } catch (error) {
+          return error.code || 'serverError'
+        }
+      },
+      // Saves a password with the link from the email and logs in; resolves like login()
+      setPasswordWithLink: async (token, password) => {
+        try {
+          const data = await api('/shop/access/password', { method: 'POST', body: { token, password } })
+          setUser(data.user)
+          return null
+        } catch (error) {
+          return error.code || 'serverError'
         }
       },
       logout: async () => {

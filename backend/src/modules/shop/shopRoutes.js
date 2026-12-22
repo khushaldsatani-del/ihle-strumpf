@@ -3,8 +3,9 @@ import { Router } from 'express'
 import { query, transaction } from '../../config/db.js'
 import { loginLimiter, requireCustomer } from '../../middleware/auth.js'
 import { checkPassword } from '../../utils/passwords.js'
-import { CUSTOMER_COOKIE, cookieOptions, createToken } from '../../utils/session.js'
+import { CUSTOMER_COOKIE, cookieOptions } from '../../utils/session.js'
 import { STANDARD_VAT_RATE, vatRate } from '../../utils/vat.js'
+import { loadCustomer, sessionCustomer, startSession } from '../authentication/customerSession.js'
 
 // Shop API. The catalogue is public and never contains prices; prices, the customer's addresses and
 // ordering need a customer login (Ihle's rule: prices are never sent to guests).
@@ -126,12 +127,7 @@ const shopAddress = (address, id) => ({
   phone: address.phone || '',
 })
 
-async function loadCustomer(number) {
-  const { rows } = await query('SELECT * FROM customers WHERE number = $1', [number])
-  return rows[0]
-}
-
-const toUser = (row) => ({
+export const toUser = (row) => ({
   customerNumber: row.number,
   company: companyName(row.billing),
   email: row.email,
@@ -156,7 +152,9 @@ router.post('/login', async (req, res) => {
     return res.status(401).json({ error: 'wrongCredentials' })
   }
   await loginLimiter.reset(key)
-  res.cookie(CUSTOMER_COOKIE, createToken({ role: 'customer', number: customer.number }), cookieOptions())
+  // blocked by Ihle in the admin panel (said only after the right password)
+  if (customer.access_blocked) return res.status(403).json({ error: 'blocked' })
+  startSession(res, customer)
   res.json({ user: toUser(customer) })
 })
 
@@ -166,8 +164,8 @@ router.post('/logout', (req, res) => {
 })
 
 router.get('/me', requireCustomer, async (req, res) => {
-  const customer = await loadCustomer(req.customer.number)
-  if (!customer?.password_hash) return res.status(401).json({ error: 'notLoggedIn' })
+  const customer = await sessionCustomer(req)
+  if (!customer) return res.status(401).json({ error: 'notLoggedIn' })
   res.json({ user: toUser(customer) })
 })
 
@@ -180,8 +178,8 @@ router.post('/password', requireCustomer, async (req, res) => {
   if (await loginLimiter.blocked(key)) return res.status(429).json({ error: 'tooManyAttempts' })
   if (newPassword.length < 8 || newPassword.length > 200) return res.status(400).json({ error: 'passwordTooShort' })
 
-  const customer = await loadCustomer(req.customer.number)
-  if (!customer?.password_hash) return res.status(401).json({ error: 'notLoggedIn' })
+  const customer = await sessionCustomer(req)
+  if (!customer) return res.status(401).json({ error: 'notLoggedIn' })
   if (!(await bcrypt.compare(currentPassword, customer.password_hash))) {
     await loginLimiter.fail(key)
     return res.status(400).json({ error: 'wrongPassword' })
@@ -189,13 +187,17 @@ router.post('/password', requireCustomer, async (req, res) => {
   if (await bcrypt.compare(newPassword, customer.password_hash)) return res.status(400).json({ error: 'samePassword' })
 
   await loginLimiter.reset(key)
-  await query('UPDATE customers SET password_hash = $2, updated_at = now() WHERE number = $1', [customer.number, await bcrypt.hash(newPassword, 12)])
+  const { rows } = await query('UPDATE customers SET password_hash = $2, updated_at = now() WHERE number = $1 RETURNING *', [
+    customer.number,
+    await bcrypt.hash(newPassword, 12),
+  ])
+  startSession(res, rows[0]) // the new password ends every other login; this one goes on
   res.json({ ok: true })
 })
 
 // The logged-in customer's net price per SKU, from their price group
 router.get('/prices', requireCustomer, async (req, res) => {
-  const customer = await loadCustomer(req.customer.number)
+  const customer = await sessionCustomer(req)
   if (!customer) return res.status(401).json({ error: 'notLoggedIn' })
   const column = priceColumn(customer.price_group)
   // the same list for everyone in a price group, so it's cached per column (Price / Price2)
@@ -212,6 +214,7 @@ router.get('/prices', requireCustomer, async (req, res) => {
 // The logged-in customer's own orders, newest first, with each line's product name, colour and size.
 // Names come from the database (not the shop catalogue), so lines of articles without a photo still show.
 router.get('/orders', requireCustomer, async (req, res) => {
+  if (!(await sessionCustomer(req))) return res.status(401).json({ error: 'notLoggedIn' })
   const { rows } = await query(
     // the newest 200 orders first (index on customer_number), then only their lines: stays fast for customers
     // with years of orders, instead of assembling every order before keeping 200
@@ -284,8 +287,8 @@ async function hasOrderedByColumn(client) {
 // Deliveries go only to the billing address or one of the customer's delivery addresses from NAV (Ihle's wish:
 // no addresses typed in at checkout); a note for the delivery goes into deliveryNote instead.
 router.post('/orders', requireCustomer, async (req, res) => {
-  const customer = await loadCustomer(req.customer.number)
-  if (!customer?.password_hash) return res.status(401).json({ error: 'notLoggedIn' })
+  const customer = await sessionCustomer(req)
+  if (!customer) return res.status(401).json({ error: 'notLoggedIn' })
 
   const items = Array.isArray(req.body?.items) ? req.body.items.slice(0, 200) : []
   const lines = items.map((item) => ({

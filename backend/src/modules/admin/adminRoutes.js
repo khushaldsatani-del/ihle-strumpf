@@ -8,6 +8,7 @@ import { loginLimiter, requireAdmin } from '../../middleware/auth.js'
 import { savePhoto } from '../photos/photoService.js'
 import { clearShopCache, navDescriptions } from '../shop/shopRoutes.js'
 import { checkPassword } from '../../utils/passwords.js'
+import { lastLinks } from '../authentication/passwordLinks.js'
 import { ADMIN_COOKIE, cookieOptions, createToken } from '../../utils/session.js'
 import { STANDARD_VAT_RATE } from '../../utils/vat.js'
 
@@ -54,7 +55,7 @@ router.get('/me', (req, res) => {
 // Everything the admin pages show, in one request. Fine for the test phase (hundreds of articles and
 // customers); when the order history grows, orders move to their own paged endpoint.
 router.get('/data', async (req, res) => {
-  const [products, customers, orders, imports, photoStats, names] = await Promise.all([
+  const [products, customers, orders, imports, photoStats, names, links] = await Promise.all([
     // photos: the article's NAV pictures that are uploaded, in NAV's order, with a version for cache-busting
     query(
       `SELECT p.*,
@@ -87,6 +88,7 @@ router.get('/data', async (req, res) => {
     ),
     query(`SELECT count(*)::int AS total, max(uploaded_at) AS last FROM photos`),
     navDescriptions(),
+    lastLinks(),
   ])
 
   const body = JSON.stringify({
@@ -122,6 +124,9 @@ router.get('/data', async (req, res) => {
       billing: row.billing,
       shippingAddresses: row.shipping_addresses,
       hasLogin: Boolean(row.password_hash),
+      // blocked by Ihle, and the last link to set a password: { at, source: 'shop' | 'admin' | 'copy' }
+      accessBlocked: Boolean(row.access_blocked),
+      lastLink: links.get(row.number) || null,
       source: row.source,
       updatedAt: row.updated_at,
     })),

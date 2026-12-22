@@ -138,7 +138,76 @@
     "orderHistory": "Bestellhistorie",
     "allPayments": "Alle Zahlungsarten",
     "empty": "Noch keine Kunden",
-    "emptyText": "Laden Sie nav_ShopCustomers.xml unter „Import“ hoch."
+    "emptyText": "Laden Sie nav_ShopCustomers.xml unter „Import“ hoch.",
+    "access": {
+      "title": "Shop-Zugang",
+      "all": "Alle Zugänge",
+      "noEmailFilter": "Ohne E-Mail",
+      "state": {
+        "active": "aktiv",
+        "notActivated": "nicht aktiviert",
+        "blocked": "gesperrt"
+      },
+      "explain": {
+        "active": "Der Kunde hat ein Passwort und kann sich im Shop anmelden.",
+        "notActivated": "Der Kunde hat noch kein Passwort. Gibt er im Shop seine Kundennummer ein, bekommt er einen Link per E-Mail.",
+        "blocked": "Der Kunde kann sich nicht anmelden und bekommt keinen Link."
+      },
+      "lastLink": {
+        "shop": "Letzter Link: {{date}}, vom Kunden im Shop angefordert",
+        "admin": "Letzter Link: {{date}}, per E-Mail aus dem Admin gesendet",
+        "copy": "Letzter Link: {{date}}, im Admin kopiert"
+      },
+      "send": "Link per E-Mail senden",
+      "copy": "Link kopieren",
+      "block": "Sperren",
+      "unblock": "Sperre aufheben",
+      "blockQuestion": "Diesen Kunden wirklich sperren? Er wird sofort abgemeldet und kann nicht mehr bestellen.",
+      "blockYes": "Ja, sperren",
+      "cancel": "Abbrechen",
+      "sent": "Der Link wurde an {{email}} gesendet. Er ist 24 Stunden gültig.",
+      "copied": "Link kopiert. Er ist gültig bis {{date}} und funktioniert einmal. Nur an diesen Kunden weitergeben.",
+      "copyByHand": "Bitte den Link hier kopieren. Er ist gültig bis {{date}} und funktioniert einmal. Nur an diesen Kunden weitergeben.",
+      "linkLabel": "Link zum Festlegen des Passworts",
+      "blockedDone": "Der Kunde ist jetzt gesperrt.",
+      "unblockedDone": "Die Sperre ist aufgehoben.",
+      "errors": {
+        "blocked": "Der Kunde ist gesperrt. Bitte zuerst die Sperre aufheben.",
+        "noEmail": "Für diesen Kunden ist keine gültige E-Mail-Adresse hinterlegt. Bitte in NAV ergänzen und neu importieren, oder den Link kopieren.",
+        "mailNotSetUp": "Der Shop kann noch keine E-Mails senden (Mailserver nicht eingerichtet). Bitte den Link kopieren.",
+        "mailFailed": "Der Mailserver hat die E-Mail nicht angenommen. Bitte später erneut versuchen oder den Link kopieren.",
+        "shopUrlMissing": "Die Adresse des Shops ist auf dem Server nicht eingestellt (SHOP_URL).",
+        "offline": "Keine Verbindung zum Server. Bitte erneut versuchen.",
+        "notLoggedIn": "Ihre Sitzung ist abgelaufen. Bitte neu anmelden.",
+        "generic": "Das hat nicht geklappt. Bitte erneut versuchen."
+      }
+    },
+    "export": {
+      "button": "Alle Kunden exportieren (Excel)",
+      "fileName": "Ihle_Kunden",
+      "failed": "Der Export hat nicht geklappt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal.",
+      "sheetCustomers": "Kunden",
+      "sheetShipping": "Lieferadressen",
+      "number": "Kundennr.",
+      "company": "Firma",
+      "firstName": "Name",
+      "lastName": "Name 2",
+      "street": "Straße",
+      "postcode": "PLZ",
+      "city": "Ort",
+      "country": "Land",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "priceGroup": "Preisgruppe",
+      "customerGroup": "Kundengruppe",
+      "paymentCode": "Zahlungscode",
+      "paymentMethod": "Zahlungsform",
+      "shippingAgent": "Zusteller",
+      "shippingCount": "Anzahl Lieferadressen",
+      "shippingNo": "Lieferadresse Nr.",
+      "hasLogin": "Shop-Zugang",
+      "updated": "Stand im Shop"
+    }
   },
   "payment": {
     "purchaseorder": "Rechnung",

@@ -79,7 +79,12 @@ export function upload(path, form, onProgress) {
 export async function download(path, fileName) {
   const response = await fetch(`/api${path}`, { credentials: 'same-origin' })
   if (!response.ok) throw new ApiError(response.status)
-  const url = URL.createObjectURL(await response.blob())
+  saveBlob(await response.blob(), fileName)
+}
+
+// Saves a file made in the browser (or received from the backend) to the downloads folder
+export function saveBlob(blob, fileName) {
+  const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
   link.download = fileName

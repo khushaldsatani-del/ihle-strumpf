@@ -1,0 +1,106 @@
+import bcrypt from 'bcryptjs'
+import { Router } from 'express'
+import { transaction } from '../../config/db.js'
+import { loginLimiter } from '../../middleware/auth.js'
+import { toUser } from '../shop/shopRoutes.js'
+import { loadCustomer, startSession } from './customerSession.js'
+import { copyLink, emailLink, linkCustomer, usePasswordLink } from './passwordLinks.js'
+
+// Customer access as agreed with Ihle (Mike, 22.12.2026): the customer types their number; without a password yet they
+// get a link by email to set one ("Passwort vergessen" sends the same link), otherwise they go on to the password.
+
+// ---------- shop: /api/shop/access ----------
+export const shopAccess = Router()
+
+// Brakes per 15 minutes. Behind Vercel req.ip is Vercel's address (shared by many customers), so the visitor is the first
+// address of the chain. Someone calling this server directly can forge that one, but not req.ip: the wider limits per
+// req.ip hold for them, and are high enough for all real customers coming through Vercel.
+const MAX_UNKNOWN = 60 // numbers that don't exist, per visitor: a whole office with typing mistakes
+const MAX_UNKNOWN_IP = 300 // the same per req.ip
+const MAX_LINKS_IP = 40 // links asked for per req.ip: stays below MAIL_MAX_PER_HOUR, so one caller can't use it all up
+const visitor = (req) => String(req.headers['x-forwarded-for'] || req.ip).split(',')[0].trim()
+
+// Counts one more for every key and says whether one is over its limit (in one step, so parallel requests can't slip through)
+async function overLimit(limits) {
+  let over = false
+  for (const [key, max] of limits) if ((await loginLimiter.fail(key)) > max) over = true
+  return over
+}
+
+// Body: { customerNumber, forgot, language } → { step }:
+//   password | linkSent, alreadySent (with the masked email) | noEmail | mailFailed | blocked | unknown
+shopAccess.post('/start', async (req, res) => {
+  const number = String(req.body?.customerNumber ?? '').trim()
+  const lookups = [
+    [`lookup:${visitor(req)}`, MAX_UNKNOWN],
+    [`lookup-ip:${req.ip}`, MAX_UNKNOWN_IP],
+  ]
+  const tooMany = () => res.status(429).json({ error: 'tooManyAttempts' })
+  for (const [key, max] of lookups) if (await loginLimiter.blocked(key, max)) return tooMany()
+
+  const customer = number && number.length <= 40 ? await loadCustomer(number) : undefined
+  if (!customer) return (await overLimit(lookups)) ? tooMany() : res.json({ step: 'unknown' })
+  if (customer.access_blocked) return res.json({ step: 'blocked' })
+  if (customer.password_hash && req.body?.forgot !== true) return res.json({ step: 'password' })
+
+  if (await overLimit([[`links-ip:${req.ip}`, MAX_LINKS_IP]])) return tooMany()
+  const { step, email } = await emailLink(customer, { source: 'shop', language: String(req.body?.language || 'de') })
+  res.json({ step, email })
+})
+
+// Whether a link still works, and for which customer (the page shows it before the password is typed).
+// Only looks: programs that open links in emails to check them don't use the link up.
+shopAccess.post('/check', async (req, res) => {
+  const customer = await linkCustomer(req.body?.token)
+  if (!customer) return res.status(410).json({ error: 'linkInvalid' })
+  const { customerNumber, company } = toUser(customer)
+  res.json({ customerNumber, company })
+})
+
+// Sets the password with a link and logs the customer in
+shopAccess.post('/password', async (req, res) => {
+  const password = typeof req.body?.password === 'string' ? req.body.password : ''
+  if (password.length < 8 || password.length > 200) return res.status(400).json({ error: 'passwordTooShort' })
+  // the slow password hash only for links that work
+  if (!(await linkCustomer(req.body?.token))) return res.status(410).json({ error: 'linkInvalid' })
+  const customer = await usePasswordLink(req.body.token, await bcrypt.hash(password, 12))
+  if (!customer) return res.status(410).json({ error: 'linkInvalid' })
+  await loginLimiter.reset(`customer:${customer.number}:${req.ip}`)
+  startSession(res, customer)
+  res.json({ user: toUser(customer) })
+})
+
+// ---------- admin panel: /api/admin/access (only with an admin session, see app.js) ----------
+export const adminAccess = Router()
+
+const findCustomer = async (req, res, next) => {
+  req.shopCustomer = await loadCustomer(req.params.number)
+  if (!req.shopCustomer) return res.status(404).json({ error: 'notFound' })
+  next()
+}
+
+// Emails the link (e.g. for a customer on the phone). Like the shop, but the admin sees the full address and the reason.
+adminAccess.post('/:number/send', findCustomer, async (req, res) => {
+  if (req.shopCustomer.access_blocked) return res.status(409).json({ error: 'blocked' })
+  const { step, address, reason } = await emailLink(req.shopCustomer, { source: 'admin', createdBy: req.admin.username, language: 'de' })
+  if (step === 'linkSent') return res.json({ email: address })
+  res.status(step === 'noEmail' ? 409 : 502).json({ error: reason === 'notSetUp' ? 'mailNotSetUp' : step })
+})
+
+// A link to pass on by hand
+adminAccess.post('/:number/copy', findCustomer, async (req, res) => {
+  if (req.shopCustomer.access_blocked) return res.status(409).json({ error: 'blocked' })
+  const link = await copyLink(req.shopCustomer, req.admin.username)
+  if (!link) return res.status(502).json({ error: 'shopUrlMissing' })
+  res.json(link)
+})
+
+// Blocks a customer (no login, no link, running sessions end) or lets them in again. The password is kept.
+adminAccess.post('/:number/blocked', findCustomer, async (req, res) => {
+  if (typeof req.body?.blocked !== 'boolean') return res.status(400).json({ error: 'badRequest' })
+  await transaction(async (client) => {
+    await client.query('UPDATE customers SET access_blocked = $2 WHERE number = $1', [req.shopCustomer.number, req.body.blocked])
+    if (req.body.blocked) await client.query('DELETE FROM password_links WHERE customer_number = $1 AND used_at IS NULL', [req.shopCustomer.number])
+  })
+  res.json({ ok: true })
+})

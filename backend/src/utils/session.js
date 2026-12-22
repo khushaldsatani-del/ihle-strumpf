@@ -12,6 +12,9 @@ const MAX_AGE_MS = 12 * 60 * 60 * 1000
 
 const sign = (payload) => createHmac('sha256', SECRET).update(payload).digest('base64url')
 
+// Short mark of a password hash for the login cookie (see modules/authentication/customerSession.js)
+export const passwordMark = (hash) => sign(`password:${hash}`).slice(0, 16)
+
 export function createToken(data) {
   const payload = Buffer.from(JSON.stringify({ ...data, exp: Date.now() + MAX_AGE_MS })).toString('base64url')
   return `${payload}.${sign(payload)}`

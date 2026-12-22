@@ -49,10 +49,10 @@ function prune() {
 }
 
 const memoryLimiter = {
-  blocked(key) {
+  blocked(key, max) {
     const entry = failures.get(key)
     if (!entry || Date.now() - entry.first > WINDOW_MS) return false
-    return entry.count >= MAX_FAILURES
+    return entry.count >= max
   },
   fail(key) {
     const entry = failures.get(key)
@@ -60,7 +60,9 @@ const memoryLimiter = {
       failures.delete(key)
       failures.set(key, { first: Date.now(), count: 1 })
       prune()
-    } else entry.count += 1
+      return 1
+    }
+    return ++entry.count
   },
   reset(key) {
     failures.delete(key)
@@ -69,21 +71,23 @@ const memoryLimiter = {
 
 // ---- in the database ----
 const databaseLimiter = {
-  async blocked(key) {
+  async blocked(key, max) {
     const { rows } = await query(`SELECT count FROM login_failures WHERE key = $1 AND first_at > now() - $2::interval`, [key, WINDOW])
-    return (rows[0]?.count ?? 0) >= MAX_FAILURES
+    return (rows[0]?.count ?? 0) >= max
   },
   async fail(key) {
     // a key whose window has passed starts again at 1
-    await query(
+    const { rows } = await query(
       `INSERT INTO login_failures (key, first_at, count) VALUES ($1, now(), 1)
        ON CONFLICT (key) DO UPDATE SET
          count = CASE WHEN login_failures.first_at <= now() - $2::interval THEN 1 ELSE login_failures.count + 1 END,
-         first_at = CASE WHEN login_failures.first_at <= now() - $2::interval THEN now() ELSE login_failures.first_at END`,
+         first_at = CASE WHEN login_failures.first_at <= now() - $2::interval THEN now() ELSE login_failures.first_at END
+       RETURNING count`,
       [key, WINDOW],
     )
     // now and then, drop expired keys so made-up numbers don't pile up
     if (Math.random() < 0.02) await query(`DELETE FROM login_failures WHERE first_at <= now() - $1::interval`, [WINDOW])
+    return rows[0].count
   },
   async reset(key) {
     await query('DELETE FROM login_failures WHERE key = $1', [key])
@@ -92,17 +96,17 @@ const databaseLimiter = {
 
 // Uses the database table, and memory while it doesn't exist (42P01) – checked again on every call,
 // so the shared count takes over as soon as the migration has run
-async function limit(method, key) {
+async function limit(method, key, ...args) {
   try {
-    return await databaseLimiter[method](hashKey(key))
+    return await databaseLimiter[method](hashKey(key), ...args)
   } catch (error) {
     if (error.code !== '42P01') throw error
-    return memoryLimiter[method](key)
+    return memoryLimiter[method](key, ...args)
   }
 }
 
 export const loginLimiter = {
-  blocked: (key) => limit('blocked', key),
-  fail: (key) => limit('fail', key),
+  blocked: (key, max = MAX_FAILURES) => limit('blocked', key, max),
+  fail: (key) => limit('fail', key), // resolves to the new count
   reset: (key) => limit('reset', key),
 }

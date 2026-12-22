@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useNavigate, useParams } from 'react-router-dom'
+import CustomerAccess from '../components/CustomerAccess.jsx'
 import { OrderStatus, PaymentLabel } from '../components/StatusBadges.jsx'
 import { Badge, EmptyState, PageHeader, TableWrap } from '../components/ui.jsx'
 import { useData } from '../context/contexts.js'
@@ -117,6 +118,8 @@ export default function CustomerDetail() {
           )}
         </section>
       </div>
+
+      <CustomerAccess key={customer.number} customer={customer} />
 
       <section className="card mt-4 p-5">
         <h2 className="text-base">{t('customers.addresses')}</h2>
