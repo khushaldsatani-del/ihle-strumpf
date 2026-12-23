@@ -61,7 +61,8 @@ function Step({ number, title, state, summary, onEdit, children }) {
     <li className="checkout-step" data-state={state}>
       <div className="flex items-center gap-4">
         <span className="step-num" aria-hidden="true">
-          {state === 'done' ? <Check size={16} strokeWidth={3} /> : number}
+          {/* text next to an icon that comes and goes sits in its own element: safe when a browser translates the page */}
+          {state === 'done' ? <Check size={16} strokeWidth={3} /> : <span>{number}</span>}
         </span>
         <h2 className="flex-1 text-lg font-bold" aria-current={state === 'active' ? 'step' : undefined}>
           {title}
@@ -449,7 +450,7 @@ export default function Checkout() {
                 <div key={label} className={done || current ? '' : 'opacity-45'}>
                   <dt className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.1em] text-heading">
                     {done && <Check size={14} strokeWidth={3} aria-hidden="true" className="text-[#2f6b45]" />}
-                    {label}
+                    <span>{label}</span>
                   </dt>
                   {done && value && <dd className="mt-1 text-body">{value}</dd>}
                 </div>
