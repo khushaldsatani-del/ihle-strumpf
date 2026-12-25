@@ -95,7 +95,7 @@
     "vat": "VAT ({{rate}} %)",
     "gross": "Total incl. VAT",
     "totalNet": "Total excl. VAT",
-    "discountNote": "As in the customer’s order overview: goods value − 1 % online discount. The NAV XML keeps totalNet as in NAV’s sample orders (goods value + 1 %) until Ihle confirms which value NAV expects.",
+    "discountNote": "Total with the 1 % online discount, as the customer sees it.",
     "receiptNo": "Customer reference",
     "billingAddress": "Billing address",
     "shippingAddress": "Delivery address",
@@ -269,7 +269,7 @@
     "picturesCount": "{{uploaded}} of {{total}} photos uploaded",
     "picturesMissing_one": "{{count}} photo missing – show file names",
     "picturesMissing_other": "{{count}} photos missing – show file names",
-    "waitingNote": "No photo has been uploaded for this article yet, so the shop shows it with a schematic sample image. Its own photos replace it as soon as they are uploaded under \"Import → Upload photos\".",
+    "waitingNote": "No photo uploaded yet. The shop shows a sample image.",
     "photoColors": "Photos by colour",
     "translations": "Translations from NAV",
     "noTranslations": "No translations from NAV yet"
@@ -339,7 +339,7 @@
       "entry": "Entry",
       "value": "Article / code",
       "reason": "Reason",
-      "notSaved": "The error rows were not saved yet for this import (only the count). To see them, choose the same file again: the preview shows the errors without saving anything.",
+      "notSaved": "The error rows were not saved for this import. Choose the file again to see them.",
       "hint": "Entry = position of the record in the file (1 = the first). These rows were not imported; all others were."
     },
     "details": {
@@ -348,11 +348,11 @@
         "created": "Show new records",
         "updated": "Show changed records"
       },
-      "many": "{{count}} entries – too many to list here. You can download the full list as a file (opens in Excel).",
+      "many": "{{count}} entries. The full list is available as a file (Excel).",
       "summary": "What changed",
       "summaryErrors": "Errors by reason",
       "capped": "The first {{count}} entries are saved; the count above is complete.",
-      "notSaved": "This import saved only the counts, not the single records. From now on every import saves them too.",
+      "notSaved": "Only the counts were saved for this import.",
       "loadError": "The details could not be loaded.",
       "download": "Download list (Excel/CSV)",
       "skus_one": "{{count}} SKU",
@@ -469,6 +469,56 @@
       "check": "Checking file …",
       "save": "Saving data …",
       "done": "Done"
+    },
+    "reset": {
+      "title": "Delete data",
+      "open": "Delete data",
+      "choose": "What should be deleted?",
+      "parts": {
+        "products": "Products",
+        "customers": "Customers and orders",
+        "photos": "Product photos"
+      },
+      "counts": {
+        "products": "{{products}} articles, {{skus}} SKUs, {{codes}} categories and product groups",
+        "customers": "{{customers}} customers, {{orders}} orders",
+        "photos": "{{photos}} photos"
+      },
+      "logins_one": "{{count}} customer must set a new password afterwards.",
+      "logins_other": "{{count}} customers must set a new password afterwards.",
+      "newOrders_one": "{{count}} order has not been handed over to NAV yet.",
+      "newOrders_other": "{{count}} orders have not been handed over to NAV yet.",
+      "warning": "This cannot be undone.",
+      "word": "DELETE",
+      "typeWord": "To be safe, type {{word}}",
+      "password": "Your admin password",
+      "confirm": "Delete for good",
+      "deleting": "Deleting",
+      "done": "Deleted: {{list}}.",
+      "doneParts": {
+        "products_one": "{{count}} article",
+        "products_other": "{{count}} articles",
+        "codes_one": "{{count}} category or product group",
+        "codes_other": "{{count}} categories and product groups",
+        "customers_one": "{{count}} customer",
+        "customers_other": "{{count}} customers",
+        "orders_one": "{{count}} order",
+        "orders_other": "{{count}} orders",
+        "photos_one": "{{count}} photo",
+        "photos_other": "{{count}} photos"
+      },
+      "errors": {
+        "wrongPassword": "The password is wrong. Nothing was deleted.",
+        "tooManyAttempts": "Too many wrong tries. Please try again in 15 minutes.",
+        "ordersChanged": "A new order has come in meanwhile. Nothing was deleted. Please check and confirm again.",
+        "offline": "No answer from the server. Please reload the page and check whether the data is still there.",
+        "serverError": "That did not work. Nothing was deleted."
+      },
+      "countdownTitle": "Data will be deleted",
+      "countdownText": "Press Cancel to stop deleting.",
+      "countdownButton": "Deleting in {{seconds}} s",
+      "cancelled": "Cancelled. Nothing was deleted.",
+      "text": "Deletes products, customers, orders or photos from the shop."
     }
   },
   "notFound": {
@@ -509,7 +559,7 @@
   },
   "photos": {
     "title": "Upload photos",
-    "text": "Select all new product photos at once. They are matched to articles by file name (e.g. 40000_001_01.jpg, as in NAV). Articles appear in the shop as soon as they have a photo – no new XML import needed.",
+    "text": "Choose new product photos. The file name must match the article, e.g. 40000_001_01.jpg.",
     "stored_one": "{{formatted}} photo stored",
     "stored_other": "{{formatted}} photos stored",
     "uploading": "{{done}} of {{total}} …",
@@ -530,11 +580,11 @@
   "boot": {
     "connect": "Connecting to the server …",
     "wake": "Starting the server …",
-    "wakeText": "After a quiet spell the server restarts. This takes up to a minute.",
+    "wakeText": "The server is starting. This takes up to a minute.",
     "data": "Loading data …",
     "size": "{{loaded}} of {{total}}",
     "done": "Done",
-    "testHosting": "Note: during the test phase the admin panel runs on a temporary, free test server. That's why loading can take a little longer, especially after a quiet spell."
+    "testHosting": "Test phase: loading can take a little longer."
   },
   "news": {
     "title": "News",

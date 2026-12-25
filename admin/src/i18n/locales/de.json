@@ -95,7 +95,7 @@
     "vat": "gesetzliche MwSt. ({{rate}} %)",
     "gross": "Gesamtsumme inkl. MwSt.",
     "totalNet": "Gesamtsumme zzgl. MwSt.",
-    "discountNote": "Wie in der Bestellübersicht des Kunden: Warenwert − 1 % Online-Rabatt. In der NAV-XML steht totalNet weiter wie in den NAV-Beispielbestellungen (Warenwert + 1 %), bis Ihle bestätigt, welchen Wert NAV erwartet.",
+    "discountNote": "Gesamtsumme mit 1 % Online-Rabatt, wie beim Kunden.",
     "receiptNo": "Ihre Belegnummer",
     "billingAddress": "Rechnungsadresse",
     "shippingAddress": "Lieferadresse",
@@ -269,7 +269,7 @@
     "picturesCount": "{{uploaded}} von {{total}} Fotos hochgeladen",
     "picturesMissing_one": "{{count}} Foto fehlt – Dateinamen anzeigen",
     "picturesMissing_other": "{{count}} Fotos fehlen – Dateinamen anzeigen",
-    "waitingNote": "Für diesen Artikel ist noch kein Foto hochgeladen, der Shop zeigt ihn deshalb mit einem schematischen Beispielbild. Seine eigenen Fotos ersetzen es, sobald sie unter „Import → Fotos hochladen“ hochgeladen sind.",
+    "waitingNote": "Noch kein Foto hochgeladen. Der Shop zeigt ein Beispielbild.",
     "photoColors": "Fotos nach Farbe",
     "translations": "Übersetzungen aus NAV",
     "noTranslations": "Noch keine Übersetzungen aus NAV"
@@ -339,7 +339,7 @@
       "entry": "Eintrag",
       "value": "Artikel / Code",
       "reason": "Grund",
-      "notSaved": "Die Fehlerzeilen wurden bei diesem Import noch nicht gespeichert (nur die Anzahl). Zum Ansehen die gleiche Datei erneut auswählen: Die Vorschau zeigt die Fehler, ohne etwas zu speichern.",
+      "notSaved": "Die Fehlerzeilen wurden bei diesem Import nicht gespeichert. Zum Ansehen die Datei erneut auswählen.",
       "hint": "Eintrag = Position des Datensatzes in der Datei (1 = der erste). Diese Zeilen wurden nicht importiert; alle anderen schon."
     },
     "details": {
@@ -348,11 +348,11 @@
         "created": "Neue Datensätze anzeigen",
         "updated": "Geänderte Datensätze anzeigen"
       },
-      "many": "{{count}} Einträge – zu viele für die Anzeige hier. Die vollständige Liste können Sie als Datei herunterladen (öffnet in Excel).",
+      "many": "{{count}} Einträge. Die vollständige Liste gibt es als Datei (Excel).",
       "summary": "Was geändert wurde",
       "summaryErrors": "Fehler nach Grund",
       "capped": "Gespeichert sind die ersten {{count}} Einträge; die Anzahl oben ist vollständig.",
-      "notSaved": "Bei diesem Import wurden nur die Anzahlen gespeichert, nicht die einzelnen Datensätze. Ab jetzt speichert jeder Import sie mit.",
+      "notSaved": "Bei diesem Import wurde nur die Anzahl gespeichert.",
       "loadError": "Die Details konnten nicht geladen werden.",
       "download": "Liste herunterladen (Excel/CSV)",
       "skus_one": "{{count}} SKU",
@@ -469,6 +469,56 @@
       "check": "Datei wird geprüft …",
       "save": "Daten werden gespeichert …",
       "done": "Fertig"
+    },
+    "reset": {
+      "title": "Daten löschen",
+      "open": "Daten löschen",
+      "choose": "Was soll gelöscht werden?",
+      "parts": {
+        "products": "Produkte",
+        "customers": "Kunden und Bestellungen",
+        "photos": "Produktfotos"
+      },
+      "counts": {
+        "products": "{{products}} Artikel, {{skus}} SKUs, {{codes}} Kategorien und Produktgruppen",
+        "customers": "{{customers}} Kunden, {{orders}} Bestellungen",
+        "photos": "{{photos}} Fotos"
+      },
+      "logins_one": "{{count}} Kunde muss danach ein neues Passwort setzen.",
+      "logins_other": "{{count}} Kunden müssen danach ein neues Passwort setzen.",
+      "newOrders_one": "{{count}} Bestellung wurde noch nicht an NAV übergeben.",
+      "newOrders_other": "{{count}} Bestellungen wurden noch nicht an NAV übergeben.",
+      "warning": "Das kann nicht rückgängig gemacht werden.",
+      "word": "LÖSCHEN",
+      "typeWord": "Zur Sicherheit {{word}} eintippen",
+      "password": "Ihr Admin-Passwort",
+      "confirm": "Endgültig löschen",
+      "deleting": "Wird gelöscht",
+      "done": "Gelöscht: {{list}}.",
+      "doneParts": {
+        "products_one": "{{count}} Artikel",
+        "products_other": "{{count}} Artikel",
+        "codes_one": "{{count}} Kategorie oder Produktgruppe",
+        "codes_other": "{{count}} Kategorien und Produktgruppen",
+        "customers_one": "{{count}} Kunde",
+        "customers_other": "{{count}} Kunden",
+        "orders_one": "{{count}} Bestellung",
+        "orders_other": "{{count}} Bestellungen",
+        "photos_one": "{{count}} Foto",
+        "photos_other": "{{count}} Fotos"
+      },
+      "errors": {
+        "wrongPassword": "Das Passwort ist falsch. Es wurde nichts gelöscht.",
+        "tooManyAttempts": "Zu viele falsche Versuche. Bitte in 15 Minuten erneut versuchen.",
+        "ordersChanged": "Inzwischen ist eine Bestellung dazugekommen. Es wurde nichts gelöscht. Bitte prüfen und erneut bestätigen.",
+        "offline": "Keine Antwort vom Server. Bitte die Seite neu laden und prüfen, ob die Daten noch da sind.",
+        "serverError": "Das hat nicht geklappt. Es wurde nichts gelöscht."
+      },
+      "countdownTitle": "Daten werden gelöscht",
+      "countdownText": "Mit Abbrechen stoppen Sie das Löschen.",
+      "countdownButton": "Löschen in {{seconds}} s",
+      "cancelled": "Abgebrochen. Es wurde nichts gelöscht.",
+      "text": "Löscht Produkte, Kunden, Bestellungen oder Fotos aus dem Shop."
     }
   },
   "notFound": {
@@ -509,7 +559,7 @@
   },
   "photos": {
     "title": "Fotos hochladen",
-    "text": "Wählen Sie alle neuen Produktfotos auf einmal aus. Sie werden über den Dateinamen (z. B. 40000_001_01.jpg, wie in NAV) dem Artikel zugeordnet. Artikel erscheinen im Shop, sobald sie ein Foto haben – ohne neuen XML-Import.",
+    "text": "Neue Produktfotos auswählen. Der Dateiname muss zum Artikel passen, z. B. 40000_001_01.jpg.",
     "stored_one": "{{formatted}} Foto gespeichert",
     "stored_other": "{{formatted}} Fotos gespeichert",
     "uploading": "{{done}} von {{total}} …",
@@ -530,11 +580,11 @@
   "boot": {
     "connect": "Verbindung zum Server …",
     "wake": "Server wird gestartet …",
-    "wakeText": "Nach längerer Pause startet der Server neu. Das dauert bis zu einer Minute.",
+    "wakeText": "Der Server wird gestartet. Das dauert bis zu einer Minute.",
     "data": "Daten werden geladen …",
     "size": "{{loaded}} von {{total}}",
     "done": "Fertig",
-    "testHosting": "Hinweis: Der Admin-Bereich läuft in der Testphase vorübergehend auf einem kostenlosen Test-Server. Deshalb kann das Laden – besonders nach einer längeren Pause – etwas länger dauern."
+    "testHosting": "Testphase: Das Laden kann etwas länger dauern."
   },
   "news": {
     "title": "News",

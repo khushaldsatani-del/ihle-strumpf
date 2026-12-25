@@ -662,7 +662,7 @@
     "delivery": "Delivery address {{number}}",
     "deliveryCount_one": "{{count}} delivery address",
     "deliveryCount_other": "{{count}} delivery addresses",
-    "noDeliveries": "No further delivery addresses are stored for your customer account. Orders are delivered to your billing address; at checkout you can also enter a different address for one order.",
+    "noDeliveries": "No further delivery addresses are stored for your customer account. Orders are delivered to your billing address.",
     "changeNote": "Your addresses are taken from our merchandise management system. For changes or new delivery addresses, please call us:"
   },
   "accountOrders": {
@@ -683,7 +683,7 @@
     "loading": "Loading orders …",
     "loadError": "Your orders could not be loaded right now. Please try again later.",
     "emptyTitle": "No orders yet",
-    "emptyText": "As soon as you order in the shop, you will find your orders here – with all lines, Kommissionen and prices.",
+    "emptyText": "As soon as you order in the shop, you will find your orders here.",
     "found_one": "{{count}} of {{total}} orders",
     "found_other": "{{count}} of {{total}} orders",
     "search": "Search",
@@ -887,7 +887,7 @@
   "catalog": {
     "label": "Downloads",
     "title": "Catalogue & brochures",
-    "intro": "Our current catalogue and brochures as PDF – to view, print and pass on.",
+    "intro": "Our current catalogue and brochures as PDF.",
     "coverTitle": "Catalogue",
     "catalogTitle": "The ihle® catalogue",
     "catalogText": "All socks and textiles, materials, sizes and colours at a glance.",
@@ -905,7 +905,7 @@
   "news": {
     "label": "News",
     "title": "News and events",
-    "intro": "Trade fairs, new products and news from our company – all in one place.",
+    "intro": "Trade fairs, new products and news from our company.",
     "readMore": "Read more",
     "back": "All news",
     "more": "Learn more",

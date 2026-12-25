@@ -662,7 +662,7 @@
     "delivery": "Dirección de entrega {{number}}",
     "deliveryCount_one": "{{count}} dirección de entrega",
     "deliveryCount_other": "{{count}} direcciones de entrega",
-    "noDeliveries": "No hay más direcciones de entrega guardadas para tu cuenta de cliente. Los pedidos se entregan en tu dirección de facturación; en la caja también puedes indicar otra dirección para un pedido.",
+    "noDeliveries": "No hay más direcciones de entrega guardadas para tu cuenta de cliente. Los pedidos se entregan en tu dirección de facturación.",
     "changeNote": "Tus direcciones proceden de nuestro sistema de gestión. Para cambios o nuevas direcciones de entrega, llámanos:"
   },
   "accountOrders": {
@@ -683,7 +683,7 @@
     "loading": "Cargando pedidos …",
     "loadError": "No se han podido cargar tus pedidos en este momento. Inténtalo más tarde.",
     "emptyTitle": "Todavía no hay pedidos",
-    "emptyText": "En cuanto hagas un pedido en la tienda, lo encontrarás aquí – con todas las líneas, comisiones y precios.",
+    "emptyText": "En cuanto hagas un pedido en la tienda, lo encontrarás aquí.",
     "found_one": "{{count}} de {{total}} pedidos",
     "found_other": "{{count}} de {{total}} pedidos",
     "search": "Buscar",
@@ -887,7 +887,7 @@
   "catalog": {
     "label": "Descargas",
     "title": "Catálogo y folletos",
-    "intro": "Nuestro catálogo actual y folletos en PDF: para ver, imprimir y compartir.",
+    "intro": "Nuestro catálogo actual y folletos en PDF.",
     "coverTitle": "Catálogo",
     "catalogTitle": "El catálogo ihle®",
     "catalogText": "Todos los calcetines, medias y textiles, materiales, tallas y colores de un vistazo.",
@@ -905,7 +905,7 @@
   "news": {
     "label": "Noticias",
     "title": "Noticias y eventos",
-    "intro": "Ferias, nuevos productos y novedades de nuestra empresa, todo de un vistazo.",
+    "intro": "Ferias, nuevos productos y novedades de nuestra empresa.",
     "readMore": "Leer más",
     "back": "Todas las noticias",
     "more": "Más información",

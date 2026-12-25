@@ -219,6 +219,22 @@ describe('admin', () => {
     assert.equal((await call('/api/admin/photos', { method: 'POST' })).status, 401)
   })
 
+  // Only the refusals: a successful one would empty the database of the other tests
+  it('deletes no data without a login, the right password and the order count the admin saw', async () => {
+    const body = { parts: ['products', 'customers', 'photos'], orders: -1, password: ADMIN_PASSWORD }
+    const post = (cookie, change = {}) => call('/api/admin/reset', { method: 'POST', cookie, body: { ...body, ...change } })
+    assert.equal((await post(undefined)).status, 401)
+    assert.equal((await post(await customerLogin())).status, 401)
+    const cookie = await adminLogin()
+    const before = (await call('/api/admin/data', { cookie })).data
+    for (const parts of [undefined, [], 'products', ['admin_users'], ['products', 'news']]) assert.equal((await post(cookie, { parts })).status, 400)
+    assert.equal((await post(cookie, { password: 'wrong' })).data.error, 'wrongPassword')
+    assert.equal((await post(cookie, { password: '' })).data.error, 'wrongPassword')
+    assert.equal((await post(cookie)).data.error, 'ordersChanged')
+    const after = (await call('/api/admin/data', { cookie })).data
+    for (const key of ['products', 'customers', 'orders', 'imports']) assert.equal(after[key].length, before[key].length, key)
+  })
+
   it('sends translations with the products', async () => {
     const { status, data } = await call('/api/admin/data', { cookie: await adminLogin() })
     assert.equal(status, 200)

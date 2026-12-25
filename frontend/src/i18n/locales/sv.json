@@ -662,7 +662,7 @@
     "delivery": "Leveransadress {{number}}",
     "deliveryCount_one": "{{count}} leveransadress",
     "deliveryCount_other": "{{count}} leveransadresser",
-    "noDeliveries": "Inga fler leveransadresser finns sparade för ditt kundkonto. Beställningar levereras till din fakturaadress; i kassan kan du även ange en annan adress för en enskild beställning.",
+    "noDeliveries": "Inga fler leveransadresser finns sparade för ditt kundkonto. Beställningar levereras till din fakturaadress.",
     "changeNote": "Dina adresser hämtas från vårt affärssystem. Ring oss för ändringar eller nya leveransadresser:"
   },
   "accountOrders": {
@@ -683,7 +683,7 @@
     "loading": "Laddar beställningar …",
     "loadError": "Dina beställningar kunde inte laddas just nu. Försök igen senare.",
     "emptyTitle": "Inga beställningar ännu",
-    "emptyText": "Så snart du beställer i butiken hittar du dina beställningar här – med alla rader, kommissioner och priser.",
+    "emptyText": "Så snart du beställer i butiken hittar du dina beställningar här.",
     "found_one": "{{count}} av {{total}} beställningar",
     "found_other": "{{count}} av {{total}} beställningar",
     "search": "Sök",
@@ -887,7 +887,7 @@
   "catalog": {
     "label": "Nedladdningar",
     "title": "Katalog och broschyrer",
-    "intro": "Vår aktuella katalog och våra broschyrer som pdf – att läsa, skriva ut och dela.",
+    "intro": "Vår aktuella katalog och våra broschyrer som pdf.",
     "coverTitle": "Katalog",
     "catalogTitle": "ihle®-katalogen",
     "catalogText": "Alla strumpor och textilier, material, storlekar och färger samlat på ett ställe.",
@@ -905,7 +905,7 @@
   "news": {
     "label": "Nyheter",
     "title": "Nyheter och evenemang",
-    "intro": "Mässor, nya produkter och nyheter från vårt företag – allt på ett ställe.",
+    "intro": "Mässor, nya produkter och nyheter från vårt företag.",
     "readMore": "Läs mer",
     "back": "Alla nyheter",
     "more": "Ta reda på mer",

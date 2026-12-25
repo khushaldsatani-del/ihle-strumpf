@@ -662,7 +662,7 @@
     "delivery": "Indirizzo di consegna {{number}}",
     "deliveryCount_one": "{{count}} indirizzo di consegna",
     "deliveryCount_other": "{{count}} indirizzi di consegna",
-    "noDeliveries": "Per il tuo account cliente non sono salvati altri indirizzi di consegna. Gli ordini vengono consegnati all’indirizzo di fatturazione; alla cassa puoi anche indicare un altro indirizzo per un singolo ordine.",
+    "noDeliveries": "Per il tuo account cliente non sono salvati altri indirizzi di consegna. Gli ordini vengono consegnati all’indirizzo di fatturazione.",
     "changeNote": "I tuoi indirizzi provengono dal nostro sistema gestionale. Per modifiche o nuovi indirizzi di consegna chiamaci:"
   },
   "accountOrders": {
@@ -683,7 +683,7 @@
     "loading": "Caricamento degli ordini …",
     "loadError": "Al momento non è stato possibile caricare i tuoi ordini. Riprova più tardi.",
     "emptyTitle": "Ancora nessun ordine",
-    "emptyText": "Appena ordini nel negozio, trovi qui i tuoi ordini – con tutte le righe, commissioni e prezzi.",
+    "emptyText": "Appena ordini nel negozio, trovi qui i tuoi ordini.",
     "found_one": "{{count}} di {{total}} ordini",
     "found_other": "{{count}} di {{total}} ordini",
     "search": "Cerca",
@@ -887,7 +887,7 @@
   "catalog": {
     "label": "Download",
     "title": "Catalogo e opuscoli",
-    "intro": "Il nostro catalogo attuale e gli opuscoli in PDF – da consultare, stampare e condividere.",
+    "intro": "Il nostro catalogo attuale e gli opuscoli in PDF.",
     "coverTitle": "Catalogo",
     "catalogTitle": "Il catalogo ihle®",
     "catalogText": "Tutte le calze e i prodotti tessili, materiali, taglie e colori a colpo d’occhio.",
@@ -905,7 +905,7 @@
   "news": {
     "label": "Novità",
     "title": "Novità ed eventi",
-    "intro": "Fiere, nuovi prodotti e notizie dalla nostra azienda – tutto a colpo d’occhio.",
+    "intro": "Fiere, nuovi prodotti e notizie dalla nostra azienda.",
     "readMore": "Leggi di più",
     "back": "Tutte le novità",
     "more": "Scopri di più",

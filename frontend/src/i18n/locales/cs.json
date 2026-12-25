@@ -676,7 +676,7 @@
     "deliveryCount_few": "{{count}} dodací adresy",
     "deliveryCount_many": "{{count}} dodací adresy",
     "deliveryCount_other": "{{count}} dodacích adres",
-    "noDeliveries": "K vašemu zákaznickému účtu nejsou uloženy žádné další dodací adresy. Objednávky se doručují na vaši fakturační adresu; v pokladně můžete pro jednu objednávku zadat i jinou adresu.",
+    "noDeliveries": "K vašemu zákaznickému účtu nejsou uloženy žádné další dodací adresy. Objednávky se doručují na vaši fakturační adresu.",
     "changeNote": "Vaše adresy přebíráme z našeho systému řízení zboží. Kvůli změnám nebo novým dodacím adresám nám prosím zavolejte:"
   },
   "accountOrders": {
@@ -703,7 +703,7 @@
     "loading": "Načítání objednávek …",
     "loadError": "Vaše objednávky se teď nepodařilo načíst. Zkuste to prosím později.",
     "emptyTitle": "Zatím žádné objednávky",
-    "emptyText": "Jakmile objednáte v e-shopu, najdete zde své objednávky – se všemi řádky, komisemi a cenami.",
+    "emptyText": "Jakmile objednáte v e-shopu, najdete zde své objednávky.",
     "found_one": "{{count}} z {{total}} objednávek",
     "found_few": "{{count}} z {{total}} objednávek",
     "found_many": "{{count}} z {{total}} objednávek",
@@ -915,7 +915,7 @@
   "catalog": {
     "label": "Ke stažení",
     "title": "Katalog a prospekty",
-    "intro": "Náš aktuální katalog a prospekty ve formátu PDF – k prohlížení, tisku a předání.",
+    "intro": "Náš aktuální katalog a prospekty ve formátu PDF.",
     "coverTitle": "Katalog",
     "catalogTitle": "Katalog ihle®",
     "catalogText": "Všechny ponožky, punčochy a textilie, materiály, velikosti a barvy přehledně na jednom místě.",
@@ -933,7 +933,7 @@
   "news": {
     "label": "Aktuality",
     "title": "Novinky a akce",
-    "intro": "Veletrhy, nové produkty a novinky z naší firmy – vše na jednom místě.",
+    "intro": "Veletrhy, nové produkty a novinky z naší firmy.",
     "readMore": "Číst dál",
     "back": "Všechny aktuality",
     "more": "Zjistit více",

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router-dom'
 import ImportDetails from '../components/ImportDetails.jsx'
 import PhotoUpload from '../components/PhotoUpload.jsx'
+import ResetData from '../components/ResetData.jsx'
 import { Badge, EmptyState, PageHeader, TableWrap } from '../components/ui.jsx'
 import { useData } from '../context/contexts.js'
 import useUploadProgress from '../hooks/useUploadProgress.js'
@@ -464,6 +465,8 @@ export default function Import() {
           <EmptyState title={t('import.noHistory')} text={t('import.noHistoryText')} />
         )}
       </section>
+
+      <ResetData />
     </>
   )
 }

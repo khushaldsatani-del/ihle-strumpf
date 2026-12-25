@@ -152,6 +152,7 @@ export function Modal({ title, onClose, children, footer }) {
 }
 
 // Scrolls wide tables sideways inside their card on small screens instead of the whole page
+// (relative: also holds the screen-reader texts, which are positioned and would widen the page)
 export function TableWrap({ children }) {
-  return <div className="overflow-x-auto">{children}</div>
+  return <div className="relative overflow-x-auto">{children}</div>
 }

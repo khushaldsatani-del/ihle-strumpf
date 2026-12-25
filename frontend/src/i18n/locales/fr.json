@@ -662,7 +662,7 @@
     "delivery": "Adresse de livraison {{number}}",
     "deliveryCount_one": "{{count}} adresse de livraison",
     "deliveryCount_other": "{{count}} adresses de livraison",
-    "noDeliveries": "Aucune autre adresse de livraison n’est enregistrée pour votre compte client. Les commandes sont livrées à votre adresse de facturation ; à la caisse, vous pouvez aussi indiquer une autre adresse pour une commande.",
+    "noDeliveries": "Aucune autre adresse de livraison n’est enregistrée pour votre compte client. Les commandes sont livrées à votre adresse de facturation.",
     "changeNote": "Vos adresses proviennent de notre système de gestion. Pour toute modification ou nouvelle adresse de livraison, appelez-nous :"
   },
   "accountOrders": {
@@ -683,7 +683,7 @@
     "loading": "Chargement des commandes …",
     "loadError": "Vos commandes n’ont pas pu être chargées pour le moment. Veuillez réessayer plus tard.",
     "emptyTitle": "Aucune commande pour le moment",
-    "emptyText": "Dès que vous commandez dans la boutique, vos commandes apparaissent ici – avec toutes les lignes, commissions et prix.",
+    "emptyText": "Dès que vous commandez dans la boutique, vos commandes apparaissent ici.",
     "found_one": "{{count}} commande sur {{total}}",
     "found_other": "{{count}} commandes sur {{total}}",
     "search": "Rechercher",
@@ -887,7 +887,7 @@
   "catalog": {
     "label": "Téléchargements",
     "title": "Catalogue et brochures",
-    "intro": "Notre catalogue actuel et nos brochures en PDF – à consulter, imprimer et transmettre.",
+    "intro": "Notre catalogue actuel et nos brochures en PDF.",
     "coverTitle": "Catalogue",
     "catalogTitle": "Le catalogue ihle®",
     "catalogText": "Toutes nos chaussettes, bas et textiles, matières, tailles et couleurs en un coup d’œil.",
@@ -905,7 +905,7 @@
   "news": {
     "label": "Actualités",
     "title": "Actualités et événements",
-    "intro": "Salons, nouveaux produits et nouvelles de notre entreprise – tout en un coup d’œil.",
+    "intro": "Salons, nouveaux produits et nouvelles de notre entreprise.",
     "readMore": "Lire la suite",
     "back": "Toutes les actualités",
     "more": "En savoir plus",

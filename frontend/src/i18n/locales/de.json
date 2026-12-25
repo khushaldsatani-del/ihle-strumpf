@@ -662,7 +662,7 @@
     "delivery": "Lieferadresse {{number}}",
     "deliveryCount_one": "{{count}} Lieferadresse",
     "deliveryCount_other": "{{count}} Lieferadressen",
-    "noDeliveries": "Für Ihr Kundenkonto sind keine weiteren Lieferadressen hinterlegt. Bestellungen werden an Ihre Rechnungsadresse geliefert; an der Kasse können Sie für eine Bestellung auch eine andere Adresse angeben.",
+    "noDeliveries": "Für Ihr Kundenkonto sind keine weiteren Lieferadressen hinterlegt. Bestellungen werden an Ihre Rechnungsadresse geliefert.",
     "changeNote": "Ihre Adressen werden aus unserem Warenwirtschaftssystem übernommen. Für Änderungen oder neue Lieferadressen rufen Sie uns bitte an:"
   },
   "accountOrders": {
@@ -683,7 +683,7 @@
     "loading": "Bestellungen werden geladen …",
     "loadError": "Ihre Bestellungen konnten gerade nicht geladen werden. Bitte versuchen Sie es später erneut.",
     "emptyTitle": "Noch keine Bestellungen",
-    "emptyText": "Sobald Sie im Shop bestellen, finden Sie Ihre Bestellungen hier – mit allen Positionen, Kommissionen und Preisen.",
+    "emptyText": "Sobald Sie im Shop bestellen, finden Sie Ihre Bestellungen hier.",
     "found_one": "{{count}} von {{total}} Bestellungen",
     "found_other": "{{count}} von {{total}} Bestellungen",
     "search": "Suchen",
@@ -887,7 +887,7 @@
   "catalog": {
     "label": "Downloads",
     "title": "Katalog & Prospekte",
-    "intro": "Unser aktueller Katalog und Prospektmaterial als PDF – zum Ansehen, Ausdrucken und Weitergeben.",
+    "intro": "Unser aktueller Katalog und Prospektmaterial als PDF.",
     "coverTitle": "Katalog",
     "catalogTitle": "Der ihle® Katalog",
     "catalogText": "Alle Strümpfe und Textilien, Materialien, Größen und Farben auf einen Blick.",
@@ -905,7 +905,7 @@
   "news": {
     "label": "Aktuelles",
     "title": "Neuigkeiten und Termine",
-    "intro": "Messen, neue Produkte und Neues aus unserem Haus – hier finden Sie alles auf einen Blick.",
+    "intro": "Messen, neue Produkte und Neues aus unserem Haus.",
     "readMore": "Weiterlesen",
     "back": "Alle Neuigkeiten",
     "more": "Mehr erfahren",

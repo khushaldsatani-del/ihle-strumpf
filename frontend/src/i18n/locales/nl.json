@@ -662,7 +662,7 @@
     "delivery": "Afleveradres {{number}}",
     "deliveryCount_one": "{{count}} afleveradres",
     "deliveryCount_other": "{{count}} afleveradressen",
-    "noDeliveries": "Voor je klantaccount zijn geen andere afleveradressen opgeslagen. Bestellingen worden naar je factuuradres geleverd; bij het afrekenen kun je ook een ander adres voor één bestelling opgeven.",
+    "noDeliveries": "Voor je klantaccount zijn geen andere afleveradressen opgeslagen. Bestellingen worden naar je factuuradres geleverd.",
     "changeNote": "Je adressen komen uit ons beheersysteem. Bel ons voor wijzigingen of nieuwe afleveradressen:"
   },
   "accountOrders": {
@@ -683,7 +683,7 @@
     "loading": "Bestellingen laden …",
     "loadError": "Je bestellingen kunnen nu niet worden geladen. Probeer het later opnieuw.",
     "emptyTitle": "Nog geen bestellingen",
-    "emptyText": "Zodra je in de shop bestelt, vind je de bestelling hier – met alle regels, commissies en prijzen.",
+    "emptyText": "Zodra je in de shop bestelt, vind je de bestelling hier.",
     "found_one": "{{count}} van {{total}} bestellingen",
     "found_other": "{{count}} van {{total}} bestellingen",
     "search": "Zoeken",
@@ -887,7 +887,7 @@
   "catalog": {
     "label": "Downloads",
     "title": "Catalogus en brochures",
-    "intro": "Onze actuele catalogus en brochures als pdf – om te bekijken, af te drukken en door te geven.",
+    "intro": "Onze actuele catalogus en brochures als pdf.",
     "coverTitle": "Catalogus",
     "catalogTitle": "De ihle®-catalogus",
     "catalogText": "Alle sokken, kousen en textiel, materialen, maten en kleuren in één oogopslag.",
@@ -905,7 +905,7 @@
   "news": {
     "label": "Nieuws",
     "title": "Nieuws en evenementen",
-    "intro": "Beurzen, nieuwe producten en nieuws uit ons bedrijf – alles in één oogopslag.",
+    "intro": "Beurzen, nieuwe producten en nieuws uit ons bedrijf.",
     "readMore": "Lees meer",
     "back": "Al het nieuws",
     "more": "Meer informatie",

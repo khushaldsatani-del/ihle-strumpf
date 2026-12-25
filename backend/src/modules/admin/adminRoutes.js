@@ -12,6 +12,7 @@ import { openMails } from '../authentication/mailQueue.js'
 import { lastLinks } from '../authentication/passwordLinks.js'
 import { ADMIN_COOKIE, cookieOptions, createToken } from '../../utils/session.js'
 import { STANDARD_VAT_RATE } from '../../utils/vat.js'
+import { resetData, resetParts } from './resetData.js'
 
 // Admin API (phase 1, Ihle's brief): log in, check imported articles, customers and orders,
 // upload NAV files, download order XML. Every route except login needs an admin session.
@@ -197,6 +198,25 @@ router.post('/import/confirm', upload.single('file'), async (req, res) => {
   if (result.error) return res.status(400).json({ error: result.error })
   clearShopCache()
   res.json({ run: result.run })
+})
+
+// Deletes imported data before a fresh import: { parts, orders, password }, see resetData.js. The admin's own password
+// is asked again, so an open panel alone can't empty the shop.
+router.post('/reset', async (req, res) => {
+  const parts = resetParts(req.body?.parts)
+  if (!parts) return res.status(400).json({ error: 'nothingChosen' })
+  const account = `admin:${req.admin.username}`
+  if (!(await loginAllowed(account, req))) return res.status(429).json({ error: 'tooManyAttempts' })
+  const { rows } = await query('SELECT password_hash FROM admin_users WHERE username = $1', [req.admin.username])
+  // 400, not 401: the session is fine, only this password was wrong
+  if (!(await checkPassword(String(req.body?.password || ''), rows[0]?.password_hash))) return res.status(400).json({ error: 'wrongPassword' })
+  await loginSucceeded(account, req)
+
+  const result = await resetData(parts, req.body?.orders)
+  if (result.error) return res.status(409).json({ error: result.error })
+  clearShopCache()
+  console.warn(`Data deleted by admin "${req.admin.username}":`, JSON.stringify(result.deleted))
+  res.json(result)
 })
 
 // Product photos, a few per request; each is resized and stored. Returns one result per file.
