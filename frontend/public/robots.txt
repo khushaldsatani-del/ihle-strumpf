@@ -1,0 +1,6 @@
+# Ihle shop: everything public may be searched; not the pages of a customer's own order and account.
+User-agent: *
+Disallow: /account/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /set-password

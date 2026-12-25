@@ -31,6 +31,8 @@ export default function LandingHero() {
   const reduceMotion = useReducedMotion()
   // the photo on top and the one it is covering
   const [{ active, previous }, setSlides] = useState({ active: 0, previous: null })
+  // the first photo has arrived: now the others load, so they don't slow it down on a phone
+  const [firstLoaded, setFirstLoaded] = useState(false)
   const show = (index) => setSlides((current) => (index === current.active ? current : { active: index, previous: current.active }))
 
   // next photo after SECONDS (restarts when someone picks a photo)
@@ -46,14 +48,20 @@ export default function LandingHero() {
         {SLIDES.map(({ key, focus }, index) => (
           <img
             key={key}
-            src={`/images/hero/slides/${key}-2000.webp`}
-            srcSet={`/images/hero/slides/${key}-1000.webp 1000w, /images/hero/slides/${key}-2000.webp 2000w`}
             sizes="(min-width: 1024px) 60vw, 100vw"
+            srcSet={
+              index === 0 || firstLoaded || index === active
+                ? `/images/hero/slides/${key}-1000.webp 1000w, /images/hero/slides/${key}-2000.webp 2000w`
+                : undefined
+            }
+            src={index === 0 || firstLoaded || index === active ? `/images/hero/slides/${key}-2000.webp` : undefined}
+            onLoad={index === 0 ? () => setFirstLoaded(true) : undefined}
+            onError={index === 0 ? () => setFirstLoaded(true) : undefined}
             alt={index === active ? t(`landing.hero.slides.${key}`) : ''}
             aria-hidden={index === active ? undefined : true}
             width="2000"
             height="1333"
-            // all photos load right away (small files), so a photo is ready before it is shown
+            // the others follow right after the first (small files), so a photo is ready before it is shown
             fetchPriority={index === 0 ? 'high' : 'low'}
             decoding="async"
             style={{ objectPosition: focus }}

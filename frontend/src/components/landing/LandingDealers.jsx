@@ -8,7 +8,8 @@ import { findPlace } from '../../utils/findPlace.js'
 import DealerResults from './DealerResults.jsx'
 import Reveal from './Reveal.jsx'
 
-// The map library is large and the map sits at the bottom of the page, so it loads separately
+// The map library is large and the map sits at the bottom of the page, so it loads separately, and only when the
+// visitor gets near it
 const DealerMap = lazy(() => import('../home/DealerMap.jsx'))
 
 // Ihle's factory outlet (Reuterweg 1, Gewerbegebiet Heinzebank, Wolkenstein) as start point of the map
@@ -36,6 +37,21 @@ export default function LandingDealers() {
   const [status, setStatus] = useState('idle') // 'idle' | 'loading' | 'notFound' | 'error'
   const { hash } = useLocation()
   const mapRef = useRef(null)
+  const [mapNear, setMapNear] = useState(false)
+
+  // About one screen before the map comes into view
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setMapNear(true)
+        observer.disconnect()
+      },
+      { rootMargin: '100% 0px' },
+    )
+    observer.observe(mapRef.current)
+    return () => observer.disconnect()
+  }, [])
 
   // A dealer chosen in the list below: the map above scrolls into view and shows it
   const choose = (index) => {
@@ -87,6 +103,8 @@ export default function LandingDealers() {
 
   // "My location" on the map: dealers around that position
   const onLocate = (position) => search({ ...position, label: t('landing.dealers.yourLocation') }, radius)
+
+  const mapSkeleton = <Skeleton className="size-full rounded-none" />
 
   return (
     <section id="haendler" className="lp-section relative isolate overflow-clip bg-ihle-mist">
@@ -149,25 +167,29 @@ export default function LandingDealers() {
             className="min-w-0 overflow-hidden rounded-[1.25rem] bg-white shadow-[0_20px_50px_rgb(22_53_91/0.1)]"
           >
             <div ref={mapRef} className="aspect-[4/3.4] sm:aspect-[588/420]">
-              <Suspense fallback={<Skeleton className="size-full rounded-none" />}>
-                <DealerMap
-                  target={target}
-                  dealers={dealers}
-                  selected={selected}
-                  dealerRouteLabel={t('landing.dealers.route')}
-                  label={t('home.dealers.mapLabel')}
-                  start={START}
-                  outlet={{
-                    ...OUTLET,
-                    name: t('landing.dealers.outlet'),
-                    lines: ['Reuterweg 1 · 09429 Wolkenstein', t('footer.addressArea'), t('landing.footer.outlet')],
-                    routeLabel: t('landing.dealers.route'),
-                  }}
-                  locateLabel={t('landing.dealers.locate')}
-                  locateError={t('landing.dealers.locateError')}
-                  onLocate={onLocate}
-                />
-              </Suspense>
+              {mapNear ? (
+                <Suspense fallback={mapSkeleton}>
+                  <DealerMap
+                    target={target}
+                    dealers={dealers}
+                    selected={selected}
+                    dealerRouteLabel={t('landing.dealers.route')}
+                    label={t('home.dealers.mapLabel')}
+                    start={START}
+                    outlet={{
+                      ...OUTLET,
+                      name: t('landing.dealers.outlet'),
+                      lines: ['Reuterweg 1 · 09429 Wolkenstein', t('footer.addressArea'), t('landing.footer.outlet')],
+                      routeLabel: t('landing.dealers.route'),
+                    }}
+                    locateLabel={t('landing.dealers.locate')}
+                    locateError={t('landing.dealers.locateError')}
+                    onLocate={onLocate}
+                  />
+                </Suspense>
+              ) : (
+                mapSkeleton
+              )}
             </div>
           </Reveal>
         </div>

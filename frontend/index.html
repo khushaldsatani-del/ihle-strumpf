@@ -8,6 +8,20 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Ihle Strumpf – B2B Shop</title>
+    <meta name="description" content="Nahtlose medizinische Funktionsgestricke von Ihle Strumpf, zum Beispiel Diabetikersocken und Stumpfstrümpfe. Der Online-Shop für den Fachhandel." />
+    <script>
+      // Start page only: fetch the first hero photo at once, not only after the shop's code has loaded (same photo and
+      // sizes as the first slide in LandingHero.jsx)
+      if (location.pathname === '/') {
+        const link = document.createElement('link')
+        link.rel = 'preload'
+        link.as = 'image'
+        link.fetchPriority = 'high'
+        link.imageSrcset = '/images/hero/slides/diabetic-1000.webp 1000w, /images/hero/slides/diabetic-2000.webp 2000w'
+        link.imageSizes = '(min-width: 1024px) 60vw, 100vw'
+        document.head.append(link)
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
