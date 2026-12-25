@@ -140,7 +140,7 @@ export default function ProductDetail() {
             </>
           ) : (
             // No photo uploaded yet: the category's schematic sample picture, marked as such (nothing to zoom into)
-            <div className="product-stage relative">
+            <div className="product-stage product-stage--sample relative">
               <ProductImage product={product} label width="750" height="900" className="size-full object-contain p-[18%]" />
             </div>
           )}
@@ -156,7 +156,7 @@ export default function ProductDetail() {
                   aria-pressed={index === shown}
                   onClick={() => choose('image', index)}
                 >
-                  <img src={photoUrl(photo)} alt="" loading="lazy" className="size-full object-contain p-[12%]" />
+                  <img src={photoUrl(photo)} alt="" loading="lazy" className="size-full object-contain" />
                 </button>
               ))}
             </div>

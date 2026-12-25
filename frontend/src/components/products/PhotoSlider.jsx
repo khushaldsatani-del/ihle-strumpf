@@ -37,7 +37,7 @@ export default function PhotoSlider({ photos, shown, alt, onChange }) {
               alt={`${alt}, ${t('product.image', { number: index + 1 })}`}
               loading={index ? 'lazy' : 'eager'}
               draggable="false"
-              className="size-full object-contain p-[10%]"
+              className="size-full object-contain"
             />
           </div>
         ))}

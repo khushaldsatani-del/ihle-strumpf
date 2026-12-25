@@ -395,7 +395,7 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   border-radius: 1.75rem;
-  background: #f4f4f6;
+  background: #fff; /* like the photos themselves */
 }
 
 .photo-slider__track::-webkit-scrollbar {

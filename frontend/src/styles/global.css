@@ -937,6 +937,11 @@ body {
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: 1.75rem;
+    background: #fff; /* like the photos themselves, so no frame shows around them */
+  }
+
+  /* the drawn sample picture while an article has no photo yet */
+  .product-stage--sample {
     background: #f4f4f6;
   }
 
@@ -966,7 +971,7 @@ body {
     overflow: hidden;
     border: 3px solid #fff;
     border-radius: 9999px;
-    background: #f4f4f6;
+    background: #fff;
     box-shadow:
       0 0 0 1px rgb(22 53 91 / 0.12),
       0 18px 40px -12px rgb(22 53 91 / 0.45);
@@ -1013,9 +1018,9 @@ body {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border: 1.5px solid transparent;
+    border: 1.5px solid rgb(22 53 91 / 0.12);
     border-radius: 1rem;
-    background: #f4f4f6;
+    background: #fff;
     color: #9aa6b4;
     cursor: pointer;
     transition:

@@ -66,14 +66,14 @@ export default function Magnifier({ src, alt, zoom = 2.2, size = 190 }) {
       onPointerLeave={leave}
     >
       <div className="product-stage">
-        <img src={src} alt={alt} width="750" height="900" fetchPriority="high" className="size-full object-contain p-[10%]" />
+        <img src={src} alt={alt} width="750" height="900" fetchPriority="high" className="size-full object-contain" />
       </div>
 
       {/* The glass: purely visual, the picture above carries the description */}
       <div ref={lensRef} aria-hidden="true" className="magnifier__lens" style={{ width: size, height: size }}>
         <div className="magnifier__glass">
           <div ref={copyRef} className="magnifier__copy">
-            <img src={src} alt="" className="size-full object-contain p-[10%]" />
+            <img src={src} alt="" className="size-full object-contain" />
           </div>
         </div>
       </div>
