@@ -48,6 +48,19 @@ describe('shopLanguage', () => {
 })
 
 describe('parseNavXml: articles', () => {
+  it('keeps the last entry of an SKU listed twice and reports it', () => {
+    const { records, errors } = parseNavXml(file(item('40 000 001 12', { price: '4.41' }), item('40 000 001 13'), item('40 000 001 12', { price: '4.99' })))
+    assert.deepEqual(records[0].variants.map(({ sku, price }) => [sku, price]), [['40 000 001 13', 4.41], ['40 000 001 12', 4.99]])
+    assert.deepEqual(errors, [{ row: 3, value: '40 000 001 12', message: 'duplicateSku' }])
+  })
+
+  it('keeps the last entry of a customer listed twice and reports it', () => {
+    const customer = (email) => `<Customer><Number>10001</Number><Email>${email}</Email><BillingAddresses><BillingAddress><City>Ort</City></BillingAddress></BillingAddresses></Customer>`
+    const { records, errors } = parseNavXml(`<?xml version="1.0"?><Customers>${customer('a@example.com')}${customer('b@example.com')}</Customers>`)
+    assert.deepEqual(records.map(({ number, email }) => [number, email]), [['10001', 'b@example.com']])
+    assert.deepEqual(errors, [{ row: 2, value: '10001', message: 'duplicateNumber' }])
+  })
+
   it('groups SKUs into articles with name, description and variants', () => {
     const result = parseNavXml(file(item('40 000 001 12'), item('40 000 001 13', { size: '39-42' }), item('40 000 002 12', { color: 'marine' })))
     assert.equal(result.type, 'items')

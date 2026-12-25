@@ -172,6 +172,7 @@
       "invalidItems": "De winkelwagen bevat ongeldige regels.",
       "orderedByMissing": "Vul de naam van de besteller of uw kenmerk in.",
       "unavailableItems": "Een artikel in je winkelwagen is niet meer beschikbaar. Controleer je winkelwagen.",
+      "tooManyItems": "Een bestelling kan maximaal 200 regels bevatten. Verdeel uw winkelwagen over meerdere bestellingen.",
       "invalidAddress": "Controleer het afleveradres.",
       "notLoggedIn": "Je sessie is verlopen. Log opnieuw in.",
       "offline": "Geen verbinding met de server. Probeer het opnieuw.",

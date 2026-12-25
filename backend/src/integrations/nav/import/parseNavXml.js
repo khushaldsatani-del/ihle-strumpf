@@ -185,6 +185,12 @@ function parseItems(items) {
       const file = text(picture)
       if (file && !article.pictures.includes(file)) article.pictures.push(file)
     }
+    // An SKU listed twice keeps its last entry, and the file's mistake is shown
+    const twice = article.variants.findIndex((variant) => variant.sku === sku)
+    if (twice >= 0) {
+      article.variants.splice(twice, 1)
+      errors.push({ row: index + 1, value: sku, message: 'duplicateSku' })
+    }
     article.variants.push({
       sku,
       color: attribute('Color') || parsed.color,
@@ -222,7 +228,7 @@ const parseAddress = (node) => ({
 
 function parseCustomers(customers) {
   const errors = []
-  const records = []
+  const records = new Map()
 
   customers.forEach((node, index) => {
     const number = text(node.Number)
@@ -231,7 +237,9 @@ function parseCustomers(customers) {
     if (!number) return errors.push({ row: index + 1, value: '', message: 'missingNumber' })
     if (!billing) return errors.push({ row: index + 1, value: number, message: 'missingBilling' })
 
-    records.push({
+    // A customer listed twice keeps the last entry, and the file's mistake is shown
+    if (records.has(number)) errors.push({ row: index + 1, value: number, message: 'duplicateNumber' })
+    records.set(number, {
       number,
       email: text(node.Email),
       // The full export writes <Pricegroup>, the first sample <PriceGroup>
@@ -245,7 +253,7 @@ function parseCustomers(customers) {
     })
   })
 
-  return { records, errors, rowCount: customers.length }
+  return { records: [...records.values()], errors, rowCount: customers.length }
 }
 
 // A code list: one record per code with its description (may be empty; the shop then shows the code).

@@ -38,9 +38,13 @@ export default function OrderForm({ product, size, color, summary, large = false
 
   const variant = variantOf(product, color ?? product.variants[0].color, size ?? product.variants[0].size)
   const price = priceData?.prices[variant.sku]
+  // No price for this customer although the prices are there: the article can't be ordered
+  const unavailable = Boolean(priceData) && price === undefined
   // While the customer's prices load, a small placeholder stands where the price will appear
   const money = (amount) =>
-    price === undefined ? (
+    unavailable ? (
+      '–'
+    ) : price === undefined ? (
       <Skeleton className="inline-block h-[0.9em] w-16 align-middle" />
     ) : (
       formatPrice(amount, priceData.currency, i18n.resolvedLanguage)
@@ -58,7 +62,7 @@ export default function OrderForm({ product, size, color, summary, large = false
   }
 
   const button = (
-    <button type="submit" className="order-btn" data-added={added || undefined}>
+    <button type="submit" className="order-btn disabled:cursor-not-allowed disabled:opacity-50" disabled={unavailable} data-added={added || undefined}>
       {added ? (
         <Check size={18} strokeWidth={2.5} aria-hidden="true" />
       ) : (

@@ -264,7 +264,7 @@ export default function LandingHeader() {
             </div>
 
             {/* Phones and tablets: search (tablet), cart, account and the menu button on the right */}
-            <div className="ml-auto flex items-center gap-1 lg:hidden">
+            <div className="ml-auto flex items-center gap-0 min-[375px]:gap-1 lg:hidden">
               <div className="hidden md:block">
                 {/* own open state, like the language button: the desktop search is hidden here but still on the page */}
                 <SearchBar {...menu('searchTablet')} />

@@ -77,7 +77,12 @@ export function upload(path, form, onProgress) {
 
 // Downloads a file the backend sends (e.g. an order XML) under the given name
 export async function download(path, fileName) {
-  const response = await fetch(`/api${path}`, { credentials: 'same-origin' })
+  let response
+  try {
+    response = await fetch(`/api${path}`, { credentials: 'same-origin' })
+  } catch {
+    throw new ApiError(0, 'offline')
+  }
   if (!response.ok) throw new ApiError(response.status)
   saveBlob(await response.blob(), fileName)
 }

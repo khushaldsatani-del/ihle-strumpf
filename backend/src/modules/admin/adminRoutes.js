@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib'
 import { query } from '../../config/db.js'
 import { applyImport, hasImportDetailColumns, previewImport } from '../../integrations/nav/import/applyImport.js'
 import { buildOrderXml } from '../../integrations/nav/export/orderXml.js'
-import { loginLimiter, requireAdmin } from '../../middleware/auth.js'
+import { loginAllowed, loginSucceeded, requireAdmin } from '../../middleware/auth.js'
 import { savePhoto } from '../photos/photoService.js'
 import { clearShopCache, navDescriptions } from '../shop/shopRoutes.js'
 import { checkPassword } from '../../utils/passwords.js'
@@ -26,17 +26,14 @@ const MAX_XML_BYTES = 100 * 1024 * 1024
 router.post('/login', async (req, res) => {
   const username = String(req.body?.username || '').trim().toLowerCase()
   const password = String(req.body?.password || '')
-  const key = `admin:${username}:${req.ip}`
-  if (await loginLimiter.blocked(key)) return res.status(429).json({ error: 'tooManyAttempts' })
+  const account = `admin:${username}`
+  if (!(await loginAllowed(account, req))) return res.status(429).json({ error: 'tooManyAttempts' })
 
   const { rows } = await query('SELECT username, name, password_hash FROM admin_users WHERE username = $1', [username])
   // always a full password check, also for unknown names (same response time either way)
   const ok = await checkPassword(password, rows[0]?.password_hash)
-  if (!ok) {
-    await loginLimiter.fail(key)
-    return res.status(401).json({ error: 'wrongCredentials' })
-  }
-  await loginLimiter.reset(key)
+  if (!ok) return res.status(401).json({ error: 'wrongCredentials' })
+  await loginSucceeded(account, req)
   const user = { role: 'admin', username: rows[0].username, name: rows[0].name }
   res.cookie(ADMIN_COOKIE, createToken(user), cookieOptions())
   res.json({ user })
@@ -207,7 +204,15 @@ router.post('/photos', photoUpload.array('files', 20), async (req, res) => {
   const files = req.files || []
   if (!files.length) return res.status(400).json({ error: 'noFile' })
   const results = []
-  for (const file of files) results.push(await savePhoto(file.originalname, file.buffer))
+  for (const file of files) {
+    try {
+      results.push(await savePhoto(file.originalname, file.buffer))
+    } catch (error) {
+      // one file that can't be saved never stops the others
+      console.error('Photo not saved:', error.message)
+      results.push({ name: file.originalname, error: 'serverError' })
+    }
+  }
   clearShopCache()
   res.json({ results })
 })

@@ -172,6 +172,7 @@
       "invalidItems": "Varukorgen innehåller ogiltiga rader.",
       "orderedByMissing": "Ange beställarens namn eller er referens.",
       "unavailableItems": "En artikel i din varukorg finns inte längre. Kontrollera din varukorg.",
+      "tooManyItems": "En beställning kan ha högst 200 rader. Dela upp varukorgen i flera beställningar.",
       "invalidAddress": "Kontrollera leveransadressen.",
       "notLoggedIn": "Din inloggning har gått ut. Logga in igen.",
       "offline": "Ingen anslutning till servern. Försök igen.",

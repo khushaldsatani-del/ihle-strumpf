@@ -10,9 +10,9 @@ const formatSize = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).t
 // backend), 'data' (downloading, with loaded/total bytes), 'done'.
 // It fades in after a moment, so a fast start shows no flash; startedAt is when the start began, so the screen
 // doesn't fade in a second time when the data download takes over from the session check.
-export default function LoadingScreen({ percent, step, loaded = 0, total = 0, startedAt = Date.now() }) {
+export default function LoadingScreen({ percent, step, loaded = 0, total = 0, startedAt }) {
   const { t } = useTranslation()
-  const [shown] = useState(() => Date.now() - startedAt >= SCREEN_DELAY_MS)
+  const [shown] = useState(() => Boolean(startedAt) && Date.now() - startedAt >= SCREEN_DELAY_MS)
   const value = Math.round(percent)
   return (
     <main className={`${shown ? '' : 'loading-screen '}grid min-h-screen place-items-center bg-surface px-4 py-10`}>

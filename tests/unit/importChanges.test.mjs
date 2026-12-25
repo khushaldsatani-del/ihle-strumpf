@@ -48,6 +48,12 @@ describe('productChanges', () => {
     assert.deepEqual(productChanges(stored(), next), [{ field: 'price', part: '40 000 001 12', from: 4.7, to: 4.9 }])
   })
 
+  it('lists a changed VAT code even when nothing else changed', () => {
+    const next = parsed()
+    next.variants[0].vat = '7'
+    assert.deepEqual(productChanges(stored(), next), [{ field: 'vat', part: '40 000 001 12', from: '19', to: '7' }])
+  })
+
   it('lists new SKUs, added pictures, changed texts and translations', () => {
     const next = parsed()
     next.name = 'Diabetiker Socke Klassik'
@@ -84,6 +90,24 @@ describe('customerChanges', () => {
 
   it('finds no change when only the key order of the stored address differs', () => {
     assert.deepEqual(customerChanges(row, record), [])
+  })
+
+  it('lists a changed customer group, payment method and shipping agent', () => {
+    const before = { ...row, customer_group: 'A', payment_method: 'RECHNUNG', shipping_agent: 'GLS' }
+    const next = { ...record, group: 'B', paymentMethod: 'BANKEINZUG', shippingAgent: 'DHL' }
+    assert.deepEqual(customerChanges(before, next), [
+      { field: 'customerGroup', from: 'A', to: 'B' },
+      { field: 'paymentMethod', from: 'RECHNUNG', to: 'BANKEINZUG' },
+      { field: 'shippingAgent', from: 'GLS', to: 'DHL' },
+    ])
+  })
+
+  it('shows a delivery address of which only the phone number changed, and a new one', () => {
+    const address = { ...record.billing, phone: '1' }
+    const before = { ...row, shipping_addresses: [address] }
+    const lines = customerChanges(before, { ...record, shippingAddresses: [{ ...address, phone: '2' }, address] })
+    assert.deepEqual(lines.map(({ field, part }) => [field, part]), [['shippingAddresses', '1'], ['shippingAddresses', '2']])
+    assert.notEqual(lines[0].from, lines[0].to)
   })
 
   it('lists a changed price group and address field', () => {

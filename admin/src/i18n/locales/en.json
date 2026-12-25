@@ -102,7 +102,12 @@
     "deliveryNote": "Delivery note",
     "hasDeliveryNote": "Has a delivery note",
     "empty": "No orders yet",
-    "emptyText": "As soon as customers order in the shop, their orders appear here."
+    "emptyText": "As soon as customers order in the shop, their orders appear here.",
+    "errors": {
+      "notLoggedIn": "Your session has expired. Please log in again.",
+      "offline": "The server cannot be reached. Please try again.",
+      "generic": "That did not work. Please try again."
+    }
   },
   "customers": {
     "title": "Customers",
@@ -402,14 +407,19 @@
       "application": "Application",
       "circumference": "Circumference",
       "remark": "Remark",
-      "noVisibleChange": "No visible change (only stored differently)"
+      "noVisibleChange": "No visible change (only stored differently)",
+      "customerGroup": "Customer group",
+      "paymentMethod": "Payment method",
+      "shippingAgent": "Shipping agent"
     },
     "errorKinds": {
       "invalidSku": "Wrong SKU format",
       "missingPrice": "Price missing",
       "missingBilling": "Billing address missing",
       "missingNumber": "Customer number missing",
-      "missingCode": "Code missing"
+      "missingCode": "Code missing",
+      "duplicateSku": "Duplicate SKU",
+      "duplicateNumber": "Duplicate customer"
     },
     "addressParts": {
       "company": "Company",
@@ -433,7 +443,9 @@
       "missingCode": "Entry without a readable code – skipped.",
       "noFile": "No file received.",
       "serverError": "The file could not be processed right now. Please try again.",
-      "offline": "The server cannot be reached."
+      "offline": "The server cannot be reached.",
+      "duplicateSku": "SKU is in the file more than once – the last entry counts.",
+      "duplicateNumber": "Customer number is in the file more than once – the last entry counts."
     },
     "change": "Change",
     "code": "Code",

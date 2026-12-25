@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { transaction } from '../../config/db.js'
-import { loginLimiter } from '../../middleware/auth.js'
+import { loginLimiter, loginSucceeded, visitor } from '../../middleware/auth.js'
 import { bcryptHash } from '../../utils/passwordThreads.js'
 import { toUser } from '../shop/shopRoutes.js'
 import { loadCustomer, startSession } from './customerSession.js'
@@ -13,14 +13,12 @@ import { copyLink, emailLink, linkCustomer, usePasswordLink } from './passwordLi
 // ---------- shop: /api/shop/access ----------
 export const shopAccess = Router()
 
-// Brakes per 15 minutes. Behind Vercel req.ip is Vercel's address (shared by many customers), so the visitor is the first
-// address of the chain. Someone calling this server directly can forge that one, but not req.ip: the wider limits per
-// req.ip hold for them, and are high enough for all real customers coming through Vercel.
+// Brakes per 15 minutes, per visitor and wider per req.ip (why both: see visitor() in middleware/auth.js). The wider ones
+// are high enough for all real customers coming through Vercel.
 const MAX_UNKNOWN = 60 // numbers that don't exist, per visitor: a whole office with typing mistakes
 const MAX_UNKNOWN_IP = 300 // the same per req.ip
 const MAX_LINKS = 40 // links asked for per visitor
 const MAX_LINKS_IP = 600 // the same per req.ip: 500 customers at once must fit, even if all come through one address of Vercel
-const visitor = (req) => String(req.headers['x-forwarded-for'] || req.ip).split(',')[0].trim()
 
 // Counts one more for every key and says whether one is over its limit (in one step, so parallel requests can't slip through)
 async function overLimit(limits) {
@@ -70,7 +68,7 @@ shopAccess.post('/password', async (req, res) => {
   if (!(await linkCustomer(req.body?.token))) return res.status(410).json({ error: 'linkInvalid' })
   const customer = await usePasswordLink(req.body.token, await bcryptHash(password))
   if (!customer) return res.status(410).json({ error: 'linkInvalid' })
-  await loginLimiter.reset(`customer:${customer.number}:${req.ip}`)
+  await loginSucceeded(`customer:${customer.number}`, req)
   startSession(res, customer)
   res.json({ user: toUser(customer) })
 })

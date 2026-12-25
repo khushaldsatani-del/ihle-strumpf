@@ -29,7 +29,7 @@ function Address({ address }) {
   return (
     <address className="not-italic leading-relaxed">
       {addressLines(address).map((line, index) => (
-        <span key={line} className={`block ${index === 0 ? 'font-semibold text-heading' : ''}`}>
+        <span key={index} className={`block ${index === 0 ? 'font-semibold text-heading' : ''}`}>
           {line}
         </span>
       ))}
@@ -146,6 +146,8 @@ export default function Checkout() {
   const money = (amount) => (priceData ? formatPrice(amount, priceData.currency, i18n.resolvedLanguage) : '…')
   // SKUs no longer in the shop are left out, like in the cart
   const lines = items.map((item) => ({ item, ...bySku.get(item.sku) })).filter(({ product }) => product)
+  // The backend refuses a line without a price, so the customer hears it before pressing the button
+  const unavailable = Boolean(priceData) && lines.some(({ item }) => priceData.prices[item.sku] === undefined)
   const totals = orderTotals(
     lines.map(({ item, variant }) => ({ amount: item.quantity, unitPrice: priceData?.prices[item.sku] ?? 0, vatRate: variant.vatRate })),
   )
@@ -326,7 +328,8 @@ export default function Checkout() {
           <Step number={5} title={t('checkout.overview')} state={state(4)}>
             <ul className="border-t border-slate-200">
               {lines.map(({ item, product, variant }) => {
-                const price = priceData?.prices[item.sku] ?? 0
+                const price = priceData?.prices[item.sku]
+                const amount = (value) => (priceData && price === undefined ? '–' : money(value))
                 return (
                   <li key={item.key} className="flex items-center gap-4 border-b border-slate-200 py-3">
                     <span className="size-14 shrink-0 overflow-hidden rounded-xl bg-ihle-mist">
@@ -346,11 +349,11 @@ export default function Checkout() {
                     </span>
                     <span className="shrink-0 text-right text-sm text-body">
                       <span className="block">
-                        {item.quantity} × {money(price)}
+                        {item.quantity} × {amount(price)}
                         <Star />
                       </span>
                       <span className="block font-bold text-heading">
-                        {money(price * item.quantity)}
+                        {amount(price * item.quantity)}
                         <Star />
                       </span>
                     </span>
@@ -419,14 +422,14 @@ export default function Checkout() {
               </label>
 
               <div className="mt-6 flex justify-end">
-                <button type="submit" className="auth-btn" disabled={sending || lines.length === 0}>
+                <button type="submit" className="auth-btn" disabled={sending || !priceData || unavailable || lines.length === 0}>
                   <RollText>{t(sending ? 'checkout.sending' : 'checkout.placeOrder')}</RollText>
                 </button>
               </div>
             </form>
-            {orderError && (
+            {(orderError || unavailable) && (
               <p className="mt-4 rounded-xl bg-[#fbeceb] px-4 py-3 text-sm text-[#b64558]" role="alert">
-                {orderError}
+                {orderError || t('checkout.errors.unavailableItems')}
               </p>
             )}
           </Step>

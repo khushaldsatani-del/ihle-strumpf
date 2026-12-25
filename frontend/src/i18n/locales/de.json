@@ -172,6 +172,7 @@
       "invalidItems": "Der Warenkorb enthält ungültige Positionen.",
       "orderedByMissing": "Bitte geben Sie den Namen des Bestellers bzw. Ihr Zeichen ein.",
       "unavailableItems": "Ein Artikel im Warenkorb ist nicht mehr verfügbar. Bitte prüfen Sie den Warenkorb.",
+      "tooManyItems": "Eine Bestellung kann höchstens 200 Positionen haben. Bitte teilen Sie den Warenkorb auf.",
       "invalidAddress": "Bitte prüfen Sie die Lieferadresse.",
       "notLoggedIn": "Ihre Anmeldung ist abgelaufen. Bitte melden Sie sich erneut an.",
       "offline": "Keine Verbindung zum Server. Bitte versuchen Sie es erneut.",

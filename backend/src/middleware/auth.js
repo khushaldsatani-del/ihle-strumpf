@@ -23,7 +23,7 @@ export function requireCustomer(req, res, next) {
   })
 }
 
-// Brake on password guessing: a few failed logins per key (account + client address), then a pause.
+// Brake on password guessing: a few failed logins per key (account + visitor, see loginKeys), then a pause.
 // Counted in the database (login_failures, migration 006), so all server instances and processes behind the load
 // balancer share one count; on a database without that table yet, each process counts in memory as before.
 const WINDOW_MS = 15 * 60 * 1000
@@ -109,4 +109,31 @@ export const loginLimiter = {
   blocked: (key, max = MAX_FAILURES) => limit('blocked', key, max),
   fail: (key) => limit('fail', key), // resolves to the new count
   reset: (key) => limit('reset', key),
+}
+
+// The visitor's own address. Behind Vercel req.ip is Vercel's address (shared by many customers), so it is the first
+// address of the forwarded chain. Someone calling this server directly can forge that one, but not req.ip:
+// every limit per visitor therefore needs a second, wider one per req.ip.
+export const visitor = (req) => String(req.headers['x-forwarded-for'] || req.ip).split(',')[0].trim()
+
+// Login limits of one account: few tries per visitor, so nobody can lock out a customer whose number they know,
+// and a wider limit per req.ip that also holds for forged visitor addresses
+const MAX_FAILURES_IP = 40
+const loginKeys = (account, req) => [
+  [`${account}:${visitor(req)}`, MAX_FAILURES],
+  [`${account}:ip:${req.ip}`, MAX_FAILURES_IP],
+]
+
+// Before a password is checked: false when there were too many wrong ones. The try is counted here, before the slow
+// check, so many guesses sent at the same moment can't slip through; the right password clears it (loginSucceeded).
+// account: 'customer:1234' or 'admin:name'
+export async function loginAllowed(account, req) {
+  const keys = loginKeys(account, req)
+  for (const [key, max] of keys) if (await loginLimiter.blocked(key, max)) return false
+  for (const [key, max] of keys) if ((await loginLimiter.fail(key)) > max) return false
+  return true
+}
+
+export async function loginSucceeded(account, req) {
+  for (const [key] of loginKeys(account, req)) await loginLimiter.reset(key)
 }

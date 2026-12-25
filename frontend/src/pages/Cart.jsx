@@ -81,7 +81,9 @@ export default function Cart() {
           <ul className="mt-8 border-t border-slate-200">
             {lines.map(({ item, product, variant }) => {
               const name = text.name(product)
-              const price = priceData?.prices[item.sku] ?? 0
+              const price = priceData?.prices[item.sku]
+              // an article without a price for this customer can't be ordered
+              const amount = (value) => (priceData && price === undefined ? '–' : money(value))
 
               return (
                 <li key={item.key} className="cart-line">
@@ -102,7 +104,7 @@ export default function Cart() {
                       </Link>
                     </h2>
                     <p className="mt-1 text-sm text-body">
-                      {colorLabel(variant.colorName, variant.color)} · {sizeLabel(variant.size)} · {money(price)}
+                      {colorLabel(variant.colorName, variant.color)} · {sizeLabel(variant.size)} · {amount(price)}
                       <Star />
                     </p>
 
@@ -125,7 +127,7 @@ export default function Cart() {
 
                   <div className="flex shrink-0 flex-col items-end justify-between gap-3">
                     <p className="text-base font-medium text-heading sm:text-lg">
-                      {money(price * item.quantity)}
+                      {amount(price * item.quantity)}
                       <Star />
                     </p>
                     <button type="button" className="cart-remove" aria-label={t('cart.remove', { name })} onClick={() => remove(item.key)}>

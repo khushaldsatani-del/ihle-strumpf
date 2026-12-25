@@ -1,4 +1,5 @@
-import { CheckCircle2, Download, MessageSquareText } from 'lucide-react'
+import { useState } from 'react'
+import { AlertTriangle, CheckCircle2, Download, MessageSquareText } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useParams } from 'react-router-dom'
 import ProductThumb from '../components/ProductThumb.jsx'
@@ -17,8 +18,8 @@ function AddressCard({ title, address }) {
     <div>
       <h3 className="text-xs font-semibold tracking-wider text-muted uppercase">{title}</h3>
       <address className="mt-2 text-sm leading-relaxed text-heading not-italic">
-        {addressLines(address).map((line) => (
-          <span key={line} className="block">
+        {addressLines(address).map((line, index) => (
+          <span key={index} className="block">
             {line}
           </span>
         ))}
@@ -31,6 +32,8 @@ export default function OrderDetail() {
   const { t } = useTranslation()
   const { orderNo } = useParams()
   const { orders, customersByNumber, variantsBySku, markExported } = useData()
+  const [busy, setBusy] = useState(false)
+  const [failed, setFailed] = useState(null) // text of the last action that didn't work
   const order = orders.find((entry) => entry.orderNo === orderNo)
   const back = { to: '/orders', label: t('orders.title') }
 
@@ -51,6 +54,20 @@ export default function OrderDetail() {
   // The backend builds the XML, exactly as NAV will receive it
   const downloadXml = () => download(`/admin/orders/${encodeURIComponent(order.orderNo)}/xml`, `${order.orderNo}.xml`)
 
+  // Runs a button's action once at a time and says why when it didn't work
+  const run = async (action) => {
+    setBusy(true)
+    setFailed(null)
+    try {
+      await action()
+    } catch (error) {
+      const reason = error.status === 401 ? 'notLoggedIn' : error.code === 'offline' ? 'offline' : 'generic'
+      setFailed(t(`orders.errors.${reason}`))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <>
       <PageHeader
@@ -59,12 +76,12 @@ export default function OrderDetail() {
         description={formatDateTime(order.date)}
         actions={
           <>
-            <button type="button" className="btn btn-secondary" onClick={downloadXml}>
+            <button type="button" className="btn btn-secondary" disabled={busy} onClick={() => run(downloadXml)}>
               <Download size={16} aria-hidden="true" />
               {t('orders.downloadXml')}
             </button>
             {order.status === 'new' && (
-              <button type="button" className="btn btn-primary" onClick={() => markExported(order.orderNo)}>
+              <button type="button" className="btn btn-primary" disabled={busy} onClick={() => run(() => markExported(order.orderNo))}>
                 <CheckCircle2 size={16} aria-hidden="true" />
                 {t('orders.markExported')}
               </button>
@@ -72,6 +89,13 @@ export default function OrderDetail() {
           </>
         }
       />
+
+      {failed && (
+        <p className="mb-4 flex items-start gap-2 rounded-xl bg-red-50 px-4 py-3 text-sm text-danger" role="alert">
+          <AlertTriangle size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
+          {failed}
+        </p>
+      )}
 
       {/* The order lines need the full width until very wide screens; the customer cards sit below them */}
       <div className="grid gap-4 2xl:grid-cols-3">
@@ -93,10 +117,11 @@ export default function OrderDetail() {
                 </tr>
               </thead>
               <tbody>
-                {order.items.map((item) => {
+                {order.items.map((item, index) => {
                   const match = variantsBySku.get(item.sku)
                   return (
-                    <tr key={item.sku}>
+                    // an article can be in the order several times, with different Kommissionen
+                    <tr key={index}>
                       <td className="min-w-60">
                         <div className="flex items-center gap-3">
                           <ProductThumb photo={match && colorPhoto(match.product, match.variant.color)} size="size-10" />

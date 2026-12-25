@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { query, transaction } from '../../config/db.js'
-import { loginLimiter, requireCustomer } from '../../middleware/auth.js'
+import { loginAllowed, loginSucceeded, requireCustomer } from '../../middleware/auth.js'
 import { checkPassword } from '../../utils/passwords.js'
 import { bcryptCompare, bcryptHash } from '../../utils/passwordThreads.js'
 import { CUSTOMER_COOKIE, cookieOptions } from '../../utils/session.js'
@@ -17,6 +17,10 @@ const priceColumn = (priceGroup) => PRICE_COLUMN[priceGroup] || 'price'
 
 // Categories NAV blocks completely ("gesperrt" in Stammdaten.xlsx)
 const BLOCKED_CATEGORIES = ['BUSINESS S']
+
+// What a customer may see the price of and order, the same as the catalogue shows: not blocked, no blocked category, and a
+// price above 0 – also in the customer's own price column. v = variants, p = products; $1 = BLOCKED_CATEGORIES
+const orderable = (column) => `NOT v.blocked AND NOT p.blocked AND NOT (p.category = ANY($1)) AND v.price > 0 AND v.${column} > 0`
 
 // Shown in the shop: not blocked, at least one uploaded photo, and only SKUs that are sellable
 // (not blocked, price above 0 – price 0 marks NAV-internal entries)
@@ -140,18 +144,15 @@ export const toUser = (row) => ({
 router.post('/login', async (req, res) => {
   const number = String(req.body?.customerNumber || '').trim()
   const password = String(req.body?.password || '')
-  const key = `customer:${number}:${req.ip}`
-  if (await loginLimiter.blocked(key)) return res.status(429).json({ error: 'tooManyAttempts' })
+  const account = `customer:${number}`
+  if (!(await loginAllowed(account, req))) return res.status(429).json({ error: 'tooManyAttempts' })
 
   const customer = number && (await loadCustomer(number))
   // Same answer for an unknown number, no shop access yet, or a wrong password
   // always a full password check, also for unknown numbers (same response time either way)
   const ok = await checkPassword(password, customer?.password_hash)
-  if (!ok) {
-    await loginLimiter.fail(key)
-    return res.status(401).json({ error: 'wrongCredentials' })
-  }
-  await loginLimiter.reset(key)
+  if (!ok) return res.status(401).json({ error: 'wrongCredentials' })
+  await loginSucceeded(account, req)
   // blocked by Ihle in the admin panel (said only after the right password)
   if (customer.access_blocked) return res.status(403).json({ error: 'blocked' })
   startSession(res, customer)
@@ -174,19 +175,16 @@ router.get('/me', requireCustomer, async (req, res) => {
 router.post('/password', requireCustomer, async (req, res) => {
   const currentPassword = String(req.body?.currentPassword || '')
   const newPassword = String(req.body?.newPassword || '')
-  const key = `customer:${req.customer.number}:${req.ip}`
-  if (await loginLimiter.blocked(key)) return res.status(429).json({ error: 'tooManyAttempts' })
+  const account = `customer:${req.customer.number}`
   if (newPassword.length < 8 || newPassword.length > 200) return res.status(400).json({ error: 'passwordTooShort' })
 
   const customer = await sessionCustomer(req)
   if (!customer) return res.status(401).json({ error: 'notLoggedIn' })
-  if (!(await bcryptCompare(currentPassword, customer.password_hash))) {
-    await loginLimiter.fail(key)
-    return res.status(400).json({ error: 'wrongPassword' })
-  }
+  if (!(await loginAllowed(account, req))) return res.status(429).json({ error: 'tooManyAttempts' })
+  if (!(await bcryptCompare(currentPassword, customer.password_hash))) return res.status(400).json({ error: 'wrongPassword' })
+  await loginSucceeded(account, req)
   if (await bcryptCompare(newPassword, customer.password_hash)) return res.status(400).json({ error: 'samePassword' })
 
-  await loginLimiter.reset(key)
   const { rows } = await query('UPDATE customers SET password_hash = $2, updated_at = now() WHERE number = $1 RETURNING *', [
     customer.number,
     await bcryptHash(newPassword),
@@ -202,7 +200,10 @@ router.get('/prices', requireCustomer, async (req, res) => {
   const column = priceColumn(customer.price_group)
   // the same list for everyone in a price group, so it's cached per column (Price / Price2)
   const body = await cached(`prices:${column}`, async () => {
-    const { rows } = await query(`SELECT sku, ${column} AS price FROM variants WHERE NOT blocked AND price > 0`)
+    const { rows } = await query(
+      `SELECT v.sku, v.${column} AS price FROM variants v JOIN products p ON p.article_no = v.article_no WHERE ${orderable(column)}`,
+      [BLOCKED_CATEGORIES],
+    )
     return { currency: 'EUR', prices: Object.fromEntries(rows.map((row) => [row.sku, Number(row.price)])) }
   })
   res.set('Cache-Control', 'private, no-store')
@@ -261,6 +262,9 @@ router.get('/orders', requireCustomer, async (req, res) => {
 
 const clean = (value, max) => String(value ?? '').trim().slice(0, max)
 
+// Most lines one order can have
+const MAX_ORDER_LINES = 200
+
 // Longest "Anmerkung zur Lieferung" (delivery note) a customer can write
 export const DELIVERY_NOTE_MAX = 250
 
@@ -290,7 +294,9 @@ router.post('/orders', requireCustomer, async (req, res) => {
   const customer = await sessionCustomer(req)
   if (!customer) return res.status(401).json({ error: 'notLoggedIn' })
 
-  const items = Array.isArray(req.body?.items) ? req.body.items.slice(0, 200) : []
+  const items = Array.isArray(req.body?.items) ? req.body.items : []
+  // refused as a whole: leaving out lines without a word would be a wrong order
+  if (items.length > MAX_ORDER_LINES) return res.status(400).json({ error: 'tooManyItems' })
   const lines = items.map((item) => ({
     sku: clean(item?.sku, 40),
     amount: Math.min(Math.max(Number.parseInt(item?.quantity, 10) || 0, 0), 999),
@@ -304,8 +310,8 @@ router.post('/orders', requireCustomer, async (req, res) => {
   const column = priceColumn(customer.price_group)
   const { rows: prices } = await query(
     `SELECT v.sku, v.${column} AS price, v.vat FROM variants v JOIN products p ON p.article_no = v.article_no
-      WHERE v.sku = ANY($1) AND NOT v.blocked AND v.price > 0 AND NOT p.blocked`,
-    [lines.map((line) => line.sku)],
+      WHERE v.sku = ANY($2) AND ${orderable(column)}`,
+    [BLOCKED_CATEGORIES, lines.map((line) => line.sku)],
   )
   const priceBySku = new Map(prices.map((row) => [row.sku, Number(row.price)]))
   const vatBySku = new Map(prices.map((row) => [row.sku, vatRate(row.vat)]))

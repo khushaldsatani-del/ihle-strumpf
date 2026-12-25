@@ -99,7 +99,7 @@ describe('orders', () => {
     const order = await call('/api/shop/orders', {
       method: 'POST',
       cookie,
-      body: { items: [{ sku, quantity: 2, commission: 'ZZTEST', unitPrice: 0.01, price: 0 }], delivery: { type: 'billing' } },
+      body: { orderedBy: 'ZZTEST', items: [{ sku, quantity: 2, commission: 'ZZTEST', unitPrice: 0.01, price: 0 }], delivery: { type: 'billing' } },
     })
     assert.equal(order.status, 201)
     assert.equal(order.data.lineSum, Math.round(priceData.prices[sku] * 2 * 100) / 100)
@@ -109,19 +109,34 @@ describe('orders', () => {
 
   it('rejects empty, negative, unknown and blocked lines', async () => {
     const cookie = await customerLogin()
-    const post = (items) => call('/api/shop/orders', { method: 'POST', cookie, body: { items, delivery: { type: 'billing' } } })
+    const post = (items) => call('/api/shop/orders', { method: 'POST', cookie, body: { orderedBy: 'ZZTEST', items, delivery: { type: 'billing' } } })
     assert.equal((await post([])).status, 400)
     assert.equal((await post([{ sku: '40 000 001 12', quantity: 0 }])).status, 400)
     assert.equal((await post([{ sku: '40 000 001 12', quantity: -5 }])).status, 400)
     assert.equal((await post([{ sku: 'NOPE', quantity: 1 }])).status, 400)
     assert.equal((await post([{ sku: "40 000 001 12' OR '1'='1", quantity: 1 }])).status, 400)
-    assert.equal((await call('/api/shop/orders', { method: 'POST', body: { items: [{ sku: '40 000 001 12', quantity: 1 }] } })).status, 401)
+    assert.equal((await call('/api/shop/orders', { method: 'POST', body: { orderedBy: 'ZZTEST', items: [{ sku: '40 000 001 12', quantity: 1 }] } })).status, 401)
+  })
+
+  it('refuses an order with more than 200 lines instead of leaving lines out', async () => {
+    const cookie = await customerLogin()
+    const items = Array.from({ length: 201 }, () => ({ sku: '40 000 001 12', quantity: 1 }))
+    const order = await call('/api/shop/orders', { method: 'POST', cookie, body: { orderedBy: 'ZZTEST', items } })
+    assert.equal(order.status, 400)
+    assert.equal(order.data.error, 'tooManyItems')
+  })
+
+  it('has a price exactly for the articles the catalogue shows', async () => {
+    const { prices } = (await call('/api/shop/prices', { cookie: await customerLogin() })).data
+    const shown = new Set((await call('/api/shop/products?photos=optional')).data.products.flatMap((product) => product.variants.map((variant) => variant.sku)))
+    assert.deepEqual(Object.keys(prices).filter((sku) => !shown.has(sku)), [])
+    assert.ok(Object.values(prices).every((price) => price > 0))
   })
 
   it('caps the quantity per line at 999', async () => {
     const cookie = await customerLogin()
     const { data: priceData } = await call('/api/shop/prices', { cookie })
-    const order = await call('/api/shop/orders', { method: 'POST', cookie, body: { items: [{ sku: '40 000 001 12', quantity: 100000 }], delivery: { type: 'billing' } } })
+    const order = await call('/api/shop/orders', { method: 'POST', cookie, body: { orderedBy: 'ZZTEST', items: [{ sku: '40 000 001 12', quantity: 100000 }], delivery: { type: 'billing' } } })
     assert.equal(order.status, 201)
     assert.equal(order.data.lineSum, Math.round(priceData.prices['40 000 001 12'] * 999 * 100) / 100)
   })
@@ -132,6 +147,7 @@ describe('orders', () => {
       method: 'POST',
       cookie,
       body: {
+        orderedBy: 'ZZTEST',
         items: [{ sku: '40 000 001 12', quantity: 1, commission: 'Frau 😀 <b>Müller</b>\u0001' }],
         delivery: { type: 'billing' },
         receiptNo: 'ZZTEST & Söhne <GmbH>',
@@ -148,7 +164,7 @@ describe('orders', () => {
 
   it('no longer accepts addresses typed in at checkout, only the billing or a saved delivery address', async () => {
     const cookie = await customerLogin()
-    const post = (delivery) => call('/api/shop/orders', { method: 'POST', cookie, body: { items: [{ sku: '40 000 001 12', quantity: 1 }], delivery } })
+    const post = (delivery) => call('/api/shop/orders', { method: 'POST', cookie, body: { orderedBy: 'ZZTEST', items: [{ sku: '40 000 001 12', quantity: 1 }], delivery } })
     const typed = await post({ type: 'new', address: { company: 'ZZTEST', street: 'Weg 1', zip: '01234', city: 'Ort', country: 'DE' } })
     assert.equal(typed.status, 400)
     assert.equal(typed.data.error, 'invalidAddress')
@@ -162,7 +178,7 @@ describe('orders', () => {
     const order = await call('/api/shop/orders', {
       method: 'POST',
       cookie,
-      body: { items: [{ sku: '40 000 001 12', quantity: 2 }], delivery: { type: 'billing' }, deliveryNote: note },
+      body: { orderedBy: 'ZZTEST', items: [{ sku: '40 000 001 12', quantity: 2 }], delivery: { type: 'billing' }, deliveryNote: note },
     })
     assert.equal(order.status, 201)
     const expected = note.trim().slice(0, 250)
@@ -175,14 +191,14 @@ describe('orders', () => {
     assert.equal(admin.deliveryNote, expected)
     assert.equal(admin.items[0].vatRate, 19)
 
-    const plain = await call('/api/shop/orders', { method: 'POST', cookie, body: { items: [{ sku: '40 000 001 12', quantity: 1 }] } })
+    const plain = await call('/api/shop/orders', { method: 'POST', cookie, body: { orderedBy: 'ZZTEST', items: [{ sku: '40 000 001 12', quantity: 1 }] } })
     const withoutNote = (await call('/api/shop/orders', { cookie })).data.orders.find((entry) => entry.orderNo === plain.data.orderNo)
     assert.equal(withoutNote.deliveryNote, '', 'no note is an empty text, not null')
 
     const odd = await call('/api/shop/orders', {
       method: 'POST',
       cookie,
-      body: { items: [{ sku: '40 000 001 12', quantity: 1 }], deliveryNote: { evil: true } },
+      body: { orderedBy: 'ZZTEST', items: [{ sku: '40 000 001 12', quantity: 1 }], deliveryNote: { evil: true } },
     })
     assert.equal(odd.status, 201)
     const oddOrder = (await call('/api/shop/orders', { cookie })).data.orders.find((entry) => entry.orderNo === odd.data.orderNo)
@@ -249,7 +265,7 @@ describe('security basics', () => {
     const order = await call('/api/shop/orders', {
       method: 'POST',
       cookie,
-      body: { items: [{ sku: '40 000 001 12', quantity: 1, commission: 'ZZTEST' }], delivery: { type: 'billing' }, deliveryNote: 'ZZTEST \u0000' },
+      body: { orderedBy: 'ZZTEST', items: [{ sku: '40 000 001 12', quantity: 1, commission: 'ZZTEST' }], delivery: { type: 'billing' }, deliveryNote: 'ZZTEST \u0000' },
     })
     assert.equal(order.status, 400)
     assert.equal((await call('/api/health')).status, 200)

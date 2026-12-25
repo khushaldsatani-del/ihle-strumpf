@@ -6,7 +6,8 @@ import { dealerQuery, toDealers } from './dealersInput.js'
 // The dealers come live from the old website's dealer service (its browser script can't be called from the shop,
 // so the backend asks for the shop). Nothing is stored apart from a short memory cache.
 
-const SOURCE = 'https://www.ihle-strumpf.de/haendlersuche/address_api.php'
+// DEALER_API_URL: the service's new address once www.ihle-strumpf.de shows this shop (e.g. on alt.ihle-strumpf.de)
+const SOURCE = process.env.DEALER_API_URL || 'https://www.ihle-strumpf.de/haendlersuche/address_api.php'
 const TIMEOUT_MS = 8000
 
 // Same place and radius again (people often search twice): answered from memory for 10 minutes

@@ -180,6 +180,7 @@
       "invalidItems": "Košík obsahuje neplatné řádky.",
       "orderedByMissing": "Zadejte prosím jméno objednatele nebo vaši značku.",
       "unavailableItems": "Položka ve vašem košíku již není k dispozici. Zkontrolujte prosím košík.",
+      "tooManyItems": "Objednávka může mít nejvýše 200 položek. Rozdělte prosím košík na více objednávek.",
       "invalidAddress": "Zkontrolujte prosím dodací adresu.",
       "notLoggedIn": "Vaše přihlášení vypršelo. Přihlaste se prosím znovu.",
       "offline": "Žádné spojení se serverem. Zkuste to prosím znovu.",

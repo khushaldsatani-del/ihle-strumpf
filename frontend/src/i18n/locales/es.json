@@ -172,6 +172,7 @@
       "invalidItems": "El carrito contiene líneas no válidas.",
       "orderedByMissing": "Indique el nombre del solicitante o su referencia.",
       "unavailableItems": "Un artículo de tu carrito ya no está disponible. Revisa tu carrito.",
+      "tooManyItems": "Un pedido puede tener como máximo 200 líneas. Divida la cesta en varios pedidos.",
       "invalidAddress": "Revisa la dirección de entrega.",
       "notLoggedIn": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
       "offline": "Sin conexión con el servidor. Inténtalo de nuevo.",

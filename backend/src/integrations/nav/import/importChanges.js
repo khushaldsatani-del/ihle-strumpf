@@ -73,23 +73,35 @@ export function productChanges(current, next) {
 
 const ADDRESS_FIELDS = ['company', 'firstName', 'lastName', 'street', 'postcode', 'city', 'country', 'phone']
 const addressText = (address) =>
-  address ? [[address.firstName, address.lastName].filter(Boolean).join(' '), address.street, `${text(address.postcode)} ${text(address.city)}`.trim(), address.country].filter(Boolean).join(', ') : ''
+  address ? [address.company, [address.firstName, address.lastName].filter(Boolean).join(' '), address.street, `${text(address.postcode)} ${text(address.city)}`.trim(), address.country, address.phone].filter(Boolean).join(', ') : ''
 
-// current: the stored customer row (email, price_group, payment_code, billing, shipping_addresses); next: the parsed record
+// Customer fields compared one to one (stored column → field of the parsed record → name in the history)
+const CUSTOMER_FIELDS = [
+  ['email', 'email', 'email'],
+  ['price_group', 'priceGroup', 'priceGroup'],
+  ['customer_group', 'group', 'customerGroup'],
+  ['payment_code', 'paymentCode', 'paymentCode'],
+  ['payment_method', 'paymentMethod', 'paymentMethod'],
+  ['shipping_agent', 'shippingAgent', 'shippingAgent'],
+]
+
+// current: the stored customer row; next: the parsed record. Addresses are compared field by field, so the order of the
+// fields inside the stored address makes no difference.
 export function customerChanges(current, next) {
   const lines = []
-  if (!sameText(current.email, next.email)) lines.push({ field: 'email', from: text(current.email), to: text(next.email) })
-  if (!sameText(current.price_group, next.priceGroup)) lines.push({ field: 'priceGroup', from: text(current.price_group), to: text(next.priceGroup) })
-  if (!sameText(current.payment_code, next.paymentCode)) lines.push({ field: 'paymentCode', from: text(current.payment_code), to: text(next.paymentCode) })
+  for (const [column, key, field] of CUSTOMER_FIELDS) {
+    if (!sameText(current[column], next[key])) lines.push({ field, from: text(current[column]), to: text(next[key]) })
+  }
   for (const field of ADDRESS_FIELDS) {
     if (!sameText(current.billing?.[field], next.billing[field])) lines.push({ field: 'billing', part: field, from: text(current.billing?.[field]), to: text(next.billing[field]) })
   }
   const oldShipping = current.shipping_addresses || []
   const count = Math.max(oldShipping.length, next.shippingAddresses.length)
   for (let index = 0; index < count; index += 1) {
-    const from = addressText(oldShipping[index])
-    const to = addressText(next.shippingAddresses[index])
-    if (from !== to) lines.push({ field: 'shippingAddresses', part: String(index + 1), from, to })
+    const from = oldShipping[index]
+    const to = next.shippingAddresses[index]
+    const same = from && to && ADDRESS_FIELDS.every((field) => sameText(from[field], to[field]))
+    if (!same) lines.push({ field: 'shippingAddresses', part: String(index + 1), from: addressText(from), to: addressText(to) })
   }
   return lines
 }

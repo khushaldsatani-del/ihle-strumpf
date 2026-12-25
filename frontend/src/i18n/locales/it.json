@@ -172,6 +172,7 @@
       "invalidItems": "Il carrello contiene righe non valide.",
       "orderedByMissing": "Inserite il nome del committente o il vostro riferimento.",
       "unavailableItems": "Un articolo del carrello non è più disponibile. Controlla il carrello.",
+      "tooManyItems": "Un ordine può contenere al massimo 200 righe. Suddivida il carrello in più ordini.",
       "invalidAddress": "Controlla l’indirizzo di consegna.",
       "notLoggedIn": "La sessione è scaduta. Accedi di nuovo.",
       "offline": "Nessuna connessione al server. Riprova.",

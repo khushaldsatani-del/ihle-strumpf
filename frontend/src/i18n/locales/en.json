@@ -172,6 +172,7 @@
       "invalidItems": "The cart contains invalid lines.",
       "orderedByMissing": "Please enter the name of the person ordering or your reference.",
       "unavailableItems": "An item in your cart is no longer available. Please check your cart.",
+      "tooManyItems": "An order can have at most 200 items. Please split your cart.",
       "invalidAddress": "Please check the delivery address.",
       "notLoggedIn": "Your login has expired. Please log in again.",
       "offline": "No connection to the server. Please try again.",

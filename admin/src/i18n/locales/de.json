@@ -102,7 +102,12 @@
     "deliveryNote": "Anmerkung zur Lieferung",
     "hasDeliveryNote": "Mit Anmerkung zur Lieferung",
     "empty": "Noch keine Bestellungen",
-    "emptyText": "Sobald Kunden im Shop bestellen, erscheinen ihre Bestellungen hier."
+    "emptyText": "Sobald Kunden im Shop bestellen, erscheinen ihre Bestellungen hier.",
+    "errors": {
+      "notLoggedIn": "Ihre Sitzung ist abgelaufen. Bitte neu anmelden.",
+      "offline": "Der Server ist nicht erreichbar. Bitte erneut versuchen.",
+      "generic": "Das hat nicht geklappt. Bitte erneut versuchen."
+    }
   },
   "customers": {
     "title": "Kunden",
@@ -402,14 +407,19 @@
       "application": "Anwendung",
       "circumference": "Umfang",
       "remark": "Bemerkung",
-      "noVisibleChange": "Keine sichtbare Änderung (nur intern anders gespeichert)"
+      "noVisibleChange": "Keine sichtbare Änderung (nur intern anders gespeichert)",
+      "customerGroup": "Kundengruppe",
+      "paymentMethod": "Zahlungsform",
+      "shippingAgent": "Zusteller"
     },
     "errorKinds": {
       "invalidSku": "SKU-Format falsch",
       "missingPrice": "Preis fehlt",
       "missingBilling": "Rechnungsadresse fehlt",
       "missingNumber": "Kundennummer fehlt",
-      "missingCode": "Code fehlt"
+      "missingCode": "Code fehlt",
+      "duplicateSku": "SKU doppelt",
+      "duplicateNumber": "Kunde doppelt"
     },
     "addressParts": {
       "company": "Firma",
@@ -433,7 +443,9 @@
       "missingCode": "Eintrag ohne lesbaren Code – übersprungen.",
       "noFile": "Keine Datei empfangen.",
       "serverError": "Die Datei konnte gerade nicht verarbeitet werden. Bitte erneut versuchen.",
-      "offline": "Der Server ist nicht erreichbar."
+      "offline": "Der Server ist nicht erreichbar.",
+      "duplicateSku": "SKU kommt in der Datei mehrfach vor – der letzte Eintrag gilt.",
+      "duplicateNumber": "Kundennummer kommt in der Datei mehrfach vor – der letzte Eintrag gilt."
     },
     "change": "Änderung",
     "code": "Code",

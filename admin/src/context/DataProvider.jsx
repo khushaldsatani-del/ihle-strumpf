@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import LoadingScreen from '../components/LoadingScreen.jsx'
 import { api, apiWithProgress } from '../utils/api.js'
 import { DONE_HOLD_MS, SCREEN_DELAY_MS } from '../utils/boot.js'
@@ -16,8 +16,8 @@ export default function DataProvider({ children }) {
   // The first load continues the start screen where the session check left it (or starts at 0 after the login
   // form). Until the first byte arrives the server is still querying (eased, a quarter of the rest), then the bar
   // follows the bytes received up to 100 %.
-  const start = useRef(boot.step === 'done' ? { percent: 0, at: Date.now() } : { percent: boot.percent, at: boot.startedAt })
-  const [progress, setProgress] = useState({ percent: start.current.percent, step: 'data', loaded: 0, total: 0 })
+  const [start] = useState(() => (boot.step === 'done' ? { percent: 0, at: Date.now() } : { percent: boot.percent, at: boot.startedAt }))
+  const [progress, setProgress] = useState({ percent: start.percent, step: 'data', loaded: 0, total: 0 })
 
   const load = useCallback(
     (onProgress) =>
@@ -46,7 +46,7 @@ export default function DataProvider({ children }) {
   useEffect(() => {
     let active = true
     let hold
-    const from = start.current.percent
+    const from = start.percent
     const span = 100 - from
     const opened = Date.now()
     let received = false
@@ -68,7 +68,7 @@ export default function DataProvider({ children }) {
       clearInterval(waiting)
       if (!active) return
       // a shown screen holds 100 % for a moment; a fast start (screen not faded in yet) goes straight on
-      if (!outcome.result || Date.now() - start.current.at < SCREEN_DELAY_MS) return apply(outcome)
+      if (!outcome.result || Date.now() - start.at < SCREEN_DELAY_MS) return apply(outcome)
       setProgress((current) => ({ ...current, percent: 100, step: 'done' }))
       hold = setTimeout(() => active && apply(outcome), DONE_HOLD_MS)
     })
@@ -77,7 +77,7 @@ export default function DataProvider({ children }) {
       clearInterval(waiting)
       clearTimeout(hold)
     }
-  }, [load, apply])
+  }, [load, apply, start])
 
   const markExported = useCallback(
     async (orderNo) => {
@@ -96,6 +96,6 @@ export default function DataProvider({ children }) {
     return { ...data, status, customersByNumber, variantsBySku, reload, markExported }
   }, [data, status, reload, markExported])
 
-  if (status === 'loading') return <LoadingScreen {...progress} startedAt={start.current.at} />
+  if (status === 'loading') return <LoadingScreen {...progress} startedAt={start.at} />
   return <DataContext.Provider value={value}>{children}</DataContext.Provider>
 }

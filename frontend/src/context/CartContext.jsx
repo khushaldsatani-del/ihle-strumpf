@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { useAuth } from './AuthContext.jsx'
 
 const CartContext = createContext({ items: [], count: 0, add: () => {}, update: () => {}, remove: () => {}, clear: () => {} })
@@ -31,31 +31,30 @@ const lineKey = ({ sku, commission }) => [sku, commission.trim().toLowerCase()].
 function CartStore({ children }) {
   const [items, setItems] = useState(readStoredCart)
 
-  const value = useMemo(() => {
-    const save = (next) => {
-      setItems(next)
-      storeCart(next)
-    }
+  useEffect(() => storeCart(items), [items])
 
-    return {
+  // Every change starts from the newest cart, not from the one on screen: several changes in one go
+  // ("order again" adds many lines at once) would otherwise overwrite each other
+  const value = useMemo(
+    () => ({
       items,
       // number of positions in the cart (not the sum of the quantities): 5 of one product and 1 of another = 2
       count: items.length,
       // line: { sku, productId, commission, quantity }
       add: (line) => {
         const key = lineKey(line)
-        const existing = items.find((item) => item.key === key)
-        save(
-          existing
-            ? items.map((item) => (item.key === key ? { ...item, quantity: Math.min(item.quantity + line.quantity, 999) } : item))
-            : [...items, { ...line, commission: line.commission.trim(), key }],
+        setItems((current) =>
+          current.some((item) => item.key === key)
+            ? current.map((item) => (item.key === key ? { ...item, quantity: Math.min(item.quantity + line.quantity, 999) } : item))
+            : [...current, { ...line, commission: line.commission.trim(), key }],
         )
       },
-      update: (key, patch) => save(items.map((item) => (item.key === key ? { ...item, ...patch } : item))),
-      remove: (key) => save(items.filter((item) => item.key !== key)),
-      clear: () => save([]),
-    }
-  }, [items])
+      update: (key, patch) => setItems((current) => current.map((item) => (item.key === key ? { ...item, ...patch } : item))),
+      remove: (key) => setItems((current) => current.filter((item) => item.key !== key)),
+      clear: () => setItems([]),
+    }),
+    [items],
+  )
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

@@ -172,6 +172,7 @@
       "invalidItems": "Le panier contient des lignes non valides.",
       "orderedByMissing": "Veuillez indiquer le nom du donneur d’ordre ou votre référence.",
       "unavailableItems": "Un article de votre panier n’est plus disponible. Veuillez vérifier votre panier.",
+      "tooManyItems": "Une commande peut contenir au maximum 200 lignes. Veuillez répartir votre panier.",
       "invalidAddress": "Veuillez vérifier l’adresse de livraison.",
       "notLoggedIn": "Votre session a expiré. Veuillez vous reconnecter.",
       "offline": "Pas de connexion au serveur. Veuillez réessayer.",

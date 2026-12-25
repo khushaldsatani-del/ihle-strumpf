@@ -1,15 +1,13 @@
 import { query, transaction } from '../../../config/db.js'
 import { photoName } from '../../../modules/photos/photoService.js'
-import { describeChanges } from './importChanges.js'
+import { customerChanges, describeChanges, productChanges } from './importChanges.js'
 import { parseNavXml } from './parseNavXml.js'
 
 // Import of a NAV file: preview (what would change) and apply (save it). Both start from the same file,
 // so the admin's "confirm" sends the file again; nothing is kept between the two requests.
 // Rules: SKUs and pictures in the file are added or updated, never deleted (a partial file loses nothing);
+// a record counts as changed exactly when importChanges.js finds a difference to show in the history;
 // an article is blocked only when all of its SKUs are blocked. The same holds for the code lists (categories, groups).
-
-const variantKey = (variant) =>
-  `${variant.sku}|${variant.price}|${variant.price2}|${variant.blocked}|${variant.size}|${variant.color}|${variant.colorName}`
 
 async function loadProducts(articleNos) {
   const { rows } = await query(
@@ -25,45 +23,14 @@ async function loadProducts(articleNos) {
   return new Map(rows.map((row) => [row.article_no, row]))
 }
 
-// Same translations, whatever the key order: { de: {…}, en: {…}, fr: {…} } compared language by language and
-// field by field (name, description and the product details material, application, circumference, remark)
-const TRANSLATION_FIELDS = ['name', 'description', 'material', 'application', 'circumference', 'remark']
-const sameTranslations = (a = {}, b = {}) => {
-  const keys = new Set([...Object.keys(a), ...Object.keys(b)])
-  return [...keys].every((key) => TRANSLATION_FIELDS.every((field) => (a[key]?.[field] || '') === (b[key]?.[field] || '')))
-}
-
-function productChanged(current, next) {
-  if (
-    current.name !== next.name ||
-    current.description !== next.description ||
-    current.category !== next.category ||
-    current.product_group !== next.productGroup ||
-    current.material !== next.material ||
-    current.unit !== next.unit ||
-    // pictures are only ever added, so a new name in the file is a change
-    next.pictures.some((file) => !current.pictures.includes(file)) ||
-    // a file without <Translations> (NAV's older export) changes nothing about them
-    (Object.keys(next.translations || {}).length > 0 && !sameTranslations(current.translations, next.translations))
-  )
-    return true
-  const stored = new Map(current.variants.map((variant) => [variant.sku, variantKey({ ...variant, price: Number(variant.price), price2: Number(variant.price2) })]))
-  return next.variants.some((variant) => stored.get(variant.sku) !== variantKey(variant))
-}
-
 async function loadCustomers(numbers) {
   const { rows } = await query(
-    'SELECT number, email, price_group, payment_code, billing, shipping_addresses FROM customers WHERE number = ANY($1)',
+    `SELECT number, email, price_group, customer_group, payment_code, payment_method, shipping_agent, billing, shipping_addresses
+       FROM customers WHERE number = ANY($1)`,
     [numbers],
   )
   return new Map(rows.map((row) => [row.number, row]))
 }
-
-const customerKey = (customer) =>
-  JSON.stringify([customer.email, customer.priceGroup, customer.paymentCode, customer.billing, customer.shippingAddresses])
-
-const storedCustomerKey = (row) =>
-  JSON.stringify([row.email, row.price_group, row.payment_code, row.billing, row.shipping_addresses])
 
 // Code lists: the file type → the kind stored in nav_codes
 const CODE_KINDS = { categories: 'category', groups: 'group' }
@@ -95,7 +62,7 @@ export async function previewImport(xml, { details = false } = {}) {
     for (const record of parsed.records) {
       const current = existing.get(record.articleNo)
       if (!current) diff.created.push(record)
-      else if (productChanged(current, record)) diff.updated.push(record)
+      else if (productChanges(current, record).length) diff.updated.push(record)
       else diff.unchanged.push(record)
     }
   } else if (CODE_KINDS[parsed.type]) {
@@ -110,7 +77,7 @@ export async function previewImport(xml, { details = false } = {}) {
     for (const record of parsed.records) {
       const current = existing.get(record.number)
       if (!current) diff.created.push(record)
-      else if (storedCustomerKey(current) !== customerKey(record)) diff.updated.push(record)
+      else if (customerChanges(current, record).length) diff.updated.push(record)
       else diff.unchanged.push(record)
     }
   }
