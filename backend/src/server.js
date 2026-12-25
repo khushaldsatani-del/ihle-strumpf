@@ -50,10 +50,15 @@ function startPrimary() {
 }
 
 async function startServer() {
-  const [{ default: app }, { pool }] = await Promise.all([import('./app.js'), import('./config/db.js')])
+  const [{ default: app }, { pool }, { startMailQueue, stopMailQueue }] = await Promise.all([
+    import('./app.js'),
+    import('./config/db.js'),
+    import('./modules/authentication/mailQueue.js'),
+  ])
   const server = app.listen(PORT, () => {
     if (cluster.isPrimary) console.log(`Ihle backend on http://localhost:${PORT}`)
   })
+  startMailQueue()
   // Keep idle connections from a load balancer or proxy open longer than they do (they reuse connections for up
   // to about a minute); otherwise Node could close one just as the proxy sends the next request on it
   server.keepAliveTimeout = 65_000
@@ -64,9 +69,11 @@ async function startServer() {
     if (stopping) return
     stopping = true
     startDraining()
+    const mailsDone = stopMailQueue() // the emails being sent right now are finished first
     setTimeout(() => {
       // no new connections; running requests finish (idle keep-alive connections are closed by close())
       server.close(async () => {
+        await mailsDone
         await pool.end().catch(() => {})
         process.exit(0)
       })

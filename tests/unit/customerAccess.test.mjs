@@ -5,6 +5,7 @@ import { test } from 'node:test'
 process.env.DATABASE_URL ??= 'postgres://nobody@localhost:1/none'
 process.env.SESSION_SECRET ??= 'x'.repeat(40)
 const { firstEmail, maskEmail } = await import('../../backend/src/modules/authentication/passwordLinks.js')
+const { afterFailure, errorCode } = await import('../../backend/src/modules/authentication/mailQueue.js')
 const { accessMail } = await import('../../backend/src/modules/authentication/accessMail.js')
 const { passwordMark } = await import('../../backend/src/utils/session.js')
 
@@ -35,4 +36,17 @@ test('email text: link and number in every language, unknown languages in German
 test('login mark changes with the password', () => {
   assert.equal(passwordMark('a'), passwordMark('a'))
   assert.notEqual(passwordMark('a'), passwordMark('b'))
+})
+
+test('mail queue: a problem of one email is tried again a few times, then given up', () => {
+  const tries = [1, 2, 3, 4, 5].map((attempts) => afterFailure({ code: 'EENVELOPE', attempts, ageMs: 0 }))
+  assert.deepEqual(tries.map((next) => next.minutes), [1, 5, 15, 60, undefined])
+  assert.deepEqual(tries.map((next) => next.status), ['waiting', 'waiting', 'waiting', 'waiting', 'failed'])
+})
+
+test('mail queue: a problem of the mail server never uses up attempts, but nothing waits longer than a day', () => {
+  assert.deepEqual(afterFailure({ code: 'ETIMEDOUT', attempts: 50, ageMs: 23 * 3600_000 }), { status: 'waiting', serverProblem: true })
+  assert.equal(errorCode({ code: 'EENVELOPE', responseCode: 421 }), '421')
+  assert.equal(errorCode({ code: 'EENVELOPE', responseCode: 550 }), 'EENVELOPE')
+  assert.equal(afterFailure({ code: 'EAUTH', attempts: 1, ageMs: 25 * 3600_000 }).status, 'failed')
 })

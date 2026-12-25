@@ -1,8 +1,8 @@
-import bcrypt from 'bcryptjs'
 import { Router } from 'express'
 import { query, transaction } from '../../config/db.js'
 import { loginLimiter, requireCustomer } from '../../middleware/auth.js'
 import { checkPassword } from '../../utils/passwords.js'
+import { bcryptCompare, bcryptHash } from '../../utils/passwordThreads.js'
 import { CUSTOMER_COOKIE, cookieOptions } from '../../utils/session.js'
 import { STANDARD_VAT_RATE, vatRate } from '../../utils/vat.js'
 import { loadCustomer, sessionCustomer, startSession } from '../authentication/customerSession.js'
@@ -180,16 +180,16 @@ router.post('/password', requireCustomer, async (req, res) => {
 
   const customer = await sessionCustomer(req)
   if (!customer) return res.status(401).json({ error: 'notLoggedIn' })
-  if (!(await bcrypt.compare(currentPassword, customer.password_hash))) {
+  if (!(await bcryptCompare(currentPassword, customer.password_hash))) {
     await loginLimiter.fail(key)
     return res.status(400).json({ error: 'wrongPassword' })
   }
-  if (await bcrypt.compare(newPassword, customer.password_hash)) return res.status(400).json({ error: 'samePassword' })
+  if (await bcryptCompare(newPassword, customer.password_hash)) return res.status(400).json({ error: 'samePassword' })
 
   await loginLimiter.reset(key)
   const { rows } = await query('UPDATE customers SET password_hash = $2, updated_at = now() WHERE number = $1 RETURNING *', [
     customer.number,
-    await bcrypt.hash(newPassword, 12),
+    await bcryptHash(newPassword),
   ])
   startSession(res, rows[0]) // the new password ends every other login; this one goes on
   res.json({ ok: true })

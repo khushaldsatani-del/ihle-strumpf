@@ -158,6 +158,10 @@
         "admin": "Last link: {{date}}, emailed from the admin",
         "copy": "Last link: {{date}}, copied in the admin"
       },
+      "openMail": {
+        "waiting": "An email with a link is waiting to be sent (requested {{date}}). The shop sends it by itself.",
+        "failed": "The email from {{date}} could not be sent. Please check the email address or copy the link."
+      },
       "send": "Send link by email",
       "copy": "Copy link",
       "block": "Block",

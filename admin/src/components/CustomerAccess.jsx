@@ -62,6 +62,11 @@ export default function CustomerAccess({ customer }) {
           {t(`customers.access.lastLink.${customer.lastLink.source}`, { date: formatDateTime(customer.lastLink.at) })}
         </p>
       )}
+      {customer.openMail && (
+        <p className={`mt-1 text-sm ${customer.openMail.status === 'failed' ? 'font-medium text-danger' : 'text-muted'}`}>
+          {t(`customers.access.openMail.${customer.openMail.status}`, { date: formatDateTime(customer.openMail.at) })}
+        </p>
+      )}
 
       <div className="mt-4 flex flex-wrap gap-2">
         {state === 'blocked' ? (

@@ -158,6 +158,10 @@
         "admin": "Letzter Link: {{date}}, per E-Mail aus dem Admin gesendet",
         "copy": "Letzter Link: {{date}}, im Admin kopiert"
       },
+      "openMail": {
+        "waiting": "Eine E-Mail mit einem Link wartet auf den Versand (angefordert {{date}}). Der Shop sendet sie von selbst.",
+        "failed": "Die E-Mail vom {{date}} konnte nicht gesendet werden. Bitte prüfen Sie die E-Mail-Adresse oder kopieren Sie den Link."
+      },
       "send": "Link per E-Mail senden",
       "copy": "Link kopieren",
       "block": "Sperren",

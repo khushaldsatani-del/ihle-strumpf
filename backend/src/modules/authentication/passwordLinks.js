@@ -7,13 +7,6 @@ import { accessMail } from './accessMail.js'
 export const EMAIL_LINK_HOURS = 24
 export const COPY_LINK_HOURS = 7 * 24 // passed on by hand by Ihle, which can take a few days
 
-// Brakes on emails a customer number can trigger in the shop (anyone can type any number there)
-const MIN_GAP = '2 minutes'
-const MAX_PER_HOUR = 3
-const MAX_PER_DAY = 8
-// and on all of them together, so nobody can use up the mailbox by typing number after number
-const MAX_ALL_PER_HOUR = Number(process.env.MAIL_MAX_PER_HOUR) || 200
-
 const hashToken = (token) => createHash('sha256').update(token).digest('hex')
 
 // NAV may hold several addresses in one field ("a@x.de; b@x.de"): the first valid one counts
@@ -41,46 +34,31 @@ async function saveLink(client, { number, source, createdBy = '', hours }) {
   return { token, url: shopUrl(`/set-password?token=${token}`), expiresAt: rows[0].expires_at }
 }
 
-// Sends the link to the customer's address from NAV. Returns { step, email? }:
-//   linkSent | alreadySent (asked again too soon) | noEmail | mailFailed (not set up, limit reached or the mail server refused)
-// source 'shop' has the brakes above, 'admin' (a person at Ihle) has none.
-export async function emailLink(customer, { source, createdBy, language }) {
+// Creates a link and emails it. Throws when the mail server refuses the email; the link is removed again then.
+export async function deliverLink({ number, email, source, createdBy, language }) {
+  const link = await saveLink({ query }, { number, source, createdBy, hours: EMAIL_LINK_HOURS })
+  try {
+    await sendMail({ to: email, ...accessMail({ language, number, link: link.url, hours: EMAIL_LINK_HOURS }) })
+  } catch (error) {
+    await query('DELETE FROM password_links WHERE token_hash = $1', [hashToken(link.token)])
+    throw error
+  }
+}
+
+// Ihle sends the link from the admin panel: at once and not through the waiting list (mailQueue.js), so the person
+// there sees whether it worked. Returns { step, address? }: linkSent | noEmail | mailFailed | mailNotSetUp
+export async function emailLink(customer, { createdBy, language }) {
   const email = firstEmail(customer.email)
   if (!email) return { step: 'noEmail' }
-  if (!mailReady()) return { step: 'mailFailed', reason: 'notSetUp' }
-
-  const link = await transaction(async (client) => {
-    // one request per customer at a time, so parallel requests can't get around the brakes
-    await client.query('SELECT 1 FROM customers WHERE number = $1 FOR UPDATE', [customer.number])
-    if (source === 'shop') {
-      const { rows } = await client.query(
-        `SELECT count(*) FILTER (WHERE customer_number = $1 AND created_at > now() - $2::interval)::int AS recent,
-                count(*) FILTER (WHERE customer_number = $1 AND created_at > now() - interval '1 hour')::int AS hour,
-                count(*) FILTER (WHERE customer_number = $1)::int AS day,
-                count(*) FILTER (WHERE created_at > now() - interval '1 hour')::int AS everyone
-           FROM password_links WHERE source = 'shop' AND created_at > now() - interval '1 day'`,
-        [customer.number, MIN_GAP],
-      )
-      const { recent, hour, day, everyone } = rows[0]
-      if (recent || hour >= MAX_PER_HOUR || day >= MAX_PER_DAY) return { step: 'alreadySent' }
-      if (everyone >= MAX_ALL_PER_HOUR) {
-        console.error(`Password links: limit of ${MAX_ALL_PER_HOUR} emails per hour reached (MAIL_MAX_PER_HOUR)`)
-        return { step: 'mailFailed', reason: 'limit' }
-      }
-    }
-    return saveLink(client, { number: customer.number, source, createdBy, hours: EMAIL_LINK_HOURS })
-  })
-  if (link.step) return link.step === 'alreadySent' ? { ...link, email: maskEmail(email) } : link
-
+  if (!mailReady()) return { step: 'mailNotSetUp' }
   try {
-    await sendMail({ to: email, ...accessMail({ language, number: customer.number, link: link.url, hours: EMAIL_LINK_HOURS }) })
+    await deliverLink({ number: customer.number, email, source: 'admin', createdBy, language })
   } catch (error) {
     // never the link or the address in the log
     console.error('Password link email not sent:', error.code || error.name, error.responseCode || '')
-    await query('DELETE FROM password_links WHERE token_hash = $1', [hashToken(link.token)])
-    return { step: 'mailFailed', reason: 'server' }
+    return { step: 'mailFailed' }
   }
-  return { step: 'linkSent', email: maskEmail(email), address: email }
+  return { step: 'linkSent', address: email }
 }
 
 // A link Ihle passes on by hand (customers without an email address, or while the shop can't send emails)
