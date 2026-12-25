@@ -1,9 +1,12 @@
 import { ChevronLeft, ChevronRight, Search, X } from 'lucide-react'
-import { useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
+import useDialog from '../hooks/useDialog.js'
+import usePageTitle from '../hooks/usePageTitle.js'
 
+// The page's heading and browser tab title. The layout moves the focus to the heading on a page change.
 export function PageHeader({ title, description, actions, back }) {
+  usePageTitle(title)
   return (
     <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
@@ -16,7 +19,7 @@ export function PageHeader({ title, description, actions, back }) {
             {back.label}
           </Link>
         )}
-        <h1 className="text-2xl tracking-tight break-words sm:text-[1.75rem]">{title}</h1>
+        <h1 tabIndex={-1} className="text-2xl tracking-tight break-words outline-none sm:text-[1.75rem]">{title}</h1>
         {description && <p className="mt-1 text-sm text-muted">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
@@ -95,7 +98,7 @@ export function Pagination({ page, pageCount, total, onChange }) {
   if (pageCount <= 1) return null
   return (
     <div className="flex items-center justify-between gap-4 border-t border-line px-4 py-3 text-sm">
-      <span className="text-muted">{t('common.pageOf', { page, pages: pageCount, total })}</span>
+      <span className="text-muted" role="status">{t('common.pageOf', { page, pages: pageCount, total })}</span>
       <div className="flex gap-2">
         <button type="button" className="btn btn-secondary btn-sm" disabled={page <= 1} onClick={() => onChange(page - 1)}>
           <ChevronLeft size={16} aria-hidden="true" />
@@ -117,26 +120,19 @@ export function Pagination({ page, pageCount, total, onChange }) {
 
 export function Modal({ title, onClose, children, footer }) {
   const { t } = useTranslation()
-
-  useEffect(() => {
-    const onKey = (event) => event.key === 'Escape' && onClose()
-    document.addEventListener('keydown', onKey)
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.removeEventListener('keydown', onKey)
-      document.body.style.overflow = overflow
-    }
-  }, [onClose])
+  const dialog = useDialog(onClose)
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center p-4" role="dialog" aria-modal="true" aria-label={title}>
-      <button
-        type="button"
-        className="absolute inset-0 bg-slate-900/30 backdrop-blur-[2px]"
-        aria-label={t('common.close')}
-        onClick={onClose}
-      />
+    <div
+      ref={dialog}
+      tabIndex={-1}
+      className="fixed inset-0 z-50 grid place-items-center p-4 outline-none"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
+      {/* only for the mouse: the keyboard has Escape and the close button */}
+      <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-[2px]" aria-hidden="true" onClick={onClose} />
       <div className="card relative w-full max-w-lg shadow-2xl">
         <div className="flex items-center justify-between border-b border-line px-5 py-4">
           <h2 className="text-lg">{title}</h2>
@@ -153,6 +149,14 @@ export function Modal({ title, onClose, children, footer }) {
 
 // Scrolls wide tables sideways inside their card on small screens instead of the whole page
 // (relative: also holds the screen-reader texts, which are positioned and would widen the page)
-export function TableWrap({ children }) {
-  return <div className="relative overflow-x-auto">{children}</div>
+// label: for a table without links, so the keyboard can reach and scroll it
+export function TableWrap({ label, children }) {
+  return (
+    <div
+      className="relative overflow-x-auto focus-visible:-outline-offset-2"
+      {...(label && { role: 'region', 'aria-label': label, tabIndex: 0 })}
+    >
+      {children}
+    </div>
+  )
 }

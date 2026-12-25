@@ -18,7 +18,7 @@
   --color-cream: #f7f3ee;
   --color-moss: #6f8f7b;
   --color-ok: #2f7d55;
-  --color-warn: #b7791f;
+  --color-warn: #946010;
   --color-danger: #b42318;
 }
 
@@ -43,6 +43,12 @@ html {
   }
 
   :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  /* File buttons: the focused input itself is invisible, so its label shows the focus */
+  label:has(> input[type="file"]:focus-visible) {
     outline: 2px solid var(--color-brand);
     outline-offset: 2px;
   }

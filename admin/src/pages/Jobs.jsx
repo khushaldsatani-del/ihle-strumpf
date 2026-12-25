@@ -305,7 +305,7 @@ export default function Jobs() {
           }
         >
           <p className="text-sm text-body">{t('jobs.deleteText', { title: deleting.texts.de?.title })}</p>
-          {actionError && <p className="mt-3 text-sm text-danger">{actionError}</p>}
+          {actionError && <p role="alert" className="mt-3 text-sm text-danger">{actionError}</p>}
         </Modal>
       )}
     </>

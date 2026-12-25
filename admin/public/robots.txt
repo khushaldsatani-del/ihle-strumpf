@@ -1,0 +1,4 @@
+# Ihle admin panel: not for search engines. They must be able to open a page to see its "noindex"
+# (index.html and vercel.json), so nothing is blocked here.
+User-agent: *
+Disallow:

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import LoadingScreen from '../components/LoadingScreen.jsx'
 import { useAuth } from '../context/contexts.js'
+import usePageTitle from '../hooks/usePageTitle.js'
 
 export default function Login() {
   const { t } = useTranslation()
@@ -15,6 +16,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
+  usePageTitle(t('login.submit'))
 
   if (checking) return <LoadingScreen {...boot} />
   if (user) return <Navigate to="/" replace />
@@ -32,7 +34,7 @@ export default function Login() {
     <main className="grid min-h-screen place-items-center bg-surface px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center text-center">
-          <img src="/images/logo-black.png" alt="ihle®" className="h-9 w-auto" />
+          <img src="/images/logo-black.png" alt="ihle®" width="298" height="108" className="h-9 w-auto" />
           <h1 className="mt-6 text-2xl tracking-tight">{t('login.title')}</h1>
           <p className="mt-1.5 text-sm text-muted">{t('login.subtitle')}</p>
         </div>

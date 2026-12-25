@@ -216,7 +216,7 @@ export default function ProductDetail() {
 
       <section className="card mt-4 overflow-hidden">
         <h2 className="px-5 py-4 text-base">{t('products.variantsTitle', { count: product.variants.length })}</h2>
-        <TableWrap>
+        <TableWrap label={t('products.variantsTitle', { count: product.variants.length })}>
           <table className="table">
             <thead>
               <tr>

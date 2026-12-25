@@ -86,7 +86,7 @@ export default function PhotoUpload() {
       </div>
 
       {progress && (
-        <div className="mt-4 h-2 overflow-hidden rounded-full bg-cream" role="progressbar" aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done}>
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-cream" role="progressbar" aria-label={t('photos.title')} aria-valuemin={0} aria-valuemax={progress.total} aria-valuenow={progress.done}>
           <div className="h-full rounded-full bg-brand transition-[width]" style={{ width: `${(progress.done / progress.total) * 100}%` }} />
         </div>
       )}

@@ -125,7 +125,7 @@ function ResetDialog({ onClose, onDone }) {
         onClose={close}
         footer={
           <>
-            <button type="button" className="btn btn-primary" onClick={cancelCountdown} disabled={busy} autoFocus>
+            <button key="stop" type="button" className="btn btn-primary" onClick={cancelCountdown} disabled={busy} autoFocus>
               {t('common.cancel')}
             </button>
             <button type="button" className="btn btn-danger tabular-nums" disabled>

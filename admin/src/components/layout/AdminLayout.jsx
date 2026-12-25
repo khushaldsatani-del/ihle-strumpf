@@ -1,8 +1,9 @@
 import { Boxes, BriefcaseBusiness, FileUp, LogOut, Menu, Newspaper, ReceiptText, RotateCw, Users, X } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth, useData } from '../../context/contexts.js'
+import useDialog from '../../hooks/useDialog.js'
 import { LANGUAGES } from '../../i18n/index.js'
 import ErrorBoundary from '../ErrorBoundary.jsx'
 
@@ -24,7 +25,7 @@ function Sidebar({ onNavigate }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-3 px-5">
-        <img src="/images/logo-black.png" alt="ihle®" className="h-7 w-auto" />
+        <img src="/images/logo-black.png" alt="ihle®" width="298" height="108" className="h-7 w-auto" />
         <span className="rounded-md bg-brand px-1.5 py-0.5 text-[0.6875rem] font-bold tracking-wider text-white uppercase">
           Admin
         </span>
@@ -46,6 +47,28 @@ function Sidebar({ onNavigate }) {
   )
 }
 
+// The sidebar on phones and tablets, opened with the menu button
+function MobileMenu({ onClose }) {
+  const { t } = useTranslation()
+  const dialog = useDialog(onClose)
+  return (
+    <div ref={dialog} tabIndex={-1} className="fixed inset-0 z-40 outline-none lg:hidden" role="dialog" aria-modal="true" aria-label={t('nav.label')}>
+      <div className="absolute inset-0 bg-slate-900/30" aria-hidden="true" onClick={onClose} />
+      <div className="absolute inset-y-0 left-0 w-72 max-w-[85%] bg-white shadow-2xl">
+        <button
+          type="button"
+          className="absolute top-4 right-3 z-10 rounded-lg p-1.5 text-muted hover:bg-hover"
+          onClick={onClose}
+          aria-label={t('common.close')}
+        >
+          <X size={20} aria-hidden="true" />
+        </button>
+        <Sidebar onNavigate={onClose} />
+      </div>
+    </div>
+  )
+}
+
 export default function AdminLayout() {
   const { t, i18n } = useTranslation()
   const { user, logout } = useAuth()
@@ -53,9 +76,18 @@ export default function AdminLayout() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { pathname } = useLocation()
 
-  // Every page starts at the top, like a normal page change
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
+  const shownPath = useRef(pathname)
+
+  // Every page starts at the top, like a normal page change, and a screen reader continues at its heading
   useEffect(() => {
     window.scrollTo(0, 0)
+    // not on the first load ("/" only redirects to the first page)
+    if (shownPath.current !== pathname && shownPath.current !== '/') {
+      const target = document.querySelector('#content h1') || document.getElementById('content')
+      target.focus({ preventScroll: true })
+    }
+    shownPath.current = pathname
   }, [pathname])
 
   return (
@@ -64,31 +96,11 @@ export default function AdminLayout() {
         {t('nav.skip')}
       </a>
 
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-line bg-white lg:block">
+      <aside aria-label="Ihle Admin" className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-line bg-white lg:block">
         <Sidebar />
       </aside>
 
-      {menuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
-          <button
-            type="button"
-            className="absolute inset-0 bg-slate-900/30"
-            aria-label={t('common.close')}
-            onClick={() => setMenuOpen(false)}
-          />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85%] bg-white shadow-2xl">
-            <button
-              type="button"
-              className="absolute top-4 right-3 rounded-lg p-1.5 text-muted hover:bg-hover"
-              onClick={() => setMenuOpen(false)}
-              aria-label={t('common.close')}
-            >
-              <X size={20} aria-hidden="true" />
-            </button>
-            <Sidebar onNavigate={() => setMenuOpen(false)} />
-          </aside>
-        </div>
-      )}
+      {menuOpen && <MobileMenu onClose={closeMenu} />}
 
       <div className="lg:pl-64">
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-white/95 px-4 backdrop-blur sm:px-6">
@@ -124,11 +136,11 @@ export default function AdminLayout() {
           </div>
           <button type="button" className="btn btn-secondary btn-sm" onClick={logout}>
             <LogOut size={15} aria-hidden="true" />
-            <span className="hidden sm:inline">{t('nav.logout')}</span>
+            <span className="sr-only sm:not-sr-only">{t('nav.logout')}</span>
           </button>
         </header>
 
-        <main id="content" className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8">
+        <main id="content" tabIndex={-1} className="mx-auto max-w-7xl px-4 py-6 outline-none sm:px-6 sm:py-8">
           {status === 'error' && (
             <div className="card mx-auto max-w-md p-6 text-center" role="alert">
               <p className="font-heading font-bold text-heading">{t('common.loadError')}</p>

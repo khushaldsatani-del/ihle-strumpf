@@ -23,9 +23,10 @@ function ProgressBar({ progress }) {
   const { t } = useTranslation()
   const percent = Math.round(progress.percent)
   return (
-    <div className="card mt-4 px-5 py-4" role="status" aria-live="polite">
+    <div className="card mt-4 px-5 py-4">
       <div className="flex items-center justify-between gap-3 text-sm">
-        <span className="flex items-center gap-2 font-medium text-heading">
+        {/* read out by screen readers; not every percent */}
+        <span className="flex items-center gap-2 font-medium text-heading" role="status">
           {progress.step === 'done' ? (
             <CheckCircle2 size={16} className="text-ok" aria-hidden="true" />
           ) : (
@@ -35,7 +36,7 @@ function ProgressBar({ progress }) {
         </span>
         <span className="font-heading font-bold text-heading tabular-nums">{percent} %</span>
       </div>
-      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-cream" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-cream" role="progressbar" aria-label={t(`import.progress.${progress.step}`)} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
         <div className="h-full rounded-full bg-brand transition-[width] duration-200 ease-out" style={{ width: `${percent}%` }} />
       </div>
     </div>
