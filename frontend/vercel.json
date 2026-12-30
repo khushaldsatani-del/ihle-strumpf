@@ -1,5 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/(de|en|fr|it|es|nl|cs|cz|ru|sv)/((?:kontakt|contact|ansprechpartner).*)", "destination": "/contact", "permanent": true },
+    { "source": "/(de|en|fr|it|es|nl|cs|cz|ru|sv)/((?:impressum|site-notice).*)", "destination": "/imprint", "permanent": true },
+    { "source": "/(impressum.*)", "destination": "/imprint", "permanent": true },
+    { "source": "/(de|en|fr|it|es|nl|cs|cz|ru|sv)/((?:datenschutz|privacy).*)", "destination": "/privacy", "permanent": true },
+    { "source": "/(de|en|fr|it|es|nl|cs|cz|ru|sv)/((?:privatkunden|haendler).*)", "destination": "/#haendler", "permanent": true },
+    { "source": "/(haendlersuche.*)", "destination": "/#haendler", "permanent": true },
+    { "source": "/(de|en|fr|it|es|nl|cs|cz|ru|sv)/((?:struempfe|produkt|product|diabetes|massanfertigung|[a-z]+-?stumpfstrumpf|stumpfstrumpf).*)", "destination": "/products", "permanent": true },
+    { "source": "/(de|en|fr|it|es|nl|cs|cz|ru|sv)/(.*)", "destination": "/", "permanent": true },
+    { "source": "/(de|en|fr|it|es|nl|cs|cz|ru|sv)", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/api/:path*", "destination": "https://api.ihle-strumpf.de/api/:path*" },
     { "source": "/(.*)", "destination": "/index.html" }
