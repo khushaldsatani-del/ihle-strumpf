@@ -2,7 +2,7 @@
 
 All tests use Node's built-in test runner (Node 22+), nothing extra to install.
 Integration and load tests write orders, so they run **only against a test database**, never against
-the live site or the shared Neon database (they refuse `onrender.com` / `vercel.app` addresses).
+the live site or the shared Neon database (they refuse `onrender.com` / `vercel.app` / `ihle-strumpf.de` addresses).
 
 ## Unit tests (no database)
 

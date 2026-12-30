@@ -9,7 +9,7 @@ import { XMLValidator } from '../../backend/node_modules/fast-xml-parser/src/fxp
 
 const BASE = process.env.API_BASE || 'http://localhost:5001'
 const { ADMIN_USER, ADMIN_PASSWORD, CUSTOMER_NUMBER, CUSTOMER_PASSWORD, ITEMS_XML } = process.env
-if (/onrender|vercel/.test(BASE)) throw new Error('integration tests must not run against the live site')
+if (/onrender|vercel|ihle-strumpf/.test(BASE)) throw new Error('integration tests must not run against the live site')
 
 async function call(path, { method = 'GET', body, cookie, headers = {}, form } = {}) {
   const response = await fetch(`${BASE}${path}`, {

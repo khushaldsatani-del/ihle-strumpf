@@ -5,7 +5,7 @@
 const BASE = process.env.API_BASE || 'http://localhost:5001'
 const { CUSTOMER_NUMBER, CUSTOMER_PASSWORD } = process.env
 const MODE = process.argv[2] || 'load'
-if (/onrender|vercel/.test(BASE)) throw new Error('load tests must not run against the live site')
+if (/onrender|vercel|ihle-strumpf/.test(BASE)) throw new Error('load tests must not run against the live site')
 
 const percentile = (sorted, p) => sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))] ?? 0
 
