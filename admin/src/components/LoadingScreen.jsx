@@ -6,8 +6,7 @@ import { SCREEN_DELAY_MS } from '../utils/boot.js'
 const formatSize = (bytes) => (bytes >= 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`)
 
 // Full page while the panel starts: 0–100 % from the first server contact until all admin data has arrived.
-// step: 'connect' (waiting for the server), 'wake' (it takes long: Render's free plan starts the sleeping
-// backend), 'data' (downloading, with loaded/total bytes), 'done'.
+// step: 'connect' (waiting for the server), 'data' (downloading, with loaded/total bytes), 'done'.
 // It fades in after a moment, so a fast start shows no flash; startedAt is when the start began, so the screen
 // doesn't fade in a second time when the data download takes over from the session check.
 // Only the step is read out by screen readers, not every percent.
@@ -42,15 +41,12 @@ export default function LoadingScreen({ percent, step, loaded = 0, total = 0, st
           >
             <div className="h-full rounded-full bg-brand transition-[width] duration-200 ease-out" style={{ width: `${value}%` }} />
           </div>
-          {step === 'wake' && <p className="mt-3 text-xs text-muted">{t('boot.wakeText')}</p>}
           {step === 'data' && total > 0 && (
             <p className="mt-3 text-xs text-muted tabular-nums">
               {t('boot.size', { loaded: formatSize(Math.min(loaded, total)), total: formatSize(total) })}
             </p>
           )}
         </div>
-        {/* Test phase: the backend runs on Render's free plan; remove this note once it moves to a paid plan */}
-        <p className="mt-5 text-xs leading-relaxed text-muted">{t('boot.testHosting')}</p>
       </div>
     </main>
   )

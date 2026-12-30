@@ -171,7 +171,8 @@ export default function ProductDetail() {
                 </dd>
               </div>
               <Info label={t('products.updated')}>
-                {formatDate(product.updatedAt)} · {t(`common.source.${product.source || 'demo'}`)}
+                {formatDate(product.updatedAt)}
+                {product.source === 'import' && ` · ${t('common.source.import')}`}
               </Info>
               <div className="sm:col-span-2">
                 <dt className="text-xs text-muted">{t('products.pictures')}</dt>

@@ -1,10 +1,13 @@
-import { Eye, EyeOff, LockKeyhole } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import LoadingScreen from '../components/LoadingScreen.jsx'
 import { useAuth } from '../context/contexts.js'
 import usePageTitle from '../hooks/usePageTitle.js'
+
+// The customers' shop, for visitors who open the admin panel by mistake
+const SHOP_URL = 'https://www.ihle-strumpf.de'
 
 export default function Login() {
   const { t } = useTranslation()
@@ -94,6 +97,13 @@ export default function Login() {
           </button>
         </form>
         <p className="mt-6 text-center text-xs text-muted">{t('login.note')}</p>
+        <div className="mt-6 border-t border-line pt-6 text-center">
+          <p className="text-sm text-body">{t('login.customer')}</p>
+          <a href={SHOP_URL} className="btn btn-secondary mt-3 w-full">
+            {t('login.toShop')}
+            <ArrowRight size={16} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </main>
   )

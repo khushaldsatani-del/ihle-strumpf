@@ -26,7 +26,7 @@ export const PRIVACY = {
           'Wir nutzen dafür diese Dienstleister:',
           [
             'Vercel (USA): Auslieferung der Website',
-            'Render (USA): Betrieb des Servers, Standort Frankfurt am Main',
+            'STRATO (Deutschland): Betrieb des Servers und E-Mail-Versand',
             'Neon (USA): Datenbank, Standort Frankfurt am Main',
           ],
           '[Verträge zur Auftragsverarbeitung, Grundlage für die Übermittlung in die USA und Speicherdauer der Protokolle bestätigen]',
@@ -129,7 +129,7 @@ export const PRIVACY = {
           'We use these service providers:',
           [
             'Vercel (USA): delivery of the website',
-            'Render (USA): operation of the server, located in Frankfurt am Main',
+            'STRATO (Germany): operation of the server and sending of e-mails',
             'Neon (USA): database, located in Frankfurt am Main',
           ],
           '[Confirm the data processing agreements, the basis for transfers to the USA and how long logs are kept]',

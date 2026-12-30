@@ -11,7 +11,6 @@
     "remove": "Entfernen",
     "actions": "Aktionen",
     "source": {
-      "demo": "Demodaten",
       "import": "NAV-Import"
     },
     "pieces_one": "{{count}} Stk.",
@@ -46,6 +45,8 @@
     "hidePassword": "Passwort verbergen",
     "submit": "Anmelden",
     "note": "Nur für Mitarbeitende der Ihle Strumpf GmbH.",
+    "customer": "Sind Sie Kunde? Bitte nutzen Sie den B2B-Shop.",
+    "toShop": "Zum Shop",
     "errors": {
       "wrongCredentials": "Benutzername oder Passwort ist falsch.",
       "tooManyAttempts": "Zu viele Versuche. Bitte in 15 Minuten erneut versuchen.",
@@ -579,12 +580,9 @@
   },
   "boot": {
     "connect": "Verbindung zum Server …",
-    "wake": "Server wird gestartet …",
-    "wakeText": "Der Server wird gestartet. Das dauert bis zu einer Minute.",
     "data": "Daten werden geladen …",
     "size": "{{loaded}} von {{total}}",
-    "done": "Fertig",
-    "testHosting": "Testphase: Das Laden kann etwas länger dauern."
+    "done": "Fertig"
   },
   "news": {
     "title": "News",

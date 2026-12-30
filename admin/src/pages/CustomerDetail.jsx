@@ -87,7 +87,8 @@ export default function CustomerDetail() {
             <Info label={t('customers.salesperson')}>{customer.salesperson}</Info>
             <Info label={t('customers.group')}>{customer.group}</Info>
             <Info label={t('customers.updated')}>
-              {formatDate(customer.updatedAt)} · {t(`common.source.${customer.source || 'demo'}`)}
+              {formatDate(customer.updatedAt)}
+              {customer.source === 'import' && ` · ${t('common.source.import')}`}
             </Info>
           </dl>
           <p className="mt-5 rounded-xl bg-surface px-3 py-2.5 text-xs text-muted">{t('customers.navNote')}</p>
