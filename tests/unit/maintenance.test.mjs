@@ -7,17 +7,16 @@ const load = async (value) => {
   return (await import(`../../backend/src/modules/authentication/maintenance.js?${encodeURIComponent(value)}`)).loginOpen
 }
 
-test('login maintenance: only the test customer without a setting', async () => {
-  for (const setting of [undefined, '']) {
+test('login: open for everyone without a setting', async () => {
+  for (const setting of [undefined, '', 'all']) {
     const loginOpen = await load(setting)
-    assert.equal(loginOpen('69997'), true)
-    for (const number of ['', '1234', '6999', '699970', 'all', undefined]) assert.equal(loginOpen(number), false, String(number))
+    for (const number of ['69997', '1234']) assert.equal(loginOpen(number), true)
   }
 })
 
-test('login maintenance: a list of numbers, or open for all', async () => {
+test('login maintenance: only the numbers of the list', async () => {
   const list = await load('69997, 10001')
   assert.deepEqual(['69997', '10001', '10002'].map(list), [true, true, false])
-  const all = await load('all')
-  assert.equal(all('10002'), true)
+  const one = await load('69997')
+  for (const number of ['', '1234', '6999', '699970', 'all', undefined]) assert.equal(one(number), false, String(number))
 })
