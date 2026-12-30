@@ -256,6 +256,8 @@
       "change": "Change",
       "forgot": "Forgot your password?",
       "checking": "One moment …",
+      "maintenanceTitle": "Maintenance",
+      "maintenance": "The login is under maintenance right now. We will get back to you soon.",
       "linkSentTitle": "Email is on its way",
       "linkSent": "You will get a link at {{email}} shortly, usually within a few minutes. Use it to set your password. The link is valid for 24 hours.",
       "alreadySentTitle": "Email is on its way",

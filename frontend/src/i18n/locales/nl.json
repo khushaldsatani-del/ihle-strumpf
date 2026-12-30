@@ -256,6 +256,8 @@
       "change": "Wijzigen",
       "forgot": "Wachtwoord vergeten?",
       "checking": "Een moment …",
+      "maintenanceTitle": "Onderhoud",
+      "maintenance": "Het inloggen is op dit moment in onderhoud. We nemen snel contact met je op.",
       "linkSentTitle": "E-mail is onderweg",
       "linkSent": "Je krijgt zo een link op {{email}}, meestal binnen een paar minuten. Daarmee stel je je wachtwoord in. De link is 24 uur geldig.",
       "alreadySentTitle": "E-mail is onderweg",

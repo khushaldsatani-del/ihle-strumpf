@@ -256,6 +256,8 @@
       "change": "Ändra",
       "forgot": "Glömt lösenordet?",
       "checking": "Ett ögonblick …",
+      "maintenanceTitle": "Underhåll",
+      "maintenance": "Inloggningen är under underhåll just nu. Vi hör av oss snart.",
       "linkSentTitle": "E-posten är på väg",
       "linkSent": "Du får strax en länk till {{email}}, oftast inom några minuter. Med den väljer du ditt lösenord. Länken gäller i 24 timmar.",
       "alreadySentTitle": "E-posten är på väg",

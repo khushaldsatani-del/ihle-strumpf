@@ -256,6 +256,8 @@
       "change": "Ändern",
       "forgot": "Passwort vergessen?",
       "checking": "Einen Moment …",
+      "maintenanceTitle": "Wartungsarbeiten",
+      "maintenance": "Der Login wird gerade gewartet. Wir melden uns bald bei Ihnen.",
       "linkSentTitle": "E-Mail ist unterwegs",
       "linkSent": "Sie bekommen gleich einen Link an {{email}}, meist in wenigen Minuten. Damit legen Sie Ihr Passwort fest. Der Link ist 24 Stunden gültig.",
       "alreadySentTitle": "E-Mail ist unterwegs",

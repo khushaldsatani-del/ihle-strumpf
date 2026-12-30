@@ -256,6 +256,8 @@
       "change": "Modifier",
       "forgot": "Mot de passe oublié ?",
       "checking": "Un instant …",
+      "maintenanceTitle": "Maintenance",
+      "maintenance": "La connexion est actuellement en maintenance. Nous reviendrons vers vous bientôt.",
       "linkSentTitle": "L’e-mail est en route",
       "linkSent": "Vous allez recevoir un lien à {{email}}, en général en quelques minutes. Il vous permet de définir votre mot de passe. Le lien est valable 24 heures.",
       "alreadySentTitle": "L’e-mail est en route",

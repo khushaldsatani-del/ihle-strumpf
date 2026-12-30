@@ -256,6 +256,8 @@
       "change": "Modifica",
       "forgot": "Password dimenticata?",
       "checking": "Un momento …",
+      "maintenanceTitle": "Manutenzione",
+      "maintenance": "L’accesso è al momento in manutenzione. Ti ricontatteremo presto.",
       "linkSentTitle": "L’e-mail è in arrivo",
       "linkSent": "Riceverai a breve un link a {{email}}, di solito entro pochi minuti. Usalo per impostare la password. Il link è valido per 24 ore.",
       "alreadySentTitle": "L’e-mail è in arrivo",

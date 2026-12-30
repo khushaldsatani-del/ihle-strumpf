@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { CircleAlert, CircleCheck, Hash, MailCheck } from 'lucide-react'
+import { CircleAlert, CircleCheck, Hash, MailCheck, Wrench } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { AuthPage, ContactLines, FormError } from '../components/auth/AuthPage.jsx'
@@ -15,21 +15,33 @@ const ERROR_TEXTS = {
   offline: 'settings.password.errors.offline',
 }
 
+// While the password emails don't work: a maintenance message instead of "email is on its way" or "could not be sent".
+// Set to false to get the normal messages back.
+const EMAIL_MAINTENANCE = true
+const EMAIL_STEPS = ['linkSent', 'alreadySent', 'mailFailed']
+
+// Look of a message: icon, its colour, background
+const LOOKS = {
+  sent: { Icon: MailCheck, color: 'text-[#3f7a4f]', background: 'bg-[#f1f6ef]' },
+  maintenance: { Icon: Wrench, color: 'text-[#16355b]', background: 'bg-ihle-mist' },
+  problem: { Icon: CircleAlert, color: 'text-[#b64558]', background: 'bg-[#fdf0ee]' },
+}
+
 // Result of the number check that ends here with a message instead of a password
 function Notice({ step, email, onBack }) {
   const { t } = useTranslation()
   const heading = useRef(null)
   const sent = step === 'linkSent' || step === 'alreadySent'
-  const Icon = sent ? MailCheck : CircleAlert
+  const { Icon, color, background } = LOOKS[sent ? 'sent' : step] || LOOKS.problem
 
   // The form is gone: move the focus to the message, so screen readers and the keyboard continue there
   useEffect(() => heading.current?.focus(), [])
 
   return (
     <div className="mt-8">
-      <div className={`rounded-2xl p-5 ${sent ? 'bg-[#f1f6ef]' : 'bg-[#fdf0ee]'}`}>
+      <div className={`rounded-2xl p-5 ${background}`}>
         <h2 ref={heading} tabIndex={-1} className="flex items-center gap-2.5 text-lg font-bold text-heading outline-none">
-          <Icon size={22} strokeWidth={1.75} aria-hidden="true" className={`shrink-0 ${sent ? 'text-[#3f7a4f]' : 'text-[#b64558]'}`} />
+          <Icon size={22} strokeWidth={1.75} aria-hidden="true" className={`shrink-0 ${color}`} />
           {t(`login.access.${step}Title`)}
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-heading">{t(`login.access.${step}`, { email })}</p>
@@ -126,9 +138,10 @@ export default function Login() {
   }
 
   if (step !== 'number' && step !== 'password') {
+    const message = EMAIL_MAINTENANCE && EMAIL_STEPS.includes(step) ? 'maintenance' : step
     return (
       <AuthPage title={t('login.title')}>
-        <Notice key={step} step={step} email={result.email} onBack={restart} />
+        <Notice key={message} step={message} email={result.email} onBack={restart} />
       </AuthPage>
     )
   }
