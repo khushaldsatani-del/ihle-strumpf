@@ -50,15 +50,17 @@ function startPrimary() {
 }
 
 async function startServer() {
-  const [{ default: app }, { pool }, { startMailQueue, stopMailQueue }] = await Promise.all([
+  const [{ default: app }, { pool }, { startMailQueue, stopMailQueue }, { startOrderExport, stopOrderExport }] = await Promise.all([
     import('./app.js'),
     import('./config/db.js'),
     import('./modules/authentication/mailQueue.js'),
+    import('./integrations/nav/export/orderFolder.js'),
   ])
   const server = app.listen(PORT, () => {
     if (cluster.isPrimary) console.log(`Ihle backend on http://localhost:${PORT}`)
   })
   startMailQueue()
+  startOrderExport()
   // Keep idle connections from a load balancer or proxy open longer than they do (they reuse connections for up
   // to about a minute); otherwise Node could close one just as the proxy sends the next request on it
   server.keepAliveTimeout = 65_000
@@ -74,6 +76,7 @@ async function startServer() {
       // no new connections; running requests finish (idle keep-alive connections are closed by close())
       server.close(async () => {
         await mailsDone
+        await stopOrderExport()
         await pool.end().catch(() => {})
         process.exit(0)
       })

@@ -84,8 +84,8 @@ function address(name, value) {
   ].join('\n')
 }
 
-// order: { orderNo, createdAt, receiptNo, deliveryNote, billing, shippingAddress, paymentCode, shippingCost, items }
-// customer: { number, email, salesperson, vatId }
+// order: { orderNo, createdAt, orderedBy, receiptNo, deliveryNote, billing, shippingAddress, paymentCode, shippingCost, items }
+// customer: { number, email, vatId }
 export function buildOrderXml(order, customer) {
   const totals = orderTotals(order.items, order.shippingCost)
   const billing = order.billing
@@ -98,7 +98,9 @@ export function buildOrderXml(order, customer) {
     tag('totalNet', navNumber(totals.totalNet), '  '),
     tag('shippingCost', navNumber(totals.shipping), '  '),
     tag('discount', navNumber(totals.discount), '  '),
-    tag('salesperson', customer.salesperson, '  '),
+    // Not a sales representative: the old shop wrote the name of the person who ordered here, and NAV's import saves it
+    // as the order's contact ("Sell-to Contact")
+    tag('salesperson', order.orderedBy, '  '),
     tag('receiptNo', order.receiptNo, '  '),
     // The customer's "Anmerkung zur Lieferung"; element name given by Ihle, always written (<deliveryNote/> when empty)
     tag('deliveryNote', order.deliveryNote, '  '),

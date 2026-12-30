@@ -1,11 +1,12 @@
 // Unit tests: the order file for NAV.  Run: node --test tests/unit
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
+import { XMLParser } from '../../backend/node_modules/fast-xml-parser/src/fxp.js'
 import { buildOrderXml, orderTotals } from '../../backend/src/integrations/nav/export/orderXml.js'
 
 const billing = { firstName: 'Webshop 12345 GmbH', lastName: '', company: '', street: 'Weg 1', postcode: '01234', city: 'Ort', country: 'DE' }
 const order = (items) => ({ orderNo: '1300100099', createdAt: '2026-10-27T10:00:00Z', receiptNo: '', billing, paymentCode: 'purchaseorder', items })
-const customer = { number: '69997', email: 'a@b.de', salesperson: '', vatId: '' }
+const customer = { number: '69997', email: 'a@b.de', vatId: '' }
 
 // XML 1.0 allows tab, newline, carriage return and these ranges; everything else makes the file unreadable for NAV
 const isValidXmlText = (xml) => !/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/.test(xml) && !/&#x(D[89AB][0-9A-F]{2});/i.test(xml)
@@ -50,6 +51,24 @@ describe('buildOrderXml', () => {
     const xml = buildOrderXml({ ...order(items), deliveryNote: 'Rampe 2 & <Tor> 😀\u0001' }, customer)
     assert.match(xml, /<receiptNo\/>\n {2}<deliveryNote>Rampe 2 &amp; &lt;Tor&gt; &#x1F600;<\/deliveryNote>\n {2}<customer>/)
     assert.ok(isValidXmlText(xml), 'contains characters or references XML forbids')
+  })
+
+  it('sends the name of the person who ordered as <salesperson>, like the old shop', () => {
+    const items = [{ sku: '40 000 001 12', amount: 1, unitPrice: 1, commission: '' }]
+    assert.match(buildOrderXml({ ...order(items), orderedBy: 'Müller & Sohn' }, customer), /<salesperson>M&#xFC;ller &amp; Sohn<\/salesperson>/)
+    // older orders have no name; NAV needs the element all the same
+    assert.match(buildOrderXml(order(items), customer), /<salesperson\/>/)
+  })
+
+  it("has every element NAV's import (Codeunit 75001) reads", () => {
+    const xml = buildOrderXml(order([{ sku: '40 000 001 12', amount: 1, unitPrice: 1, commission: '' }]), customer)
+    const { order: found } = new XMLParser({ parseTagValue: false, isArray: (name) => name === 'item' }).parse(xml)
+    for (const key of ['orderNo', 'orderDate', 'salesperson', 'receiptNo']) assert.ok(key in found, key)
+    assert.equal(found.customer.number, '69997')
+    for (const key of ['firstName', 'lastName', 'street', 'zip', 'city', 'country']) assert.ok(key in found.addresses.shippingAddress, key)
+    for (const key of ['sku', 'amount', 'commission']) assert.ok(key in found.items.item[0], key)
+    assert.match(found.orderDate, /^\d\d\.\d\d\.\d{4} \d\d:\d\d$/)
+    assert.ok(found.orderNo.length <= 20, "NAV's order number field is Code[20]")
   })
 
   it('writes an empty <deliveryNote/> when the customer left no note', () => {

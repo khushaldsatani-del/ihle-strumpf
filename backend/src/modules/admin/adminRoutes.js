@@ -3,7 +3,7 @@ import multer from 'multer'
 import { gunzipSync } from 'node:zlib'
 import { query } from '../../config/db.js'
 import { applyImport, hasImportDetailColumns, previewImport } from '../../integrations/nav/import/applyImport.js'
-import { buildOrderXml } from '../../integrations/nav/export/orderXml.js'
+import { loadOrderXml } from '../../integrations/nav/export/orderFile.js'
 import { loginAllowed, loginSucceeded, requireAdmin } from '../../middleware/auth.js'
 import { savePhoto } from '../photos/photoService.js'
 import { clearShopCache, navDescriptions } from '../shop/shopRoutes.js'
@@ -251,37 +251,11 @@ router.get('/imports/:id', async (req, res) => {
   res.json({ id, errors: rows[0].error_list, changes: rows[0].change_list })
 })
 
-async function loadOrder(orderNo) {
-  const { rows } = await query(
-    `SELECT o.*, c.email, c.salesperson, c.vat_id,
-            json_agg(json_build_object('sku', i.sku, 'amount', i.amount, 'unitPrice', i.unit_price, 'commission', i.commission)
-                     ORDER BY i.line_no) AS items
-       FROM orders o JOIN customers c ON c.number = o.customer_number JOIN order_items i ON i.order_no = o.order_no
-      WHERE o.order_no = $1 GROUP BY o.order_no, c.number`,
-    [orderNo],
-  )
-  return rows[0]
-}
-
-// The order as NAV's XML file, for the manual import while the shop runs on Vercel (no SFTP there)
+// The order as NAV's XML file, for importing it by hand (normally NAV collects the orders itself, see orderFolder.js)
 router.get('/orders/:orderNo/xml', async (req, res) => {
-  const row = await loadOrder(req.params.orderNo)
-  if (!row) return res.status(404).json({ error: 'notFound' })
-  const xml = buildOrderXml(
-    {
-      orderNo: row.order_no,
-      createdAt: row.created_at,
-      receiptNo: row.receipt_no,
-      deliveryNote: row.delivery_note || '',
-      billing: row.billing,
-      shippingAddress: row.shipping_address,
-      paymentCode: row.payment_code,
-      shippingCost: Number(row.shipping_cost),
-      items: row.items.map((item) => ({ ...item, unitPrice: Number(item.unitPrice) })),
-    },
-    { number: row.customer_number, email: row.email, salesperson: row.salesperson, vatId: row.vat_id },
-  )
-  res.type('application/xml').attachment(`${row.order_no}.xml`).send(xml)
+  const xml = await loadOrderXml({ query }, req.params.orderNo)
+  if (!xml) return res.status(404).json({ error: 'notFound' })
+  res.type('application/xml').attachment(`${req.params.orderNo}.xml`).send(xml)
 })
 
 router.post('/orders/:orderNo/exported', async (req, res) => {

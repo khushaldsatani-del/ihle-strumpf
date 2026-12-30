@@ -1,5 +1,6 @@
 import { Router } from 'express'
 import { query, transaction } from '../../config/db.js'
+import { exportNewOrders } from '../../integrations/nav/export/orderFolder.js'
 import { loginAllowed, loginSucceeded, requireCustomer } from '../../middleware/auth.js'
 import { checkPassword } from '../../utils/passwords.js'
 import { bcryptCompare, bcryptHash } from '../../utils/passwordThreads.js'
@@ -367,6 +368,7 @@ router.post('/orders', requireCustomer, async (req, res) => {
     )
     return { orderNo }
   })
+  exportNewOrders() // in the background; the customer's answer doesn't wait for it
 
   const lineSum = lines.reduce((sum, line) => sum + line.amount * priceBySku.get(line.sku), 0)
   res.status(201).json({ orderNo: order.orderNo, lines: lines.length, lineSum: Math.round(lineSum * 100) / 100 })
