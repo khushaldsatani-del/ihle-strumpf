@@ -1,9 +1,8 @@
-import { ArrowRight, LockKeyhole } from 'lucide-react'
+import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import LoadingScreen from '../components/LoadingScreen.jsx'
-import PasswordInput from '../components/PasswordInput.jsx'
 import { useAuth } from '../context/contexts.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 
@@ -17,6 +16,7 @@ export default function Login() {
   const location = useLocation()
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState(null)
   const [busy, setBusy] = useState(false)
   usePageTitle(t('login.submit'))
@@ -59,16 +59,33 @@ export default function Login() {
               required
             />
           </div>
-          <PasswordInput
-            id="password"
-            label={t('login.password')}
-            autoComplete="current-password"
-            value={password}
-            onChange={(value) => {
-              setPassword(value)
-              setError(null)
-            }}
-          />
+          <div>
+            <label htmlFor="password" className="field-label">
+              {t('login.password')}
+            </label>
+            <div className="relative">
+              <input
+                id="password"
+                type={showPassword ? 'text' : 'password'}
+                className="field pr-10"
+                autoComplete="current-password"
+                value={password}
+                onChange={(event) => {
+                  setPassword(event.target.value)
+                  setError(null)
+                }}
+                required
+              />
+              <button
+                type="button"
+                className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-1 text-muted hover:text-heading"
+                onClick={() => setShowPassword((value) => !value)}
+                aria-label={t(showPassword ? 'login.hidePassword' : 'login.showPassword')}
+              >
+                {showPassword ? <EyeOff size={17} aria-hidden="true" /> : <Eye size={17} aria-hidden="true" />}
+              </button>
+            </div>
+          </div>
           {error && (
             <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-danger" role="alert">
               {t(`login.errors.${error}`, { defaultValue: t('login.errors.serverError') })}
@@ -78,11 +95,6 @@ export default function Login() {
             <LockKeyhole size={16} aria-hidden="true" />
             {t('login.submit')}
           </button>
-          <p className="text-center text-sm">
-            <Link to="/reset-password" state={{ username }} className="font-semibold text-brand hover:underline">
-              {t('login.forgot')}
-            </Link>
-          </p>
         </form>
         <p className="mt-6 text-center text-xs text-muted">{t('login.note')}</p>
         <div className="mt-6 border-t border-line pt-6 text-center">

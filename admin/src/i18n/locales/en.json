@@ -44,7 +44,6 @@
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "submit": "Log in",
-    "forgot": "Forgot password?",
     "note": "For Ihle Strumpf GmbH staff only.",
     "customer": "Are you a customer? Please use the B2B shop.",
     "toShop": "Go to the shop",
@@ -53,27 +52,6 @@
       "tooManyAttempts": "Too many attempts. Please try again in 15 minutes.",
       "offline": "The server cannot be reached.",
       "serverError": "Login is not possible right now. Please try again later."
-    }
-  },
-  "reset": {
-    "title": "New password",
-    "subtitle": "You will receive a code by email.",
-    "sent": "If the username is correct, the code will arrive by email in a few minutes.",
-    "send": "Send code",
-    "code": "Code from the email",
-    "next": "New password",
-    "rules": "At least {{count}} characters.",
-    "confirm": "Repeat new password",
-    "save": "Save password",
-    "again": "Request a new code",
-    "back": "Back to login",
-    "errors": {
-      "codeInvalid": "The code is wrong or has expired.",
-      "passwordTooShort": "The password needs at least {{count}} characters.",
-      "mismatch": "The two passwords are not the same.",
-      "resetNotSetUp": "The code cannot be sent right now.",
-      "offline": "The server cannot be reached.",
-      "serverError": "This is not possible right now. Please try again later."
     }
   },
   "orders": {

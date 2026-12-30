@@ -51,17 +51,6 @@ export default function AuthProvider({ children }) {
     }
   }, [])
 
-  // New password with the code from the email; logs in. Same return value as login
-  const resetPassword = useCallback(async (body) => {
-    try {
-      const data = await api('/admin/password', { method: 'POST', body })
-      setUser(data.user)
-      return null
-    } catch (error) {
-      return error.code || 'serverError'
-    }
-  }, [])
-
   const logout = useCallback(async () => {
     try {
       await api('/admin/logout', { method: 'POST' })
@@ -74,8 +63,8 @@ export default function AuthProvider({ children }) {
   const expire = useCallback(() => setUser(null), [])
 
   const value = useMemo(
-    () => ({ user, checking, boot, login, resetPassword, logout, expire }),
-    [user, checking, boot, login, resetPassword, logout, expire],
+    () => ({ user, checking, boot, login, logout, expire }),
+    [user, checking, boot, login, logout, expire],
   )
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

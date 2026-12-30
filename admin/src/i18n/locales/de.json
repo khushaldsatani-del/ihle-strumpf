@@ -44,7 +44,6 @@
     "showPassword": "Passwort anzeigen",
     "hidePassword": "Passwort verbergen",
     "submit": "Anmelden",
-    "forgot": "Passwort vergessen?",
     "note": "Nur für Mitarbeitende der Ihle Strumpf GmbH.",
     "customer": "Sind Sie Kunde? Bitte nutzen Sie den B2B-Shop.",
     "toShop": "Zum Shop",
@@ -53,27 +52,6 @@
       "tooManyAttempts": "Zu viele Versuche. Bitte in 15 Minuten erneut versuchen.",
       "offline": "Der Server ist nicht erreichbar.",
       "serverError": "Anmeldung gerade nicht möglich. Bitte später erneut versuchen."
-    }
-  },
-  "reset": {
-    "title": "Neues Passwort",
-    "subtitle": "Sie erhalten einen Code per E-Mail.",
-    "sent": "Wenn der Benutzername stimmt, kommt der Code in wenigen Minuten per E-Mail.",
-    "send": "Code senden",
-    "code": "Code aus der E-Mail",
-    "next": "Neues Passwort",
-    "rules": "Mindestens {{count}} Zeichen.",
-    "confirm": "Neues Passwort wiederholen",
-    "save": "Passwort speichern",
-    "again": "Neuen Code anfordern",
-    "back": "Zurück zur Anmeldung",
-    "errors": {
-      "codeInvalid": "Der Code ist falsch oder abgelaufen.",
-      "passwordTooShort": "Das Passwort braucht mindestens {{count}} Zeichen.",
-      "mismatch": "Die beiden Passwörter sind nicht gleich.",
-      "resetNotSetUp": "Der Code kann gerade nicht gesendet werden.",
-      "offline": "Der Server ist nicht erreichbar.",
-      "serverError": "Das ist gerade nicht möglich. Bitte später erneut versuchen."
     }
   },
   "orders": {
