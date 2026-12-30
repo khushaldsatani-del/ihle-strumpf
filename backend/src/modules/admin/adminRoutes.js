@@ -8,9 +8,10 @@ import { loginAllowed, loginSucceeded, requireAdmin } from '../../middleware/aut
 import { savePhoto } from '../photos/photoService.js'
 import { clearShopCache, navDescriptions } from '../shop/shopRoutes.js'
 import { checkPassword } from '../../utils/passwords.js'
+import { startAdminSession } from '../authentication/adminSession.js'
 import { openMails } from '../authentication/mailQueue.js'
 import { lastLinks } from '../authentication/passwordLinks.js'
-import { ADMIN_COOKIE, cookieOptions, createToken } from '../../utils/session.js'
+import { ADMIN_COOKIE, cookieOptions } from '../../utils/session.js'
 import { STANDARD_VAT_RATE } from '../../utils/vat.js'
 import { resetData, resetParts } from './resetData.js'
 
@@ -35,9 +36,7 @@ router.post('/login', async (req, res) => {
   const ok = await checkPassword(password, rows[0]?.password_hash)
   if (!ok) return res.status(401).json({ error: 'wrongCredentials' })
   await loginSucceeded(account, req)
-  const user = { role: 'admin', username: rows[0].username, name: rows[0].name }
-  res.cookie(ADMIN_COOKIE, createToken(user), cookieOptions())
-  res.json({ user })
+  res.json({ user: startAdminSession(res, rows[0]) })
 })
 
 router.post('/logout', (req, res) => {

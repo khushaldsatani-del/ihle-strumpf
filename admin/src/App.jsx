@@ -17,6 +17,7 @@ import OrderDetail from './pages/OrderDetail.jsx'
 import Orders from './pages/Orders.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
 import Products from './pages/Products.jsx'
+import ResetPassword from './pages/ResetPassword.jsx'
 
 // Every admin page needs a login; after logging in, the admin lands on the page they asked for.
 // The data is only loaded once someone is logged in; until then the start screen shows the progress.
@@ -34,6 +35,7 @@ export default function App() {
     <AuthProvider>
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route
           element={
             <RequireAuth>

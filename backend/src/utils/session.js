@@ -15,6 +15,14 @@ const sign = (payload) => createHmac('sha256', SECRET).update(payload).digest('b
 // Short mark of a password hash for the login cookie (see modules/authentication/customerSession.js)
 export const passwordMark = (hash) => sign(`password:${hash}`).slice(0, 16)
 
+// Keyed hash of an emailed admin code: with only 10^6 codes, a plain hash could be turned back by trying them all
+export const adminCodeHash = (username, code) => sign(`admin-code:${username}:${code}`)
+
+export function sameHash(a, b) {
+  const [first, second] = [Buffer.from(a), Buffer.from(b)]
+  return first.length === second.length && timingSafeEqual(first, second)
+}
+
 export function createToken(data) {
   const payload = Buffer.from(JSON.stringify({ ...data, exp: Date.now() + MAX_AGE_MS })).toString('base64url')
   return `${payload}.${sign(payload)}`
@@ -23,9 +31,7 @@ export function createToken(data) {
 export function readToken(token) {
   if (typeof token !== 'string' || !token.includes('.')) return null
   const [payload, signature] = token.split('.')
-  const expected = Buffer.from(sign(payload))
-  const given = Buffer.from(signature || '')
-  if (given.length !== expected.length || !timingSafeEqual(given, expected)) return null
+  if (!sameHash(sign(payload), signature || '')) return null
   try {
     const data = JSON.parse(Buffer.from(payload, 'base64url').toString())
     return data.exp > Date.now() ? data : null

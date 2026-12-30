@@ -36,7 +36,7 @@ export function afterFailure({ code, attempts, ageMs }) {
 }
 
 // A computer that is connected to the real database for development must not send the shop's emails
-const enabled = () => mailReady() && (process.env.NODE_ENV === 'production' || isLocalDatabase)
+export const mailEnabled = () => mailReady() && (process.env.NODE_ENV === 'production' || isLocalDatabase)
 
 // ---------- adding ----------
 
@@ -45,7 +45,7 @@ const enabled = () => mailReady() && (process.env.NODE_ENV === 'production' || i
 export async function requestLink(customer, language) {
   const email = firstEmail(customer.email)
   if (!email) return { step: 'noEmail' }
-  if (!enabled()) return { step: 'mailFailed' }
+  if (!mailEnabled()) return { step: 'mailFailed' }
 
   const step = await transaction(async (client) => {
     // one request per customer at a time, so parallel requests can't get around the brakes
@@ -91,7 +91,7 @@ let pausedUntil = 0
 
 // Starts a round of sending, now or after a while
 function wake(delay = 0) {
-  if (stopping || !enabled()) return
+  if (stopping || !mailEnabled()) return
   clearTimeout(timer)
   if (delay > 0) {
     timer = setTimeout(wake, delay)

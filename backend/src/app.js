@@ -4,6 +4,7 @@ import express from 'express'
 import { requireAdmin } from './middleware/auth.js'
 import adminRoutes from './modules/admin/adminRoutes.js'
 import { adminAccess, shopAccess } from './modules/authentication/accessRoutes.js'
+import adminPassword from './modules/authentication/adminPassword.js'
 import { shopDealers } from './modules/content/dealersRoutes.js'
 import { adminJobs, shopJobs } from './modules/content/jobsRoutes.js'
 import { adminNews, shopNews } from './modules/content/newsRoutes.js'
@@ -54,6 +55,8 @@ app.use('/api/shop', shopRoutes)
 app.use('/api/admin/news', requireAdmin, adminNews)
 app.use('/api/admin/jobs', requireAdmin, adminJobs)
 app.use('/api/admin/access', requireAdmin, adminAccess)
+// "Forgot password?" of the admin panel: works without a login
+app.use('/api/admin/password', adminPassword)
 app.use('/api/admin', adminRoutes)
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'notFound' }))

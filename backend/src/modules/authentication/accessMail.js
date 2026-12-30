@@ -92,9 +92,9 @@ const TEXTS = {
   },
 }
 
-const SENDER = ['Ihle Strumpf', 'Telefon: +49 37369 84690', 'info@ihle-strumpf.de']
+export const SENDER = ['Ihle Strumpf', 'Telefon: +49 37369 84690', 'info@ihle-strumpf.de']
 
-const escapeHtml = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+export const escapeHtml = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export function accessMail({ language, number, link, hours }) {
   const text = Object.hasOwn(TEXTS, language) ? TEXTS[language] : TEXTS.de

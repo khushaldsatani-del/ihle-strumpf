@@ -1,10 +1,13 @@
 import { createHash } from 'node:crypto'
 import { query } from '../config/db.js'
-import { ADMIN_COOKIE, CUSTOMER_COOKIE, readToken } from '../utils/session.js'
+import { ADMIN_COOKIE, CUSTOMER_COOKIE, passwordMark, readToken } from '../utils/session.js'
 
-export function requireAdmin(req, res, next) {
+// The login ends when the password has changed since then or the admin no longer exists (see startAdminSession)
+export async function requireAdmin(req, res, next) {
   const session = readToken(req.cookies?.[ADMIN_COOKIE])
   if (session?.role !== 'admin') return res.status(401).json({ error: 'notLoggedIn' })
+  const { rows } = await query('SELECT password_hash FROM admin_users WHERE username = $1', [session.username])
+  if (!rows[0] || session.pw !== passwordMark(rows[0].password_hash)) return res.status(401).json({ error: 'notLoggedIn' })
   req.admin = session
   next()
 }
