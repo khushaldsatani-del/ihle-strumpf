@@ -4,12 +4,12 @@ import { useTranslation } from 'react-i18next'
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { AuthPage, FormError } from '../components/auth/AuthPage.jsx'
 import PasswordField from '../components/auth/PasswordField.jsx'
+import PasswordRules from '../components/auth/PasswordRules.jsx'
 import { PageLoader } from '../components/common/Loading.jsx'
 import RollText from '../components/common/RollText.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { api } from '../utils/api.js'
-
-const MIN_PASSWORD = 8
+import { MIN_PASSWORD, passwordOk } from '../utils/passwordRules.js'
 
 /**
  * Page behind the link in the email (/set-password?token=…): the customer chooses a password and is logged in.
@@ -52,7 +52,7 @@ export default function SetPassword() {
   const onSubmit = async (event) => {
     event.preventDefault()
     if (saving) return
-    if (form.next.length < MIN_PASSWORD) return setError('passwordTooShort')
+    if (!passwordOk(form.next)) return setError('passwordTooWeak')
     if (form.next !== form.confirm) return setError('mismatch')
     setSaving(true)
     const failure = await setPasswordWithLink(token, form.next)
@@ -66,7 +66,7 @@ export default function SetPassword() {
 
   const errorText = (code) => {
     if (code === 'maintenance') return t('login.access.maintenance')
-    return ['passwordTooShort', 'mismatch', 'offline'].includes(code) ? t(`settings.password.errors.${code}`, { count: MIN_PASSWORD }) : t('login.access.generic')
+    return ['passwordTooShort', 'passwordTooWeak', 'mismatch', 'offline'].includes(code) ? t(`settings.password.errors.${code}`, { count: MIN_PASSWORD }) : t('login.access.generic')
   }
 
   if (link.status !== 'ready') {
@@ -105,12 +105,10 @@ export default function SetPassword() {
           onChange={field('next')}
           autoComplete="new-password"
           autoFocus
-          invalid={error === 'passwordTooShort'}
+          invalid={error === 'passwordTooShort' || error === 'passwordTooWeak'}
           describedBy={`${id}-rules${error ? ` ${id}-error` : ''}`}
         />
-        <p id={`${id}-rules`} className="mt-2 text-sm text-body">
-          {t('settings.password.rules', { count: MIN_PASSWORD })}
-        </p>
+        <PasswordRules id={`${id}-rules`} password={form.next} />
         <PasswordField
           id={`${id}-confirm`}
           label={t('settings.password.confirm')}

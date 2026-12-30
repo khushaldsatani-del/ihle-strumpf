@@ -720,13 +720,21 @@
       "current": "Nuvarande lösenord",
       "new": "Nytt lösenord",
       "confirm": "Upprepa nytt lösenord",
-      "rules": "Minst {{count}} tecken.",
+      "rules": {
+        "length": "Minst {{count}} tecken",
+        "upper": "En stor bokstav",
+        "lower": "En liten bokstav",
+        "digit": "En siffra",
+        "special": "Ett specialtecken, t.ex. ! ? #",
+        "met": "uppfyllt"
+      },
       "save": "Spara lösenord",
       "saving": "Sparar …",
       "saved": "Ditt lösenord har ändrats. Använd det nya lösenordet när du loggar in från och med nu.",
       "errors": {
         "wrongPassword": "Det nuvarande lösenordet är fel.",
         "passwordTooShort": "Det nya lösenordet måste vara minst {{count}} tecken långt.",
+        "passwordTooWeak": "Det nya lösenordet uppfyller inte alla regler än.",
         "mismatch": "De två nya lösenorden stämmer inte överens.",
         "samePassword": "Det nya lösenordet måste skilja sig från det nuvarande.",
         "tooManyAttempts": "För många misslyckade försök. Försök igen om några minuter.",

@@ -742,13 +742,21 @@
       "current": "Současné heslo",
       "new": "Nové heslo",
       "confirm": "Zopakujte nové heslo",
-      "rules": "Alespoň {{count}} znaků.",
+      "rules": {
+        "length": "Alespoň {{count}} znaků",
+        "upper": "Jedno velké písmeno",
+        "lower": "Jedno malé písmeno",
+        "digit": "Jedna číslice",
+        "special": "Jeden speciální znak, např. ! ? #",
+        "met": "splněno"
+      },
       "save": "Uložit heslo",
       "saving": "Ukládání …",
       "saved": "Vaše heslo bylo změněno. Od teď se přihlašujte novým heslem.",
       "errors": {
         "wrongPassword": "Současné heslo není správné.",
         "passwordTooShort": "Nové heslo musí mít alespoň {{count}} znaků.",
+        "passwordTooWeak": "Nové heslo zatím nesplňuje všechna pravidla.",
         "mismatch": "Obě nová hesla se neshodují.",
         "samePassword": "Nové heslo se musí lišit od současného.",
         "tooManyAttempts": "Příliš mnoho neúspěšných pokusů. Zkuste to prosím za několik minut.",

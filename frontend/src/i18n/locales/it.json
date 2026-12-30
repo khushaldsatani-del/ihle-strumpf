@@ -720,13 +720,21 @@
       "current": "Password attuale",
       "new": "Nuova password",
       "confirm": "Ripeti la nuova password",
-      "rules": "Almeno {{count}} caratteri.",
+      "rules": {
+        "length": "Almeno {{count}} caratteri",
+        "upper": "Una lettera maiuscola",
+        "lower": "Una lettera minuscola",
+        "digit": "Un numero",
+        "special": "Un carattere speciale, ad es. ! ? #",
+        "met": "soddisfatto"
+      },
       "save": "Salva password",
       "saving": "Salvataggio …",
       "saved": "La tua password è stata cambiata. D’ora in poi usa la nuova password per accedere.",
       "errors": {
         "wrongPassword": "La password attuale non è corretta.",
         "passwordTooShort": "La nuova password deve contenere almeno {{count}} caratteri.",
+        "passwordTooWeak": "La nuova password non rispetta ancora tutte le regole.",
         "mismatch": "Le due nuove password non coincidono.",
         "samePassword": "La nuova password deve essere diversa da quella attuale.",
         "tooManyAttempts": "Troppi tentativi non riusciti. Riprova tra qualche minuto.",

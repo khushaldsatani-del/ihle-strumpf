@@ -3,6 +3,7 @@ import { Router } from 'express'
 import { query, transaction } from '../../config/db.js'
 import { loginSucceeded } from '../../middleware/auth.js'
 import { sendMail } from '../../utils/mailer.js'
+import { MIN_ADMIN_PASSWORD, passwordProblem } from '../../utils/passwordRules.js'
 import { bcryptHash } from '../../utils/passwordThreads.js'
 import { adminCodeHash, sameHash } from '../../utils/session.js'
 import { adminCodeMail } from './adminCodeMail.js'
@@ -20,8 +21,6 @@ const MAX_TRIES = 5 // wrong tries per code
 const MIN_GAP = '1 minute'
 const MAX_PER_HOUR = 5
 const MAX_PER_DAY = 10
-const MIN_PASSWORD = 10 // as in scripts/createAdmin.js
-const MAX_PASSWORD = 200
 
 const router = Router()
 const readUsername = (req) => String(req.body?.username || '').trim().toLowerCase()
@@ -67,7 +66,8 @@ router.post('/', async (req, res) => {
   const username = readUsername(req)
   const code = String(req.body?.code || '').replace(/\s/g, '')
   const password = String(req.body?.password || '')
-  if (password.length < MIN_PASSWORD || password.length > MAX_PASSWORD) return res.status(400).json({ error: 'passwordTooShort' })
+  const problem = passwordProblem(password, MIN_ADMIN_PASSWORD)
+  if (problem) return res.status(400).json({ error: problem })
 
   // The try is counted before the code is compared, so many guesses sent at the same moment can't slip through
   const { rows } = await query(

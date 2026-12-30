@@ -720,13 +720,21 @@
       "current": "Mot de passe actuel",
       "new": "Nouveau mot de passe",
       "confirm": "Répéter le nouveau mot de passe",
-      "rules": "Au moins {{count}} caractères.",
+      "rules": {
+        "length": "Au moins {{count}} caractères",
+        "upper": "Une lettre majuscule",
+        "lower": "Une lettre minuscule",
+        "digit": "Un chiffre",
+        "special": "Un caractère spécial, p. ex. ! ? #",
+        "met": "rempli"
+      },
       "save": "Enregistrer le mot de passe",
       "saving": "Enregistrement …",
       "saved": "Votre mot de passe a été modifié. Utilisez désormais le nouveau mot de passe pour vous connecter.",
       "errors": {
         "wrongPassword": "Le mot de passe actuel est incorrect.",
         "passwordTooShort": "Le nouveau mot de passe doit contenir au moins {{count}} caractères.",
+        "passwordTooWeak": "Le nouveau mot de passe ne respecte pas encore toutes les règles.",
         "mismatch": "Les deux nouveaux mots de passe ne correspondent pas.",
         "samePassword": "Le nouveau mot de passe doit être différent de l’actuel.",
         "tooManyAttempts": "Trop de tentatives échouées. Réessayez dans quelques minutes.",

@@ -720,13 +720,21 @@
       "current": "Current password",
       "new": "New password",
       "confirm": "Repeat new password",
-      "rules": "At least {{count}} characters.",
+      "rules": {
+        "length": "At least {{count}} characters",
+        "upper": "One uppercase letter",
+        "lower": "One lowercase letter",
+        "digit": "One number",
+        "special": "One special character, e.g. ! ? #",
+        "met": "met"
+      },
       "save": "Save password",
       "saving": "Saving …",
       "saved": "Your password has been changed. Use the new password from now on to log in.",
       "errors": {
         "wrongPassword": "The current password is not correct.",
         "passwordTooShort": "The new password must be at least {{count}} characters long.",
+        "passwordTooWeak": "The new password does not meet all the rules yet.",
         "mismatch": "The two new passwords do not match.",
         "samePassword": "The new password must be different from the current one.",
         "tooManyAttempts": "Too many failed attempts. Please try again in a few minutes.",

@@ -2,6 +2,7 @@ import { Router } from 'express'
 import { query, transaction } from '../../config/db.js'
 import { exportNewOrders } from '../../integrations/nav/export/orderFolder.js'
 import { loginAllowed, loginSucceeded, requireCustomer } from '../../middleware/auth.js'
+import { passwordProblem } from '../../utils/passwordRules.js'
 import { checkPassword } from '../../utils/passwords.js'
 import { bcryptCompare, bcryptHash } from '../../utils/passwordThreads.js'
 import { CUSTOMER_COOKIE, cookieOptions } from '../../utils/session.js'
@@ -179,7 +180,8 @@ router.post('/password', requireCustomer, async (req, res) => {
   const currentPassword = String(req.body?.currentPassword || '')
   const newPassword = String(req.body?.newPassword || '')
   const account = `customer:${req.customer.number}`
-  if (newPassword.length < 8 || newPassword.length > 200) return res.status(400).json({ error: 'passwordTooShort' })
+  const problem = passwordProblem(newPassword)
+  if (problem) return res.status(400).json({ error: problem })
 
   const customer = await sessionCustomer(req)
   if (!customer) return res.status(401).json({ error: 'notLoggedIn' })

@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import { transaction } from '../../config/db.js'
 import { loginLimiter, loginSucceeded, visitor } from '../../middleware/auth.js'
+import { passwordProblem } from '../../utils/passwordRules.js'
 import { bcryptHash } from '../../utils/passwordThreads.js'
 import { toUser } from '../shop/shopRoutes.js'
 import { loadCustomer, startSession } from './customerSession.js'
@@ -66,7 +67,8 @@ shopAccess.post('/check', async (req, res) => {
 // Sets the password with a link and logs the customer in
 shopAccess.post('/password', async (req, res) => {
   const password = typeof req.body?.password === 'string' ? req.body.password : ''
-  if (password.length < 8 || password.length > 200) return res.status(400).json({ error: 'passwordTooShort' })
+  const problem = passwordProblem(password)
+  if (problem) return res.status(400).json({ error: problem })
   // the slow password hash only for links that work
   const owner = await linkCustomer(req.body?.token)
   if (!owner) return res.status(410).json({ error: 'linkInvalid' })

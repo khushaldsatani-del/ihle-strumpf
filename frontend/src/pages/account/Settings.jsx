@@ -3,16 +3,17 @@ import { ChevronRight, CircleAlert, CircleCheck, Globe, KeyRound, LayoutGrid, Li
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import PasswordField from '../../components/auth/PasswordField.jsx'
+import PasswordRules from '../../components/auth/PasswordRules.jsx'
 import { PageLoader } from '../../components/common/Loading.jsx'
 import RollText from '../../components/common/RollText.jsx'
 import { Flag } from '../../components/layout/Flag.jsx'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { LANGUAGES, setLanguage } from '../../i18n/index.js'
 import { api } from '../../utils/api.js'
+import { MIN_PASSWORD, passwordOk } from '../../utils/passwordRules.js'
 import { PAGE_SIZES, readStoredPageSize, readStoredView, storePageSize, storeView } from '../../utils/preferences.js'
 
 const PHONE = '+49 37369 84690'
-const MIN_PASSWORD = 8
 
 // White card with an icon heading, used for every section of the page
 function Card({ icon: Icon, title, intro, children, className = '' }) {
@@ -79,7 +80,7 @@ function PasswordForm() {
   const onSubmit = async (event) => {
     event.preventDefault()
     if (status === 'saving') return
-    if (form.next.length < MIN_PASSWORD) return setStatus('passwordTooShort')
+    if (!passwordOk(form.next)) return setStatus('passwordTooWeak')
     if (form.next !== form.confirm) return setStatus('mismatch')
 
     setStatus('saving')
@@ -88,7 +89,7 @@ function PasswordForm() {
       setForm(EMPTY_FORM)
       setStatus('saved')
     } catch (error) {
-      const known = ['wrongPassword', 'passwordTooShort', 'samePassword', 'tooManyAttempts', 'offline', 'notLoggedIn']
+      const known = ['wrongPassword', 'passwordTooShort', 'passwordTooWeak', 'samePassword', 'tooManyAttempts', 'offline', 'notLoggedIn']
       setStatus(known.includes(error.code) ? error.code : 'generic')
     }
   }
@@ -112,12 +113,10 @@ function PasswordForm() {
         value={form.next}
         onChange={field('next')}
         autoComplete="new-password"
-        invalid={status === 'passwordTooShort' || status === 'samePassword'}
+        invalid={['passwordTooShort', 'passwordTooWeak', 'samePassword'].includes(status)}
         describedBy={`${id}-rules${failed ? ` ${id}-message` : ''}`}
       />
-      <p id={`${id}-rules`} className="mt-2 text-sm text-body">
-        {t('settings.password.rules', { count: MIN_PASSWORD })}
-      </p>
+      <PasswordRules id={`${id}-rules`} password={form.next} />
       <PasswordField
         id={`${id}-confirm`}
         label={t('settings.password.confirm')}

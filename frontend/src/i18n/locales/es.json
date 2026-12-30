@@ -720,13 +720,21 @@
       "current": "Contraseña actual",
       "new": "Nueva contraseña",
       "confirm": "Repetir la nueva contraseña",
-      "rules": "Al menos {{count}} caracteres.",
+      "rules": {
+        "length": "Al menos {{count}} caracteres",
+        "upper": "Una letra mayúscula",
+        "lower": "Una letra minúscula",
+        "digit": "Un número",
+        "special": "Un carácter especial, p. ej. ! ? #",
+        "met": "cumplido"
+      },
       "save": "Guardar contraseña",
       "saving": "Guardando …",
       "saved": "Tu contraseña se ha cambiado. A partir de ahora usa la nueva contraseña para iniciar sesión.",
       "errors": {
         "wrongPassword": "La contraseña actual no es correcta.",
         "passwordTooShort": "La nueva contraseña debe tener al menos {{count}} caracteres.",
+        "passwordTooWeak": "La nueva contraseña todavía no cumple todas las reglas.",
         "mismatch": "Las dos contraseñas nuevas no coinciden.",
         "samePassword": "La nueva contraseña debe ser distinta de la actual.",
         "tooManyAttempts": "Demasiados intentos fallidos. Inténtalo de nuevo en unos minutos.",

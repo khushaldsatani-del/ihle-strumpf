@@ -720,13 +720,21 @@
       "current": "Aktuelles Passwort",
       "new": "Neues Passwort",
       "confirm": "Neues Passwort wiederholen",
-      "rules": "Mindestens {{count}} Zeichen.",
+      "rules": {
+        "length": "Mindestens {{count}} Zeichen",
+        "upper": "Ein Großbuchstabe",
+        "lower": "Ein Kleinbuchstabe",
+        "digit": "Eine Zahl",
+        "special": "Ein Sonderzeichen, z. B. ! ? #",
+        "met": "erfüllt"
+      },
       "save": "Passwort speichern",
       "saving": "Wird gespeichert …",
       "saved": "Ihr Passwort wurde geändert. Verwenden Sie ab jetzt das neue Passwort zum Anmelden.",
       "errors": {
         "wrongPassword": "Das aktuelle Passwort ist nicht korrekt.",
         "passwordTooShort": "Das neue Passwort muss mindestens {{count}} Zeichen lang sein.",
+        "passwordTooWeak": "Das neue Passwort erfüllt noch nicht alle Regeln.",
         "mismatch": "Die beiden neuen Passwörter stimmen nicht überein.",
         "samePassword": "Das neue Passwort muss sich vom aktuellen unterscheiden.",
         "tooManyAttempts": "Zu viele Fehlversuche. Bitte versuchen Sie es in einigen Minuten erneut.",

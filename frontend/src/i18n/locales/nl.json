@@ -720,13 +720,21 @@
       "current": "Huidig wachtwoord",
       "new": "Nieuw wachtwoord",
       "confirm": "Nieuw wachtwoord herhalen",
-      "rules": "Minstens {{count}} tekens.",
+      "rules": {
+        "length": "Minstens {{count}} tekens",
+        "upper": "Een hoofdletter",
+        "lower": "Een kleine letter",
+        "digit": "Een cijfer",
+        "special": "Een speciaal teken, bijv. ! ? #",
+        "met": "voldaan"
+      },
       "save": "Wachtwoord opslaan",
       "saving": "Wordt opgeslagen …",
       "saved": "Je wachtwoord is gewijzigd. Gebruik voortaan het nieuwe wachtwoord om in te loggen.",
       "errors": {
         "wrongPassword": "Het huidige wachtwoord is onjuist.",
         "passwordTooShort": "Het nieuwe wachtwoord moet minstens {{count}} tekens lang zijn.",
+        "passwordTooWeak": "Het nieuwe wachtwoord voldoet nog niet aan alle regels.",
         "mismatch": "De twee nieuwe wachtwoorden komen niet overeen.",
         "samePassword": "Het nieuwe wachtwoord moet verschillen van het huidige.",
         "tooManyAttempts": "Te veel mislukte pogingen. Probeer het over een paar minuten opnieuw.",
