@@ -31,7 +31,7 @@ node --env-file=.env.test src/scripts/migrate.js
 node --env-file=.env.test src/scripts/importFile.js <nav_ShopItems.xml> --apply
 node --env-file=.env.test src/scripts/importFile.js <nav_ShopCustomers.xml> --apply
 node --env-file=.env.test src/scripts/uploadPhotos.js "<photo folder>"
-node --env-file=.env.test src/server.js
+LOGIN_ONLY_FOR=all node --env-file=.env.test src/server.js
 ```
 
 Shop and admin against it: `API_TARGET=http://localhost:5001 npx vite --port 5175` (in `frontend/`), same with

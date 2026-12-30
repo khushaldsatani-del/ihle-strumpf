@@ -6,6 +6,7 @@ import { bcryptCompare, bcryptHash } from '../../utils/passwordThreads.js'
 import { CUSTOMER_COOKIE, cookieOptions } from '../../utils/session.js'
 import { STANDARD_VAT_RATE, vatRate } from '../../utils/vat.js'
 import { loadCustomer, sessionCustomer, startSession } from '../authentication/customerSession.js'
+import { loginOpen } from '../authentication/maintenance.js'
 
 // Shop API. The catalogue is public and never contains prices; prices, the customer's addresses and
 // ordering need a customer login (Ihle's rule: prices are never sent to guests).
@@ -144,6 +145,7 @@ export const toUser = (row) => ({
 router.post('/login', async (req, res) => {
   const number = String(req.body?.customerNumber || '').trim()
   const password = String(req.body?.password || '')
+  if (!loginOpen(number)) return res.status(503).json({ error: 'maintenance' })
   const account = `customer:${number}`
   if (!(await loginAllowed(account, req))) return res.status(429).json({ error: 'tooManyAttempts' })
 

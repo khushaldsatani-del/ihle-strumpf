@@ -5,6 +5,7 @@ import { bcryptHash } from '../../utils/passwordThreads.js'
 import { toUser } from '../shop/shopRoutes.js'
 import { loadCustomer, startSession } from './customerSession.js'
 import { requestLink } from './mailQueue.js'
+import { loginOpen } from './maintenance.js'
 import { copyLink, emailLink, linkCustomer, usePasswordLink } from './passwordLinks.js'
 
 // Customer access as agreed with Ihle (Mike, 22.12.2026): the customer types their number; without a password yet they
@@ -28,9 +29,10 @@ async function overLimit(limits) {
 }
 
 // Body: { customerNumber, forgot, language } → { step }:
-//   password | linkSent, alreadySent (with the masked email) | noEmail | mailFailed | blocked | unknown
+//   password | linkSent, alreadySent (with the masked email) | noEmail | mailFailed | blocked | unknown | maintenance
 shopAccess.post('/start', async (req, res) => {
   const number = String(req.body?.customerNumber ?? '').trim()
+  if (!loginOpen(number)) return res.json({ step: 'maintenance' })
   const lookups = [
     [`lookup:${visitor(req)}`, MAX_UNKNOWN],
     [`lookup-ip:${req.ip}`, MAX_UNKNOWN_IP],
@@ -56,6 +58,7 @@ shopAccess.post('/start', async (req, res) => {
 shopAccess.post('/check', async (req, res) => {
   const customer = await linkCustomer(req.body?.token)
   if (!customer) return res.status(410).json({ error: 'linkInvalid' })
+  if (!loginOpen(customer.number)) return res.status(503).json({ error: 'maintenance' })
   const { customerNumber, company } = toUser(customer)
   res.json({ customerNumber, company })
 })
@@ -65,7 +68,9 @@ shopAccess.post('/password', async (req, res) => {
   const password = typeof req.body?.password === 'string' ? req.body.password : ''
   if (password.length < 8 || password.length > 200) return res.status(400).json({ error: 'passwordTooShort' })
   // the slow password hash only for links that work
-  if (!(await linkCustomer(req.body?.token))) return res.status(410).json({ error: 'linkInvalid' })
+  const owner = await linkCustomer(req.body?.token)
+  if (!owner) return res.status(410).json({ error: 'linkInvalid' })
+  if (!loginOpen(owner.number)) return res.status(503).json({ error: 'maintenance' })
   const customer = await usePasswordLink(req.body.token, await bcryptHash(password))
   if (!customer) return res.status(410).json({ error: 'linkInvalid' })
   await loginSucceeded(`customer:${customer.number}`, req)

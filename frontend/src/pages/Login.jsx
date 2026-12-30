@@ -15,11 +15,6 @@ const ERROR_TEXTS = {
   offline: 'settings.password.errors.offline',
 }
 
-// While the password emails don't work: a maintenance message instead of "email is on its way" or "could not be sent".
-// Set to false to get the normal messages back.
-const EMAIL_MAINTENANCE = true
-const EMAIL_STEPS = ['linkSent', 'alreadySent', 'mailFailed']
-
 // Look of a message: icon, its colour, background
 const LOOKS = {
   sent: { Icon: MailCheck, color: 'text-[#3f7a4f]', background: 'bg-[#f1f6ef]' },
@@ -107,7 +102,7 @@ export default function Login() {
     setBusy(false)
     // back to the page the customer came from, otherwise to the products
     if (!failure) navigate(location.state?.from ?? '/products', { replace: true })
-    else if (failure === 'blocked') setResult({ step: 'blocked' })
+    else if (failure === 'blocked' || failure === 'maintenance') setResult({ step: failure })
     else setError(failure)
   }
 
@@ -138,10 +133,9 @@ export default function Login() {
   }
 
   if (step !== 'number' && step !== 'password') {
-    const message = EMAIL_MAINTENANCE && EMAIL_STEPS.includes(step) ? 'maintenance' : step
     return (
       <AuthPage title={t('login.title')}>
-        <Notice key={message} step={message} email={result.email} onBack={restart} />
+        <Notice key={step} step={step} email={result.email} onBack={restart} />
       </AuthPage>
     )
   }

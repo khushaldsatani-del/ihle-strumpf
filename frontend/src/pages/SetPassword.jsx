@@ -64,8 +64,10 @@ export default function SetPassword() {
 
   if (link.status === 'checking') return <PageLoader />
 
-  const errorText = (code) =>
-    ['passwordTooShort', 'mismatch', 'offline'].includes(code) ? t(`settings.password.errors.${code}`, { count: MIN_PASSWORD }) : t('login.access.generic')
+  const errorText = (code) => {
+    if (code === 'maintenance') return t('login.access.maintenance')
+    return ['passwordTooShort', 'mismatch', 'offline'].includes(code) ? t(`settings.password.errors.${code}`, { count: MIN_PASSWORD }) : t('login.access.generic')
+  }
 
   if (link.status !== 'ready') {
     const invalid = link.status === 'invalid'

@@ -1,6 +1,7 @@
 import { isLocalDatabase, query, transaction } from '../../config/db.js'
 import { mailReady } from '../../utils/mailer.js'
 import { loadCustomer } from './customerSession.js'
+import { loginOpen } from './maintenance.js'
 import { deliverLink, firstEmail, maskEmail } from './passwordLinks.js'
 
 // The waiting list for emails with a password link (table mail_queue, migration 012). The login page only adds a row;
@@ -141,6 +142,8 @@ async function takeJob() {
 }
 
 async function send(job) {
+  // asked for before the login maintenance: the link would only lead to the maintenance message
+  if (!loginOpen(job.customer_number)) return giveUp(job, 'maintenance')
   // the customer as they are now: blocked or changed meanwhile
   const customer = await loadCustomer(job.customer_number)
   const email = firstEmail(customer?.email)
