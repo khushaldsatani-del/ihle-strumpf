@@ -20,7 +20,7 @@ function Sidebar({ onNavigate }) {
   const { t } = useTranslation()
   const { orders } = useData()
   // Orders NAV has not collected yet
-  const counts = { orders: orders.filter((order) => order.status === 'new').length }
+  const counts = { orders: orders.filter((order) => order.status !== 'exported').length }
 
   return (
     <div className="flex h-full flex-col">

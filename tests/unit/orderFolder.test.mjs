@@ -7,7 +7,7 @@ import { after, before, describe, it } from 'node:test'
 
 // only the file writing is tested; the module needs a database address to load, but never connects to it
 process.env.DATABASE_URL ||= 'postgres://nobody@127.0.0.1:1/none'
-const { writeOrderFile } = await import('../../backend/src/integrations/nav/export/orderFolder.js')
+const { orderFiles, writeOrderFile } = await import('../../backend/src/integrations/nav/export/orderFolder.js')
 
 describe('writeOrderFile', () => {
   let folder
@@ -29,5 +29,22 @@ describe('writeOrderFile', () => {
 
   it('fails when the folder is missing, so the order stays waiting', async () => {
     await assert.rejects(writeOrderFile(path.join(folder, 'missing'), '1300100003', '<order/>'), { code: 'ENOENT' })
+  })
+})
+
+describe('orderFiles', () => {
+  let folder
+  before(async () => (folder = await mkdtemp(path.join(tmpdir(), 'nav-orders-'))))
+  after(() => rm(folder, { recursive: true, force: true }))
+
+  it('lists the orders waiting for NAV and leaves other files out', async () => {
+    assert.deepEqual([...(await orderFiles(folder))], [])
+    await writeFile(path.join(folder, '1300100001.xml'), '<order/>')
+    await writeFile(path.join(folder, '.htaccess'), 'Deny from all')
+    assert.deepEqual([...(await orderFiles(folder))], ['1300100001'])
+  })
+
+  it('fails when the folder is missing, so no order counts as collected', async () => {
+    await assert.rejects(orderFiles(path.join(folder, 'missing')), { code: 'ENOENT' })
   })
 })

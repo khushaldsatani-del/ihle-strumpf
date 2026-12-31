@@ -37,3 +37,9 @@ export const priceFieldFor = (priceGroup) =>
   PRICE_GROUPS.find((group) => group.code === priceGroup)?.priceField || 'price'
 
 export const priceFor = (variant, customer) => variant[priceFieldFor(customer?.priceGroup)]
+
+// An order on its way to NAV:
+//   new       no file for NAV yet
+//   provided  the XML waits on the server until NAV collects it
+//   exported  NAV has collected it
+export const ORDER_STATUSES = ['new', 'provided', 'exported']

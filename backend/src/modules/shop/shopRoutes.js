@@ -255,7 +255,8 @@ router.get('/orders', requireCustomer, async (req, res) => {
         // NULL shipping address = delivered to the billing address
         delivery: shopAddress(row.shipping_address || row.billing, row.shipping_address ? 'delivery' : 'billing'),
         deliveryNote: row.delivery_note,
-        status: row.status,
+        // provided = the file waits for NAV: for the customer the order is still only received
+        status: row.status === 'provided' ? 'new' : row.status,
         items,
         total: Math.round(items.reduce((sum, item) => sum + item.amount * item.unitPrice, 0) * 100) / 100,
       }

@@ -8,7 +8,7 @@ import { useData } from '../context/contexts.js'
 import usePaged from '../hooks/usePaged.js'
 import { formatDateTime, formatMoney } from '../utils/format.js'
 import { customerName } from '../utils/names.js'
-import { orderTotals } from '../utils/orders.js'
+import { ORDER_STATUSES, orderTotals } from '../utils/orders.js'
 import { matchesSearch } from '../utils/search.js'
 
 const PERIODS = { all: Infinity, 7: 7, 30: 30, 90: 90 }
@@ -66,8 +66,11 @@ export default function Orders() {
           <div className="flex gap-3 sm:ml-auto">
             <select className="field sm:w-44" value={status} onChange={(event) => setParam('status', event.target.value)} aria-label={t('orders.statusLabel')}>
               <option value="all">{t('orders.allStatuses')}</option>
-              <option value="new">{t('orders.status.new')}</option>
-              <option value="exported">{t('orders.status.exported')}</option>
+              {ORDER_STATUSES.map((key) => (
+                <option key={key} value={key}>
+                  {t(`orders.status.${key}`)}
+                </option>
+              ))}
             </select>
             <select className="field sm:w-44" value={period} onChange={(event) => setParam('period', event.target.value)} aria-label={t('orders.period')}>
               {Object.keys(PERIODS).map((key) => (

@@ -3,7 +3,7 @@ import { colorHex } from '../data/colors.js'
 import { accessState } from '../utils/access.js'
 import { Badge } from './ui.jsx'
 
-const ORDER_TONES = { new: 'warn', exported: 'ok' }
+const ORDER_TONES = { new: 'warn', provided: 'brand', exported: 'ok' }
 
 export function OrderStatus({ status }) {
   const { t } = useTranslation()

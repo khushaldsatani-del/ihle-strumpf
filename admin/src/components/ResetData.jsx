@@ -67,7 +67,7 @@ function ResetDialog({ onClose, onDone }) {
     photos: photoStats.total,
   }
   const logins = customers.filter((customer) => customer.hasLogin).length
-  const newOrders = orders.filter((order) => order.status === 'new').length
+  const newOrders = orders.filter((order) => order.status !== 'exported').length // not collected by NAV yet
   const ready = parts.length > 0 && word.trim().toUpperCase() === t('import.reset.word') && password
 
   const close = () => !busy && onClose()

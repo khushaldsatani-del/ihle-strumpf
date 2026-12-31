@@ -65,6 +65,7 @@
     "statusLabel": "Status",
     "status": {
       "new": "Neu",
+      "provided": "XML bereitgestellt",
       "exported": "An NAV übergeben"
     },
     "allStatuses": "Alle Status",
