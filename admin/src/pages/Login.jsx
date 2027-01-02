@@ -7,7 +7,7 @@ import { useAuth } from '../context/contexts.js'
 import usePageTitle from '../hooks/usePageTitle.js'
 
 // The customers' shop, for visitors who open the admin panel by mistake
-const SHOP_URL = 'https://www.ihle-strumpf.de'
+const SHOP_URL = 'https://ihle-strumpf.de'
 
 export default function Login() {
   const { t } = useTranslation()

@@ -11,7 +11,7 @@ import { useLegalTexts } from '../data/legal/index.js'
 const PHONE = '+49 (0) 37369 84690'
 const FAX = '+49 (0) 37369 846919'
 const EMAIL = 'info@ihle-strumpf.de'
-const WEBSITE = 'https://www.ihle-strumpf.de'
+const WEBSITE = 'https://ihle-strumpf.de'
 const tel = (number) => `tel:${number.replace('(0)', '').replace(/[^\d+]/g, '')}`
 
 const CARD = 'rounded-[1.5rem] bg-white p-6 shadow-[0_20px_50px_-36px_rgb(22_53_91/0.45)] sm:p-8'
@@ -111,7 +111,7 @@ export default function Imprint() {
                   </ContactRow>
                   <ContactRow icon={Globe}>
                     <a href={WEBSITE} target="_blank" rel="noopener noreferrer" className="contact-link">
-                      www.ihle-strumpf.de
+                      ihle-strumpf.de
                     </a>
                   </ContactRow>
                 </ul>
